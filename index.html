@@ -182,6 +182,36 @@ footer{
   © 2026 CONNECTIFY. Connect. Collaborate. Grow.
 </footer>
 
+<div id="dashboard" style="display:none;padding:35px 8%;min-height:70vh">
+
+  <div class="eyebrow">YOUR CONNECTIFY SPACE</div>
+  <h1>Welcome, <span id="dashboardName">Member</span>.</h1>
+  <p id="dashboardEmail">Your professional network starts here.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>My Profile</h3>
+      <p>Create and manage your professional identity.</p>
+      <button onclick="showComingSoon()">View Profile</button>
+    </div>
+
+    <div class="card">
+      <h3>Discover</h3>
+      <p>Explore businesses, creators and service providers.</p>
+      <button onclick="showComingSoon()">Explore</button>
+    </div>
+
+    <div class="card">
+      <h3>Collaborations</h3>
+      <p>Find opportunities and potential partners.</p>
+      <button onclick="showComingSoon()">Explore</button>
+    </div>
+  </div>
+
+  <p id="dashboardMessage"></p>
+  <button onclick="logoutUser()">Log Out</button>
+</div>
+
 
 <div class="modal" id="modal">
   <div class="modal-content">
@@ -300,14 +330,18 @@ async function handleAuth(event) {
         ? "Account created successfully!"
         : "Account created! Please check your email to verify it.";
     } else {
-      const { error } = await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
+      
+const { data, error } = await supabaseClient.auth.signInWithPassword({
+  email,
+  password
+});
 
-      if (error) throw error;
+if (error) throw error;
 
-      message.textContent = "Welcome back! Login successful.";
+message.textContent = "Welcome back! Login successful.";
+
+await showDashboard(data.user);
+
     }
 } catch (error) {
   console.error("Connectify Auth Error:", error);
@@ -318,6 +352,41 @@ async function handleAuth(event) {
     button.disabled = false;
   }
 }
+  
+async function showDashboard(user) {
+  document.querySelector("header").style.display = "none";
+  document.querySelector("main").style.display = "none";
+  document.querySelector("footer").style.display = "none";
+
+  document.getElementById("dashboard").style.display = "block";
+  document.getElementById("dashboardName").textContent =
+    user.user_metadata?.full_name || user.email;
+
+  document.getElementById("dashboardEmail").textContent = user.email;
+
+  closeModal();
+}
+
+function showComingSoon() {
+  document.getElementById("dashboardMessage").textContent =
+    "This feature is coming soon.";
+}
+
+async function logoutUser() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    document.getElementById("dashboardMessage").textContent =
+      "Logout failed: " + error.message;
+    return;
+  }
+
+  document.getElementById("dashboard").style.display = "none";
+  document.querySelector("header").style.display = "";
+  document.querySelector("main").style.display = "";
+  document.querySelector("footer").style.display = "";
+}
+
 </script>
 
 </body>
