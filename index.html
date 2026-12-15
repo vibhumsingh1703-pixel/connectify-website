@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connectify | Connect. Collaborate. Grow.</title>
+<style>
+:root {
+  --bg:#090909;
+  --card:#151515;
+  --gold:#d6b878;
+  --white:#f4efe5;
+  --muted:#aaa49a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:22px 7%;display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid #292929;
+}
+.logo{font-size:25px;font-weight:bold;letter-spacing:2px}
+.logo span{color:var(--gold)}
+nav a{color:white;text-decoration:none;margin-left:22px;font-size:14px}
+button,.btn{
+  padding:12px 19px;border-radius:30px;border:1px solid var(--gold);
+  background:var(--gold);color:#111;font-weight:bold;cursor:pointer;
+}
+.hero{
+  padding:100px 8%;min-height:520px;display:flex;
+  flex-direction:column;justify-content:center;
+}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(45px,7vw,76px);line-height:1.08;margin:20px 0}
+h1 span{color:var(--gold)}
+p{color:var(--muted);line-height:1.8;max-width:620px}
+section{padding:65px 8%}
+h2{font-size:34px}
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;margin-top:30px;
+}
+.card{
+  background:var(--card);border:1px solid #303030;
+  border-radius:15px;padding:25px;
+}
+.card h3{color:var(--gold)}
+.card p{font-size:14px}
+input,select{
+  background:#171717;color:white;border:1px solid #444;
+  border-radius:8px;padding:13px;margin:5px 0;
+}
+.listing{
+  padding:18px;background:var(--card);margin-top:12px;
+  border-radius:10px;border:1px solid #292929;
+}
+footer{
+  padding:30px 8%;border-top:1px solid #292929;
+  color:var(--muted);font-size:13px;
+}
+.modal{
+  display:none;position:fixed;inset:0;background:#000d;
+  justify-content:center;align-items:center;padding:20px;
+}
+.modal.show{display:flex}
+.modal-content{
+  background:#191919;padding:28px;border-radius:15px;
+  width:min(400px,100%);border:1px solid var(--gold);
+}
+.modal-content input{width:100%}
+@media(max-width:700px){
+  nav{display:none}
+  .grid{grid-template-columns:1fr}
+  .hero{padding:75px 7%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CONNECT<span>IFY</span></div>
+  <nav>
+    <a href="#discover">Discover</a>
+    <a href="#collaborate">Collaborate</a>
+    <a href="#directory">Directory</a>
+  </nav>
+  <button onclick="openModal()">Join Us</button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="eyebrow">A GLOBAL NETWORK FOR GROWTH</div>
+  <h1>Good people.<br><span>Better business.</span></h1>
+  <p>
+    Discover ambitious businesses, talented creators and trusted
+    service providers. Find the right people to build something bigger.
+  </p>
+  <div>
+    <button onclick="openModal()">Join Connectify</button>
+    <a class="btn" href="#directory"
+       style="display:inline-block;text-decoration:none;margin:10px">
+       Explore Directory
+    </a>
+  </div>
+</section>
+
+<section id="discover">
+  <div class="eyebrow">WHY CONNECTIFY</div>
+  <h2>Everything starts with a connection.</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Discover</h3>
+      <p>Find independent businesses and talented creators across industries.</p>
+    </div>
+    <div class="card">
+      <h3>Collaborate</h3>
+      <p>Find partners, suppliers and people who complement your business.</p>
+    </div>
+    <div class="card">
+      <h3>Grow</h3>
+      <p>Build meaningful professional relationships and new opportunities.</p>
+    </div>
+  </div>
+</section>
+
+<section id="collaborate">
+  <div class="eyebrow">OPPORTUNITIES</div>
+  <h2>Find your next opportunity.</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Brand Partnerships</h3>
+      <p>Connect with brands and creators for collaborations.</p>
+    </div>
+    <div class="card">
+      <h3>Business Services</h3>
+      <p>Discover photographers, marketers and packaging providers.</p>
+    </div>
+    <div class="card">
+      <h3>Supply Partners</h3>
+      <p>Find manufacturers, wholesalers and suppliers.</p>
+    </div>
+  </div>
+</section>
+
+<section id="directory">
+  <div class="eyebrow">EXPLORE THE NETWORK</div>
+  <h2>Business Directory</h2>
+  <input id="search" placeholder="Search businesses..." oninput="filter()">
+  <select id="category" onchange="filter()">
+    <option value="">All Categories</option>
+    <option>Fashion</option>
+    <option>Beauty</option>
+    <option>Technology</option>
+    <option>Services</option>
+  </select>
+
+  <div id="list">
+    <div class="listing" data-category="Fashion">
+      <h3>Independent Fashion Brands</h3>
+      <p>Discover emerging fashion businesses.</p>
+    </div>
+    <div class="listing" data-category="Beauty">
+      <h3>Beauty Businesses</h3>
+      <p>Find growing beauty and skincare brands.</p>
+    </div>
+    <div class="listing" data-category="Services">
+      <h3>Creative Service Providers</h3>
+      <p>Meet photographers and digital specialists.</p>
+    </div>
+    <div class="listing" data-category="Technology">
+      <h3>Technology Startups</h3>
+      <p>Discover innovative businesses.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  © 2026 CONNECTIFY. Connect. Collaborate. Grow.
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button onclick="closeModal()" style="float:right">X</button>
+    <h2>Welcome to Connectify</h2>
+    <p>Account registration will be activated after backend integration.</p>
+    <button onclick="closeModal()">Continue</button>
+  </div>
+</div>
+
+<script>
+function openModal(){
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('show');
+}
+function filter(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const c=document.getElementById('category').value;
+  document.querySelectorAll('.listing').forEach(item=>{
+    const matchText=item.innerText.toLowerCase().includes(q);
+    const matchCategory=!c||item.dataset.category===c;
+    item.style.display=matchText&&matchCategory?'block':'none';
+  });
+}
+</script>
+</body>
+</html>
