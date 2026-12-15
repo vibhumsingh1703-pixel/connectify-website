@@ -309,8 +309,11 @@ async function handleAuth(event) {
 
       message.textContent = "Welcome back! Login successful.";
     }
-  } catch (error) {
-    message.textContent = error.message;
+} catch (error) {
+  console.error("Connectify Auth Error:", error);
+
+  message.textContent =
+    error.message + " | Status: " + (error.status || "Unknown");
   } finally {
     button.disabled = false;
   }
