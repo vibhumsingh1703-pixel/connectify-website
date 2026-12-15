@@ -453,11 +453,20 @@ footer {
 }
 
 .profile-editor {
-  background: white;
-  border-radius: 15px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 30px);
+  max-width: 550px;
+  max-height: 85vh;
+  overflow-y: auto;
+  z-index: 99999;
+  background: #ffffff;
+  border-radius: 16px;
   padding: 25px;
-  margin-top: 22px;
-  box-shadow: var(--shadow);
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
 }
 
 .profile-editor h2 {
@@ -1017,13 +1026,15 @@ async function logoutUser() {
    PROFILE EDITOR
 ========================================== */
 
-async function openProfile() {
+
+  async function openProfile() {
   if (!currentUser) {
     openAuth("login");
     return;
   }
 
   const editor = document.getElementById("profileEditor");
+
   editor.classList.remove("hidden");
 
   showNotice("profileNotice", "Loading your profile...", "info");
@@ -1035,7 +1046,11 @@ async function openProfile() {
     .maybeSingle();
 
   if (error) {
-    showNotice("profileNotice", "Could not load profile: " + error.message, "error");
+    showNotice(
+      "profileNotice",
+      "Could not load profile: " + error.message,
+      "error"
+    );
     return;
   }
 
@@ -1053,7 +1068,7 @@ async function openProfile() {
   document.getElementById("profileWebsite").value = data?.website || "";
 
   hideNotice("profileNotice");
-  editor.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 }
 
 function closeProfile() {
