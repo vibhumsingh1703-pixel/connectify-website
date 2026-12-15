@@ -192,7 +192,7 @@ footer{
     <div class="card">
       <h3>My Profile</h3>
       <p>Create and manage your professional identity.</p>
-      <button onclick="showComingSoon()">View Profile</button>
+      <button onclick="openProfile()">View Profile</button>
    
 <div id="profileEditor" style="display:none;margin-top:35px;padding:25px;background:#171717;border:1px solid #b99b62;border-radius:14px">
   <h2>My Professional Profile</h2>
@@ -403,6 +403,79 @@ async function showDashboard(user) {
   document.getElementById("dashboardEmail").textContent = user.email;
 
   closeModal();
+}
+
+async function openProfile() {
+  document.getElementById("profileEditor").style.display = "block";
+  document.getElementById("dashboardMessage").textContent = "Loading profile...";
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) return;
+
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select("*")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    document.getElementById("profileMessage").textContent = error.message;
+    return;
+  }
+
+  document.getElementById("profileName").value =
+    data?.full_name || user.user_metadata?.full_name || "";
+
+  document.getElementById("profileType").value =
+    data?.user_type || user.user_metadata?.user_type || "business";
+
+  document.getElementById("profileCategory").value = data?.category || "";
+  document.getElementById("profileAbout").value = data?.about || "";
+  document.getElementById("profileCountry").value = data?.country || "";
+  document.getElementById("profileCity").value = data?.city || "";
+  document.getElementById("profileInstagram").value = data?.instagram || "";
+  document.getElementById("profileWebsite").value = data?.website || "";
+
+  document.getElementById("dashboardMessage").textContent = "";
+}
+
+async function saveProfile() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    document.getElementById("profileMessage").textContent = "Please log in again.";
+    return;
+  }
+
+  const profile = {
+    id: user.id,
+    full_name: document.getElementById("profileName").value.trim(),
+    user_type: document.getElementById("profileType").value,
+    category: document.getElementById("profileCategory").value.trim(),
+    about: document.getElementById("profileAbout").value.trim(),
+    country: document.getElementById("profileCountry").value.trim(),
+    city: document.getElementById("profileCity").value.trim(),
+    instagram: document.getElementById("profileInstagram").value.trim(),
+    website: document.getElementById("profileWebsite").value.trim()
+  };
+
+  const { error } = await supabaseClient
+    .from("profiles")
+    .upsert(profile, { onConflict: "id" });
+
+  if (error) {
+    document.getElementById("profileMessage").textContent =
+      "Error: " + error.message;
+    return;
+  }
+
+  document.getElementById("profileMessage").textContent =
+    "Profile saved successfully!";
+}
+
+function closeProfile() {
+  document.getElementById("profileEditor").style.display = "none";
 }
 
 function showComingSoon() {
