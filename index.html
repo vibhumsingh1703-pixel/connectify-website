@@ -193,6 +193,44 @@ footer{
       <h3>My Profile</h3>
       <p>Create and manage your professional identity.</p>
       <button onclick="showComingSoon()">View Profile</button>
+   
+<div id="profileEditor" style="display:none;margin-top:35px;padding:25px;background:#171717;border:1px solid #b99b62;border-radius:14px">
+  <h2>My Professional Profile</h2>
+  <p>Build your identity on Connectify.</p>
+
+  <label>Full Name / Business Name</label>
+  <input id="profileName" type="text" placeholder="Enter your name">
+
+  <label>Account Type</label>
+  <select id="profileType">
+    <option value="business">Business</option>
+    <option value="service_provider">Service Provider</option>
+    <option value="creator">Creator</option>
+  </select>
+
+  <label>Category</label>
+  <input id="profileCategory" type="text" placeholder="e.g. Fashion, Marketing, Photography">
+
+  <label>About</label>
+  <textarea id="profileAbout" placeholder="Tell people about yourself or your business"></textarea>
+
+  <label>Country</label>
+  <input id="profileCountry" type="text" placeholder="Your country">
+
+  <label>City</label>
+  <input id="profileCity" type="text" placeholder="Your city">
+
+  <label>Instagram Username</label>
+  <input id="profileInstagram" type="text" placeholder="@username">
+
+  <label>Website / Portfolio</label>
+  <input id="profileWebsite" type="url" placeholder="https://example.com">
+
+  <button onclick="saveProfile()">Save Profile</button>
+  <button onclick="closeProfile()">Cancel</button>
+  <p id="profileMessage"></p>
+</div>
+
     </div>
 
     <div class="card">
