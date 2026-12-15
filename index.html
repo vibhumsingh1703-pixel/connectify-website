@@ -182,14 +182,39 @@ footer{
   © 2026 CONNECTIFY. Connect. Collaborate. Grow.
 </footer>
 
+
 <div class="modal" id="modal">
   <div class="modal-content">
     <button onclick="closeModal()" style="float:right">X</button>
+
     <h2>Welcome to Connectify</h2>
-    <p>Account registration will be activated after backend integration.</p>
-    <button onclick="closeModal()">Continue</button>
+    <p>Connect. Collaborate. Grow.</p>
+
+    <div style="display:flex;gap:10px;margin:20px 0">
+      <button type="button" onclick="setAuthMode('signup')">Sign Up</button>
+      <button type="button" onclick="setAuthMode('login')">Log In</button>
+    </div>
+
+    <form id="authForm" onsubmit="handleAuth(event)">
+      <input id="fullName" type="text" placeholder="Full Name" required>
+
+      <select id="userType" required>
+        <option value="">Choose Account Type</option>
+        <option value="business">Business</option>
+        <option value="service_provider">Service Provider</option>
+        <option value="creator">Creator</option>
+      </select>
+
+      <input id="email" type="email" placeholder="Email Address" required>
+
+      <input id="password" type="password" placeholder="Password (minimum 8 characters)" minlength="8" required>
+
+      <button id="authSubmit" type="submit">Create Account</button>
+      <p id="authMessage"></p>
+    </form>
   </div>
 </div>
+
 
 <script>
 function openModal(){
@@ -218,5 +243,79 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 </script>
+  
+<script>
+let authMode = "signup";
+
+function setAuthMode(mode) {
+  authMode = mode;
+
+  const name = document.getElementById("fullName");
+  const type = document.getElementById("userType");
+  const message = document.getElementById("authMessage");
+
+  name.style.display = mode === "signup" ? "block" : "none";
+  type.style.display = mode === "signup" ? "block" : "none";
+
+  name.required = mode === "signup";
+  type.required = mode === "signup";
+
+  document.getElementById("authSubmit").textContent =
+    mode === "signup" ? "Create Account" : "Log In";
+
+  message.textContent = "";
+}
+
+async function handleAuth(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("authSubmit");
+  const message = document.getElementById("authMessage");
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  button.disabled = true;
+  message.textContent = "Please wait...";
+
+  try {
+    if (authMode === "signup") {
+      const fullName = document.getElementById("fullName").value.trim();
+      const userType = document.getElementById("userType").value;
+
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+            user_type: userType
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      message.textContent = data.session
+        ? "Account created successfully!"
+        : "Account created! Please check your email to verify it.";
+    } else {
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      message.textContent = "Welcome back! Login successful.";
+    }
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+</script>
+
 </body>
 </html>
