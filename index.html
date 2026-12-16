@@ -325,7 +325,7 @@ const email=$("recoveryEmail").value.trim();
 if(!email){notice("recoveryNotice","Please enter your registered email address.","error");return}
 const button=$("sendRecoveryCodeButton");button.disabled=true;button.textContent="Sending OTP...";
 try{
-const {error}=await db.auth.resetPasswordForEmail(email);
+const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://vibhumsingh1703-pixel.github.io/connectify-website/"});
 if(error)throw error;
 $("recoveryOtpStep").classList.remove("hidden");
 notice("recoveryNotice","If this email is registered, a recovery code has been sent. Check your inbox and spam folder.","success");
@@ -361,7 +361,23 @@ finally{button.disabled=false;button.textContent="Save new password"}
 
 async function logoutUser(){if(realtimeChannel){await db.removeChannel(realtimeChannel);realtimeChannel=null}const {error}=await db.auth.signOut();if(error){alert(error.message);return}currentUser=null;activeConnection=null;activeChatUser=null;showPublicSite()}
 async function restoreSession(){if(!db)return;const {data,error}=await db.auth.getSession();if(error){console.error(error);showPublicSite();return}if(data.session?.user){currentUser=data.session.user;try{await ensureProfile(currentUser)}catch(e){console.error(e)}showDashboard(currentUser)}else showPublicSite()}
-db?.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){currentUser=null;showPublicSite()}});
+db?.auth.onAuthStateChange((event,session)=>{
+if(event==="SIGNED_OUT"){currentUser=null;showPublicSite();return}
+if(event==="PASSWORD_RECOVERY"&&session?.user){
+currentUser=session.user;
+$("authModal").classList.remove("hidden");
+$("loginForm").classList.add("hidden");
+$("signupForm").classList.add("hidden");
+$("recoveryForm").classList.remove("hidden");
+$("recoveryEmailStep").classList.add("hidden");
+$("recoveryOtpStep").classList.add("hidden");
+$("recoveryPasswordStep").classList.remove("hidden");
+$("recoveryEmail").value=session.user.email||"";
+$("newPassword").value="";
+$("confirmNewPassword").value="";
+notice("recoveryNotice","Your email is verified. Create your new password below.","success");
+}
+});
 
 /* PROFILE EDITOR */
 function openProfile(){if(!requireLogin())return;$("profileModal").classList.remove("hidden");clearNotice("profileNotice");loadOwnProfile()}
