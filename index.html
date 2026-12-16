@@ -6,6 +6,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071b36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Connectify">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./connectify-icon.svg">
 <title>Connectify | Connect. Collaborate. Grow.</title>
 <meta name="description" content="Discover businesses, creators and service providers. Connect and grow with Connectify.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -198,7 +202,7 @@ border-color:#3979c9;
 <div class="panel"><h2>Publish a collaboration opportunity</h2><div id="postNotice" class="notice"></div><label class="form-label">Title</label><input id="postTitle" class="field" maxlength="150" placeholder="e.g. Looking for a fashion photographer"><label class="form-label">Description</label><textarea id="postDescription" class="field" maxlength="5000" placeholder="Describe your opportunity..."></textarea><div class="form-grid"><div><label class="form-label">Category</label><input id="postCategory" class="field" placeholder="Fashion, Marketing, Technology..."></div><div><label class="form-label">Location</label><input id="postLocation" class="field" placeholder="Remote or city"></div></div><button class="btn btn-primary" style="margin-top:12px" onclick="createPost()">Publish opportunity</button></div>
 <div class="panel"><h2>Explore opportunities</h2><div id="postsList">Loading opportunities...</div></div><div class="panel"><h2>Applications to your posts</h2><div id="applicationsList">Loading applications...</div></div>
 </section>
-<section id="page-notifications" class="page-panel"><div class="panel"><h2>Your notifications</h2><button class="btn btn-outline btn-small" onclick="markAllNotificationsRead()">Mark all as read</button><div id="notificationsList" style="margin-top:12px">Loading notifications...</div></div></section>
+<section id="page-notifications" class="page-panel"><div class="panel"><h2>Push notifications</h2><p class="muted" style="margin:4px 0 12px">Get Connectify alerts even when the website is not open. On iPhone, add Connectify to your Home Screen and open it from there first.</p><div id="pushStatus" class="notice info show">Checking push notification support...</div><button id="pushToggleButton" class="btn btn-primary" onclick="togglePushNotifications()">Enable push notifications</button></div><div class="panel"><h2>Your notifications</h2><button class="btn btn-outline btn-small" onclick="markAllNotificationsRead()">Mark all as read</button><div id="notificationsList" style="margin-top:12px">Loading notifications...</div></div></section>
 </div></div>
 
 <!-- AUTH MODAL -->
@@ -263,6 +267,7 @@ border-color:#3979c9;
 <script>
 const SUPABASE_URL="https://oxvkaabklsqmkosccwmp.supabase.co";
 const SUPABASE_KEY="sb_publishable_S6tO-76X1lqoCg4N4bz3hg_TJf40eWD";
+const VAPID_PUBLIC_KEY="BBRdrlPi5yO-1g6exmOBi-TRzsh6XSQcwCH4riVX5G8Xkv8-O9cAlpB2hMsJOu3om8cVhytdYqsIYZMdnLy6ioY";
 let db=null,currentUser=null,allProfiles=[],activeConnection=null,activeChatUser=null,realtimeChannel=null;
 
 try{if(!window.supabase)throw new Error("Supabase library did not load.");db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}
@@ -279,7 +284,7 @@ function formatDate(value){return new Date(value).toLocaleString([],{dateStyle:"
 function requireLogin(){if(!currentUser){openAuth("login");return false}return true}
 
 function showPublicSite(){$("publicSite").classList.remove("hidden");$("dashboard").classList.add("hidden");window.scrollTo(0,0);loadDirectory()}
-function showDashboard(user){currentUser=user||currentUser;$("publicSite").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcomeName").textContent="Welcome, "+(currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Member")+"!";closeAuth();window.scrollTo(0,0);loadDirectory();loadConnections();loadChatList();loadPosts();loadApplications();loadNotifications();startRealtime()}
+function showDashboard(user){currentUser=user||currentUser;$("publicSite").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcomeName").textContent="Welcome, "+(currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Member")+"!";closeAuth();window.scrollTo(0,0);loadDirectory();loadConnections();loadChatList();loadPosts();loadApplications();loadNotifications();loadPushSettings();startRealtime()}
 function showPage(page,button){document.querySelectorAll(".page-panel").forEach(p=>p.classList.remove("active"));const target=$("page-"+page);if(target)target.classList.add("active");document.querySelectorAll(".dashboard-nav button[data-page]").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");if(page==="network"||page==="connections")loadConnections();if(page==="messages")loadChatList();if(page==="collaborations"){loadPosts();loadApplications()}if(page==="notifications")loadNotifications()}
 
 /* AUTHENTICATION */
@@ -486,6 +491,90 @@ const ids=[...new Set(data.map(a=>a.applicant_id))];const {data:people}=await db
 $("applicationsList").innerHTML=data.map(a=>`<div class="item"><strong>${escapeHTML(names[a.applicant_id]||"Connectify member")}</strong><p class="muted">Applied to: ${escapeHTML(postMap[a.post_id]||"Your post")} · ${escapeHTML(a.status)}</p><p>${escapeHTML(a.message||"No introduction message.")}</p>${a.status==="pending"?`<div class="item-actions"><button class="btn btn-primary btn-small" onclick="updateApplication('${a.id}','accepted')">Accept</button><button class="btn btn-danger btn-small" onclick="updateApplication('${a.id}','rejected')">Reject</button></div>`:""}</div>`).join("");
 }
 async function updateApplication(id,status){const {error}=await db.from("collaboration_applications").update({status}).eq("id",id);if(error){alert(error.message);return}loadApplications();loadNotifications()}
+
+/* PUSH NOTIFICATION SETTINGS */
+function pushNotice(message,type="info"){
+  const el=$("pushStatus");if(!el)return;
+  el.textContent=message;el.className="notice show "+type;
+}
+function urlBase64ToUint8Array(value){
+  const padding="=".repeat((4-value.length%4)%4);
+  const base64=(value+padding).replace(/-/g,"+").replace(/_/g,"/");
+  const raw=atob(base64),output=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)output[i]=raw.charCodeAt(i);
+  return output;
+}
+async function loadPushSettings(){
+  const button=$("pushToggleButton");
+  if(!currentUser||!button)return;
+  const {data,error}=await db.from("notification_preferences").select("push_enabled").eq("user_id",currentUser.id).maybeSingle();
+  if(error){pushNotice("Could not load push settings: "+error.message,"error");return}
+  const enabled=Boolean(data?.push_enabled);
+  button.textContent=enabled?"Disable push notifications":"Enable push notifications";
+  button.className=enabled?"btn btn-outline":"btn btn-primary";
+  const supported=("serviceWorker" in navigator)&&("PushManager" in window)&&("Notification" in window);
+  if(!supported){
+    pushNotice("Push is not supported in this browser. On iPhone, use Safari and add Connectify to your Home Screen. You can still turn off an existing account preference here.","error");
+    button.disabled=!enabled;return;
+  }
+  button.disabled=false;
+  if(Notification.permission==="denied"){
+    pushNotice("Notifications are blocked in your device settings. Allow them there before enabling Connectify alerts.","error");
+  }else{
+    pushNotice(enabled?"Push notifications are enabled for this Connectify account.":"Push notifications are currently off. You can enable them whenever you like.","info");
+  }
+}
+async function togglePushNotifications(){
+  if(!requireLogin())return;
+  const button=$("pushToggleButton");if(button)button.disabled=true;
+  try{
+    const {data:preference,error:preferenceError}=await db.from("notification_preferences").select("push_enabled").eq("user_id",currentUser.id).maybeSingle();
+    if(preferenceError)throw preferenceError;
+    if(preference?.push_enabled){
+      const registration=("serviceWorker" in navigator)?await navigator.serviceWorker.getRegistration():null;
+      const subscription=registration?await registration.pushManager.getSubscription():null;
+      const {error:deleteError}=await db.from("connectify_push_subscriptions").delete().eq("user_id",currentUser.id);
+      if(deleteError)throw deleteError;
+      if(subscription)await subscription.unsubscribe();
+      const {error}=await db.from("notification_preferences").upsert({user_id:currentUser.id,push_enabled:false},{onConflict:"user_id"});
+      if(error)throw error;
+      pushNotice("Push notifications have been turned off for this Connectify account.","success");
+      await loadPushSettings();return;
+    }
+    const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+    if(isIOS&&!isStandalone){
+      pushNotice("On iPhone: tap Share in Safari, choose Add to Home Screen, then open Connectify from its new Home Screen icon and try again.","info");
+      return;
+    }
+    if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))throw new Error("This browser does not support web push notifications.");
+    let permission=Notification.permission;
+    if(permission==="default")permission=await Notification.requestPermission();
+    if(permission!=="granted")throw new Error("Notification permission was not granted. Check your device or browser settings.");
+    const registration=await navigator.serviceWorker.register("./service-worker.js",{scope:"./"});
+    await navigator.serviceWorker.ready;
+    let subscription=await registration.pushManager.getSubscription();
+    if(!subscription){
+      subscription=await registration.pushManager.subscribe({
+        userVisibleOnly:true,
+        applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }
+    const json=subscription.toJSON();
+    if(!json.endpoint||!json.keys?.p256dh||!json.keys?.auth)throw new Error("The browser returned an incomplete push subscription. Please try again.");
+    const {error:subscriptionError}=await db.from("connectify_push_subscriptions").upsert({
+      user_id:currentUser.id,endpoint:json.endpoint,p256dh:json.keys.p256dh,auth_secret:json.keys.auth
+    },{onConflict:"endpoint"});
+    if(subscriptionError)throw subscriptionError;
+    const {error:saveError}=await db.from("notification_preferences").upsert({user_id:currentUser.id,push_enabled:true},{onConflict:"user_id"});
+    if(saveError)throw saveError;
+    pushNotice("Push notifications are enabled for this Connectify account. Connectify will send alerts when event delivery is connected.","success");
+    await loadPushSettings();
+  }catch(error){
+    console.error("Connectify push setup:",error);
+    pushNotice(error.message||"Could not enable push notifications. Please try again.","error");
+  }finally{if(button)button.disabled=false}
+}
 
 /* NOTIFICATIONS */
 async function loadNotifications(){

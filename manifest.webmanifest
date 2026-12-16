@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Connectify — Connect. Collaborate. Grow.",
+  "short_name": "Connectify",
+  "description": "Discover businesses, creators and service providers. Connect and grow with Connectify.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071b36",
+  "theme_color": "#071b36",
+  "icons": [{
+    "src": "./connectify-icon.svg",
+    "sizes": "any",
+    "type": "image/svg+xml",
+    "purpose": "any maskable"
+  }]
+}
