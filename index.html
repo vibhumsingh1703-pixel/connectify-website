@@ -131,7 +131,7 @@ border-color:#3979c9;
 <header>
 <div class="logo">Connecti<span>fy.</span></div>
 <nav>
-<a href="#home">Home</a><a href="#directory">Explore</a><a href="#features">About</a>
+<a href="#home">Home</a><a href="./explore/">Explore</a><a href="#features">About</a>
 <button class="btn btn-light" onclick="openAuth('login')">Log in</button>
 <button class="btn btn-blue" onclick="openAuth('signup')">Join Connectify</button>
 </nav>
@@ -142,7 +142,7 @@ border-color:#3979c9;
 <div class="welcome-pill"><span class="live-dot"></span> WELCOME TO THE FUTURE OF CONNECTIONS</div>
 <h1>Great things happen when <span>people connect.</span></h1>
 <p>Discover businesses, meet creators, find collaborators and turn meaningful connections into real opportunities.</p>
-<div class="hero-actions"><button class="btn btn-blue" onclick="openAuth('signup')">Get Started →</button><a href="#directory"><button class="btn btn-light">Explore Connectify</button></a></div>
+<div class="hero-actions"><button class="btn btn-blue" onclick="openAuth('signup')">Get Started →</button><a href="./explore/"><button class="btn btn-light">Explore Connectify</button></a></div>
 <div class="hero-stats"><div><strong>Discover</strong><span>New opportunities</span></div><div><strong>Connect</strong><span>With people worldwide</span></div><div><strong>Grow</strong><span>Together</span></div></div><div class="hero-preview" aria-label="Connectify dashboard preview"><div class="preview-top"><strong>Connectify workspace</strong><span class="preview-dots">•••</span></div><div class="preview-layout"><div class="preview-side"><span>Overview</span><span>Network</span><span>Discover</span><span>Messages</span></div><div class="preview-main"><div class="preview-greeting">Your network is growing</div><div class="preview-sub">A snapshot of your Connectify community</div><div class="preview-stats"><div class="preview-stat"><b>128</b><small>Connections</small></div><div class="preview-stat"><b>24</b><small>Requests</small></div><div class="preview-stat"><b>16</b><small>Leads</small></div></div><div class="preview-chart"></div></div></div></div>
 </div>
 <div class="floating-card card-one"><div class="float-icon">🏢</div><div><strong>Businesses</strong><small>Build your network</small></div><span class="float-check">✓</span></div>
@@ -158,26 +158,18 @@ border-color:#3979c9;
 <div class="feature"><div class="feature-icon">💼</div><h3>For professionals</h3><p>Make your services discoverable and connect with potential clients.</p></div>
 </div>
 </section>
-<section class="section directory" id="directory">
-<div class="section-heading"><h2>Discover the network</h2><p>Explore businesses, creators and service providers around the world.</p></div>
-<div class="directory-tools">
-<input id="searchInput" class="field" placeholder="Search name, category or keyword..." oninput="filterDirectory()">
-<select id="typeFilter" class="field" onchange="filterDirectory()"><option value="">All account types</option><option>Business</option><option>Creator</option><option>Service Provider</option></select>
-<input id="locationFilter" class="field" placeholder="Filter by city or country..." oninput="filterDirectory()">
-</div>
-<div id="directoryMessage" class="notice info"></div><div id="directoryGrid" class="directory-grid"><div class="empty-state">Loading Connectify members...</div></div>
-</section>
+
 <footer><div class="logo">Connecti<span>fy.</span></div><p>Connect. Collaborate. Grow.</p><p>© 2026 Connectify. All rights reserved.</p></footer>
 </div>
 
 <div id="dashboard" class="hidden">
-<div class="dashboard-header"><h2>Connectify.</h2><div><button class="btn btn-light" onclick="showPage('discover',document.querySelector('.dashboard-nav button[data-page=discover]'))">Discover</button><button class="btn btn-blue" onclick="logoutUser()">Log out</button></div></div>
+<div class="dashboard-header"><h2>Connectify.</h2><div><button class="btn btn-light" onclick="window.location.href='./explore/'">Explore</button><button class="btn btn-blue" onclick="logoutUser()">Log out</button></div></div>
 <div class="dashboard-content">
 <div class="welcome"><h1 id="welcomeName">Welcome to Connectify!</h1><p>Build your network, discover opportunities and grow.</p></div>
 <div class="dashboard-nav">
 <button class="btn btn-outline active" data-page="overview" onclick="showPage('overview',this)">Overview</button>
 <button class="btn btn-outline" data-page="network" onclick="showPage('network',this)">Network</button>
-<button class="btn btn-outline" data-page="discover" onclick="showPage('discover',this)">Discover</button>
+<button class="btn btn-outline" onclick="window.location.href='./explore/'">Explore</button>
 <button class="btn btn-outline" data-page="connections" onclick="showPage('connections',this)">Connections</button>
 <button class="btn btn-outline" data-page="messages" onclick="showPage('messages',this)">Messages</button>
 <button class="btn btn-outline" data-page="collaborations" onclick="showPage('collaborations',this)">Collaborations</button>
@@ -283,8 +275,9 @@ function avatarHTML(profile){if(profile.photo_url)return`<div class="avatar"><im
 function formatDate(value){return new Date(value).toLocaleString([],{dateStyle:"medium",timeStyle:"short"})}
 function requireLogin(){if(!currentUser){openAuth("login");return false}return true}
 
-function showPublicSite(){$("publicSite").classList.remove("hidden");$("dashboard").classList.add("hidden");window.scrollTo(0,0);loadDirectory()}
-function showDashboard(user){currentUser=user||currentUser;$("publicSite").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcomeName").textContent="Welcome, "+(currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Member")+"!";closeAuth();window.scrollTo(0,0);loadDirectory();loadConnections();loadChatList();loadPosts();loadApplications();loadNotifications();loadPushSettings();startRealtime()}
+function showPublicSite(){$("publicSite").classList.remove("hidden");$("dashboard").classList.add("hidden");window.scrollTo(0,0)}
+function openExplore(){if(currentUser){window.location.href="./explore/";return}window.location.href="./?exploreLogin=1"}
+function showDashboard(user){currentUser=user||currentUser;if(new URLSearchParams(location.search).get("exploreLogin")==="1"){location.replace("./explore/");return}$("publicSite").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcomeName").textContent="Welcome, "+(currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Member")+"!";closeAuth();window.scrollTo(0,0);loadDirectory();loadConnections();loadChatList();loadPosts();loadApplications();loadNotifications();loadPushSettings();startRealtime()}
 function showPage(page,button){document.querySelectorAll(".page-panel").forEach(p=>p.classList.remove("active"));const target=$("page-"+page);if(target)target.classList.add("active");document.querySelectorAll(".dashboard-nav button[data-page]").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active");if(page==="network"||page==="connections")loadConnections();if(page==="messages")loadChatList();if(page==="collaborations"){loadPosts();loadApplications()}if(page==="notifications")loadNotifications()}
 
 /* AUTHENTICATION */
@@ -365,7 +358,7 @@ finally{button.disabled=false;button.textContent="Save new password"}
 }
 
 async function logoutUser(){if(realtimeChannel){await db.removeChannel(realtimeChannel);realtimeChannel=null}const {error}=await db.auth.signOut();if(error){alert(error.message);return}currentUser=null;activeConnection=null;activeChatUser=null;showPublicSite()}
-async function restoreSession(){if(!db)return;const {data,error}=await db.auth.getSession();if(error){console.error(error);showPublicSite();return}if(data.session?.user){currentUser=data.session.user;try{await ensureProfile(currentUser)}catch(e){console.error(e)}showDashboard(currentUser)}else showPublicSite()}
+async function restoreSession(){if(!db)return;const {data,error}=await db.auth.getSession();if(error){console.error(error);showPublicSite();return}if(data.session?.user){currentUser=data.session.user;try{await ensureProfile(currentUser)}catch(e){console.error(e)}showDashboard(currentUser)}else{showPublicSite();if(new URLSearchParams(location.search).get("exploreLogin")==="1"){openAuth("login");notice("loginNotice","Sign up/ Login to explore the different businesses listed on the site","info")}}}
 db?.auth.onAuthStateChange((event,session)=>{
 if(event==="SIGNED_OUT"){currentUser=null;showPublicSite();return}
 if(event==="PASSWORD_RECOVERY"&&session?.user){
@@ -406,9 +399,9 @@ $("welcomeName").textContent="Welcome, "+profile.full_name+"!";notice("profileNo
 
 /* PUBLIC DIRECTORY */
 async function loadDirectory(){
-if(!db)return;const grid=$("directoryGrid");if(!grid)return;grid.innerHTML='<div class="empty-state">Loading members...</div>';
+if(!db)return;const grid=$("directoryGrid");if(grid)grid.innerHTML='<div class="empty-state">Loading members...</div>';
 const {data,error}=await db.from("profiles").select("id,full_name,user_type,category,about,country,city,instagram,website,photo_url").order("created_at",{ascending:false});
-if(error){grid.innerHTML=`<div class="empty-state">Directory could not load: ${escapeHTML(error.message)}</div>`;return}allProfiles=data||[];filterDirectory();
+if(error){if(grid)grid.innerHTML=`<div class="empty-state">Directory could not load: ${escapeHTML(error.message)}</div>`;return}allProfiles=data||[];filterDirectory();
 }
 function filterDirectory(){
 const search=($("searchInput")?.value||"").toLowerCase().trim(),type=($("typeFilter")?.value||"").toLowerCase(),location=($("locationFilter")?.value||"").toLowerCase().trim();

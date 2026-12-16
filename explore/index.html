@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071126">
+<title>Explore | Connectify</title>
+<meta name="description" content="Discover businesses, creators and service providers on Connectify.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#070d20;--panel:#111b35;--panel2:#172342;--line:rgba(169,190,255,.13);--text:#f4f6ff;--muted:#9ba9c8;--blue:#6c8cff;--purple:#a16bff;--cyan:#71d8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 75% 0%,rgba(92,78,208,.22),transparent 36%),radial-gradient(ellipse at 0% 45%,rgba(36,116,202,.16),transparent 35%),var(--bg);color:var(--text);min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.topbar{height:76px;padding:0 5.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(7,13,32,.82);backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}
+.brand{font-size:25px;font-weight:850;letter-spacing:-1.2px}.brand span{background:linear-gradient(90deg,var(--cyan),#a6a0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top-actions{display:flex;align-items:center;gap:10px}.member-label{font-size:12px;color:var(--muted);margin-right:8px}
+.btn{border:1px solid transparent;border-radius:10px;padding:10px 15px;font-size:12px;font-weight:750;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-primary{color:white;background:linear-gradient(110deg,#3979e8,#7959df);box-shadow:0 8px 25px rgba(76,104,230,.24)}.btn-ghost{background:rgba(255,255,255,.045);border-color:var(--line);color:#e7edff}.btn-connect{background:linear-gradient(110deg,#3979e8,#7959df);color:#fff}.btn-outline{background:transparent;border-color:rgba(170,190,255,.24);color:#dbe4ff}
+main{max-width:1440px;margin:auto;padding:34px 5.5% 70px}
+.hero{position:relative;overflow:hidden;padding:36px 40px;border:1px solid rgba(160,174,255,.2);border-radius:24px;background:linear-gradient(115deg,rgba(20,42,86,.94),rgba(42,32,93,.83));box-shadow:0 25px 80px rgba(0,0,0,.2);margin-bottom:25px}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(170,190,255,.17);border-radius:50%;right:7%;top:-205px;box-shadow:0 0 0 40px rgba(150,160,255,.035),0 0 0 85px rgba(150,160,255,.025)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#b7caff;font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#67e4bd;box-shadow:0 0 12px #67e4bd}
+.hero h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.4px;margin:13px 0 7px;position:relative;z-index:1}.hero h1 span{background:linear-gradient(90deg,#8bdfff,#b4a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:13px;color:#b3c1df;max-width:620px;line-height:1.75;position:relative;z-index:1}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.filters,.results{border:1px solid var(--line);border-radius:19px;background:linear-gradient(155deg,rgba(19,30,58,.94),rgba(13,22,44,.96));box-shadow:0 15px 50px rgba(0,0,0,.13)}
+.filters{padding:21px;position:sticky;top:96px}.filters h2{font-size:15px;margin-bottom:5px}.filters>p{font-size:11px;color:var(--muted);margin-bottom:18px}
+label{display:block;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#9eadd0;margin:14px 0 7px}
+.field{width:100%;border:1px solid rgba(168,188,255,.16);border-radius:10px;background:#0b1530;color:#f3f6ff;padding:12px 13px;outline:none;font-size:12px}.field::placeholder{color:#687a9f}.field:focus{border-color:#788dff;box-shadow:0 0 0 3px rgba(109,130,255,.12)}select.field{color-scheme:dark}
+.clear{width:100%;margin-top:17px}
+.results{padding:22px;min-height:470px}.results-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.results-head h2{font-size:19px;letter-spacing:-.4px}.results-head p{font-size:11px;color:var(--muted);margin-top:3px}.count{white-space:nowrap;border:1px solid rgba(136,156,255,.22);background:rgba(105,124,255,.1);border-radius:30px;padding:7px 11px;font-size:10px;color:#c6d1ff;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{position:relative;overflow:hidden;padding:19px;border:1px solid rgba(166,185,255,.13);border-radius:16px;background:linear-gradient(145deg,rgba(28,42,77,.92),rgba(17,28,54,.96));transition:transform .22s,border-color .22s,box-shadow .22s}
+.card:hover{transform:translateY(-4px);border-color:rgba(135,157,255,.45);box-shadow:0 15px 35px rgba(0,0,0,.2)}
+.card-top{display:flex;align-items:flex-start;gap:12px}.avatar{width:54px;height:54px;flex:0 0 54px;border-radius:15px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#327ce6,#865be9);font-size:20px;font-weight:850;color:white;box-shadow:0 8px 22px rgba(71,98,222,.22)}.avatar img{width:100%;height:100%;object-fit:cover}
+.name{font-size:15px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}.meta{font-size:10px;color:#a5b3d3;margin-top:4px;line-height:1.5}.about{font-size:11px;line-height:1.7;color:#c1cbe0;margin:14px 0 12px;min-height:38px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{border:1px solid rgba(154,174,255,.15);background:rgba(116,135,255,.09);border-radius:20px;padding:5px 8px;color:#b8c6f1;font-size:9px}
+.actions{display:flex;gap:8px;margin-top:16px}.actions .btn{flex:1;padding:9px 10px}
+.empty{grid-column:1/-1;text-align:center;padding:55px 15px;color:#9ba9c8;font-size:13px;border:1px dashed rgba(164,184,255,.18);border-radius:14px}
+.status{display:none;margin-bottom:15px;padding:12px 14px;border-radius:11px;font-size:12px}.status.show{display:block}.status.error{background:rgba(255,91,105,.12);color:#ffb6be;border:1px solid rgba(255,91,105,.2)}.status.info{background:rgba(111,146,255,.12);color:#c8d5ff;border:1px solid rgba(111,146,255,.2)}
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(2,6,18,.78);backdrop-filter:blur(9px);display:grid;place-items:center;padding:18px}.modal{width:min(520px,100%);max-height:88vh;overflow:auto;border:1px solid rgba(166,185,255,.22);border-radius:20px;background:#111c38;padding:26px;box-shadow:0 30px 90px rgba(0,0,0,.45)}.modal .avatar{width:72px;height:72px;margin:0 auto 12px}.modal h2{text-align:center;font-size:21px}.modal .meta{text-align:center}.modal p{font-size:13px;line-height:1.8;color:#c4cee4;margin:17px 0}.modal a{color:#9bdfff;text-decoration:none;display:block;margin:9px 0;font-size:12px}.modal-close{display:flex;justify-content:flex-end}.modal-close button{border:0;background:none;color:#aebce0;font-size:25px}
+footer{text-align:center;color:#7181a4;font-size:10px;padding:28px}
+@media(max-width:900px){.layout{grid-template-columns:220px minmax(0,1fr)}.grid{grid-template-columns:1fr}.filters{padding:17px}}
+@media(max-width:650px){.topbar{height:66px;padding:0 4%}.brand{font-size:22px}.member-label{display:none}.top-actions{gap:6px}.top-actions .btn{padding:9px 10px;font-size:10px}main{padding:22px 4% 45px}.hero{padding:27px 23px;border-radius:18px}.hero:after{right:-160px}.layout{grid-template-columns:1fr}.filters{position:static}.filters .filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.results{padding:15px}.results-head{align-items:flex-start}.results-head h2{font-size:17px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Connecti<span>fy.</span></div>
+  <div class="top-actions"><span id="memberGreeting" class="member-label">Member access</span><button class="btn btn-ghost" onclick="window.location.href='../'">Dashboard</button><button class="btn btn-primary" onclick="logout()">Log out</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> CONNECTIFY MEMBER NETWORK</div>
+    <h1>Discover your next <span>great connection.</span></h1>
+    <p>Explore businesses, creators and service providers. Find people with shared interests, discover new opportunities and build relationships that move you forward.</p>
+  </section>
+  <div class="layout">
+    <aside class="filters">
+      <h2>Find your people</h2><p>Refine the network to discover the right connections.</p>
+      <div class="filter-grid">
+        <label for="search">Search</label><input id="search" class="field" placeholder="Name, keyword or skill" oninput="applyFilters()">
+        <label for="type">Account type</label><select id="type" class="field" onchange="applyFilters()"><option value="">All account types</option><option>Business</option><option>Creator</option><option>Service Provider</option></select>
+        <label for="category">Category</label><input id="category" class="field" placeholder="Fashion, design, tech..." oninput="applyFilters()">
+        <label for="location">Location</label><input id="location" class="field" placeholder="City or country" oninput="applyFilters()">
+      </div>
+      <button class="btn btn-outline clear" onclick="clearFilters()">Clear all filters</button>
+    </aside>
+    <section class="results">
+      <div class="results-head"><div><h2>Explore the community</h2><p>Real Connectify member profiles</p></div><span id="count" class="count">Loading…</span></div>
+      <div id="status" class="status info"></div>
+      <div id="profiles" class="grid"><div class="empty">Loading Connectify members…</div></div>
+    </section>
+  </div>
+</main>
+<footer>CONNECTIFY · CONNECT. COLLABORATE. GROW.</footer>
+<div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeProfile()"><div class="modal"><div class="modal-close"><button onclick="closeProfile()" aria-label="Close">×</button></div><div id="profileDetails"></div></div></div>
+<script>
+const SUPABASE_URL="https://oxvkaabklsqmkosccwmp.supabase.co";
+const SUPABASE_KEY="sb_publishable_S6tO-76X1lqoCg4N4bz3hg_TJf40eWD";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,profiles=[];
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+function initials(name){return esc((name||"C").trim().charAt(0).toUpperCase()||"C")}
+function avatar(p){return p.photo_url?'<div class="avatar"><img src="'+esc(p.photo_url)+'" alt="Profile photo"></div>':'<div class="avatar">'+initials(p.full_name)+'</div>'}
+function safeUrl(value){if(!value)return"";let u=String(value).trim();if(u.startsWith("@"))u="https://www.instagram.com/"+u.slice(1);else if(!/^https?:\/\//i.test(u))u="https://"+u;try{const x=new URL(u);return["https:","http:"].includes(x.protocol)?x.href:""}catch(e){return""}}
+function showStatus(message,type="info"){$("status").textContent=message;$("status").className="status show "+type}
+async function boot(){
+  const {data,error}=await db.auth.getSession();
+  if(error||!data.session?.user){window.location.replace("../?exploreLogin=1");return}
+  currentUser=data.session.user;
+  $("memberGreeting").textContent="Hi, "+(currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Member");
+  await loadProfiles();
+}
+async function loadProfiles(){
+  $("profiles").innerHTML='<div class="empty">Finding Connectify members…</div>';
+  const {data,error}=await db.from("profiles").select("id,full_name,user_type,category,about,country,city,instagram,website,photo_url").order("created_at",{ascending:false});
+  if(error){$("profiles").innerHTML='<div class="empty">We could not load members. '+esc(error.message)+'</div>';return}
+  profiles=data||[];applyFilters();
+}
+function applyFilters(){
+  const q=$("search").value.trim().toLowerCase(),type=$("type").value.toLowerCase(),category=$("category").value.trim().toLowerCase(),location=$("location").value.trim().toLowerCase();
+  const list=profiles.filter(p=>p.id!==currentUser?.id&&(!q||[p.full_name,p.user_type,p.category,p.about,p.city,p.country].join(" ").toLowerCase().includes(q))&&(!type||(p.user_type||"").toLowerCase()===type)&&(!category||(p.category||"").toLowerCase().includes(category))&&(!location||[p.city,p.country].join(" ").toLowerCase().includes(location)));
+  $("count").textContent=list.length+" members";render(list);
+}
+function render(list){
+  if(!list.length){$("profiles").innerHTML='<div class="empty">No members match your filters yet. Try changing your search.</div>';return}
+  $("profiles").innerHTML=list.map(p=>{
+    const safeId=esc(p.id),kind=esc(p.user_type||"Member"),cat=esc(p.category||"Open to connect"),place=esc([p.city,p.country].filter(Boolean).join(", "));
+    return '<article class="card"><div class="card-top">'+avatar(p)+'<div><div class="name">'+esc(p.full_name||"Connectify member")+'</div><div class="meta">'+kind+' · '+cat+(place?' · '+place:'')+'</div></div></div><div class="about">'+esc(p.about||"This member has not added a description yet.")+'</div><div class="tags"><span class="tag">'+kind+'</span><span class="tag">'+cat+'</span></div><div class="actions"><button class="btn btn-connect" onclick="connectTo(\''+safeId+'\')">＋ Connect</button><button class="btn btn-outline" onclick="viewProfile(\''+safeId+'\')">View profile</button></div></article>';
+  }).join("");
+}
+function clearFilters(){["search","category","location"].forEach(id=>$(id).value="");$("type").value="";applyFilters()}
+function viewProfile(id){
+  const p=profiles.find(x=>x.id===id);if(!p)return;
+  const links=[];const ig=safeUrl(p.instagram),site=safeUrl(p.website);
+  if(ig)links.push('<a href="'+esc(ig)+'" target="_blank" rel="noopener noreferrer">Instagram profile ↗</a>');
+  if(site)links.push('<a href="'+esc(site)+'" target="_blank" rel="noopener noreferrer">Website ↗</a>');
+  $("profileDetails").innerHTML='<div style="text-align:center">'+avatar(p)+'<h2>'+esc(p.full_name||"Connectify member")+'</h2><div class="meta">'+esc(p.user_type||"Member")+' · '+esc(p.category||"General")+'</div><div class="meta">'+esc([p.city,p.country].filter(Boolean).join(", "))+'</div></div><p>'+esc(p.about||"This member has not added a description yet.")+'</p>'+links.join("")+'<button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="connectTo(\''+esc(p.id)+'\')">Connect with this member</button>';
+  $("profileModal").classList.remove("hidden");
+}
+function closeProfile(){$("profileModal").classList.add("hidden")}
+async function connectTo(id){
+  if(!currentUser){window.location.replace("../?exploreLogin=1");return}
+  if(id===currentUser.id){showStatus("You cannot send a connection request to your own profile.","error");return}
+  const buttons=[...document.querySelectorAll('button[onclick*="connectTo"]')];buttons.forEach(b=>b.disabled=true);
+  try{
+    const {data:existing,error:checkError}=await db.from("connection_requests").select("id,status").or("and(sender_id.eq."+currentUser.id+",receiver_id.eq."+id+"),and(sender_id.eq."+id+",receiver_id.eq."+currentUser.id+")");
+    if(checkError)throw checkError;
+    if(existing?.some(x=>x.status==="accepted")){showStatus("You are already connected with this member.","info");return}
+    if(existing?.some(x=>x.status==="pending")){showStatus("A connection request is already pending.","info");return}
+    if(existing?.some(x=>x.status==="rejected")){showStatus("A previous request was declined. You cannot send another request right now.","info");return}
+    const {error}=await db.from("connection_requests").insert({sender_id:currentUser.id,receiver_id:id});
+    if(error)throw error;showStatus("Connection request sent successfully!","info");
+  }catch(e){showStatus("Could not send the request: "+e.message,"error")}
+  finally{buttons.forEach(b=>b.disabled=false)}
+}
+async function logout(){await db.auth.signOut();window.location.replace("../")}
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||!session?.user){window.location.replace("../?exploreLogin=1")}});
+boot();
+</script>
+</body>
+</html>
