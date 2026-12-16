@@ -6,9 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Connectify | Connect. Collaborate. Grow.</title>
 <meta name="description" content="Discover businesses, creators and service providers. Connect and grow with Connectify.">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 :root {
   --navy: #071b36;
@@ -21,32 +19,32 @@
   --border: #e1e8f0;
   --success: #16845b;
   --danger: #c0392b;
-  --shadow: 0 12px 35px rgba(7,27,54,.09);
+  --shadow: 0 12px 35px rgba(7, 27, 54, .09);
 }
-
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-
-html { scroll-behavior: smooth; }
-
+html {
+  scroll-behavior: smooth;
+}
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--light);
   color: var(--text);
   line-height: 1.6;
 }
-
 button, input, textarea, select {
   font: inherit;
 }
-
-button { cursor: pointer; }
-
-.hidden { display: none !important; }
-
+button {
+  cursor: pointer;
+}
+.hidden {
+  display: none !important;
+}
+/* HEADER */
 header {
   background: var(--navy);
   color: white;
@@ -57,31 +55,30 @@ header {
   gap: 15px;
   flex-wrap: wrap;
 }
-
 .logo {
   font-size: 25px;
   font-weight: 800;
   letter-spacing: -.7px;
 }
-
-.logo span { color: var(--blue); }
-
+.logo span {
+  color: var(--blue);
+}
 nav {
   display: flex;
   align-items: center;
   gap: 22px;
   flex-wrap: wrap;
 }
-
 nav a {
   color: #e7eef8;
   text-decoration: none;
   font-size: 14px;
   cursor: pointer;
 }
-
-nav a:hover { color: var(--blue); }
-
+nav a:hover {
+  color: var(--blue);
+}
+/* BUTTONS */
 .btn {
   border: 0;
   border-radius: 9px;
@@ -89,39 +86,36 @@ nav a:hover { color: var(--blue); }
   font-weight: 700;
   transition: .2s;
 }
-
-.btn:hover { transform: translateY(-1px); }
-
+.btn:hover {
+  transform: translateY(-1px);
+}
 .btn-primary {
   background: var(--navy);
   color: white;
 }
-
-.btn-primary:hover { background: var(--navy-light); }
-
+.btn-primary:hover {
+  background: var(--navy-light);
+}
 .btn-light {
   background: white;
   color: var(--navy);
 }
-
 .btn-outline {
   background: transparent;
   color: var(--navy);
   border: 1px solid var(--navy);
 }
-
 .btn-blue {
   background: var(--blue);
   color: var(--navy);
 }
-
+/* HERO */
 .hero {
   background: linear-gradient(125deg, #071b36, #123b68);
   color: white;
   padding: 85px 7% 95px;
   text-align: center;
 }
-
 .hero h1 {
   font-size: clamp(36px, 6vw, 62px);
   line-height: 1.12;
@@ -129,40 +123,38 @@ nav a:hover { color: var(--blue); }
   margin: 0 auto 20px;
   letter-spacing: -1.5px;
 }
-
-.hero h1 span { color: var(--blue); }
-
+.hero h1 span {
+  color: var(--blue);
+}
 .hero p {
   max-width: 650px;
   margin: 0 auto 30px;
   color: #d5e1ef;
   font-size: 17px;
 }
-
 .hero-actions {
   display: flex;
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
 }
-
+/* SECTIONS */
 .section {
   padding: 65px 6%;
 }
-
 .section-heading {
   text-align: center;
   margin-bottom: 30px;
 }
-
 .section-heading h2 {
   color: var(--navy);
   font-size: 30px;
   margin-bottom: 8px;
 }
-
-.section-heading p { color: var(--muted); }
-
+.section-heading p {
+  color: var(--muted);
+}
+/* FEATURES */
 .features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -170,7 +162,6 @@ nav a:hover { color: var(--blue); }
   max-width: 1100px;
   margin: auto;
 }
-
 .feature {
   background: white;
   border: 1px solid var(--border);
@@ -178,7 +169,6 @@ nav a:hover { color: var(--blue); }
   padding: 25px;
   box-shadow: var(--shadow);
 }
-
 .feature-icon {
   width: 45px;
   height: 45px;
@@ -189,21 +179,18 @@ nav a:hover { color: var(--blue); }
   font-size: 22px;
   margin-bottom: 15px;
 }
-
 .feature h3 {
   color: var(--navy);
   margin-bottom: 7px;
 }
-
 .feature p {
   color: var(--muted);
   font-size: 14px;
 }
-
+/* DIRECTORY */
 .directory {
   background: white;
 }
-
 .directory-tools {
   max-width: 1100px;
   margin: 0 auto 25px;
@@ -211,7 +198,6 @@ nav a:hover { color: var(--blue); }
   grid-template-columns: 2fr 1fr 1fr;
   gap: 12px;
 }
-
 .field {
   width: 100%;
   padding: 13px 14px;
@@ -221,12 +207,10 @@ nav a:hover { color: var(--blue); }
   background: white;
   color: var(--text);
 }
-
 .field:focus {
   border-color: #5c8fc9;
-  box-shadow: 0 0 0 3px rgba(143,184,232,.2);
+  box-shadow: 0 0 0 3px rgba(143, 184, 232, .2);
 }
-
 .directory-grid {
   max-width: 1100px;
   margin: auto;
@@ -234,7 +218,6 @@ nav a:hover { color: var(--blue); }
   grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
   gap: 18px;
 }
-
 .profile-card {
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -243,12 +226,10 @@ nav a:hover { color: var(--blue); }
   transition: .2s;
   overflow-wrap: anywhere;
 }
-
 .profile-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow);
 }
-
 .avatar {
   width: 52px;
   height: 52px;
@@ -261,43 +242,37 @@ nav a:hover { color: var(--blue); }
   font-weight: 800;
   margin-bottom: 14px;
 }
-
 .profile-card h3 {
   color: var(--navy);
   font-size: 18px;
 }
-
 .profile-meta {
   color: var(--muted);
   font-size: 13px;
   margin: 4px 0 12px;
 }
-
 .profile-about {
   font-size: 14px;
   color: #536174;
   margin-bottom: 17px;
   min-height: 42px;
 }
-
 .card-actions {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
-
 .card-actions .btn {
   font-size: 13px;
   padding: 9px 12px;
 }
-
 .empty-state {
   text-align: center;
   padding: 35px 15px;
   color: var(--muted);
   grid-column: 1 / -1;
 }
-
+/* FOOTER */
 footer {
   background: var(--navy);
   color: #d5e1ef;
@@ -305,65 +280,45 @@ footer {
   text-align: center;
   font-size: 13px;
 }
-
 /* AUTH MODAL */
 .modal-backdrop {
-  position: fixed !important;
-  top: 0;
-  left: 0;
+  position: fixed;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: rgba(3,14,29,.72);
+  background: rgba(3, 14, 29, .72);
   z-index: 99999;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 18px;
 }
-
 .modal-backdrop.hidden {
   display: none !important;
 }
-
 .modal {
   position: relative;
   z-index: 100000;
-  background: #ffffff;
-  border-radius: 16px;
-  width: 100%;
-  max-width: 430px;
-  padding: 27px;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-}
-
-.modal {
   background: white;
   border-radius: 16px;
   width: 100%;
   max-width: 430px;
   padding: 27px;
-  position: relative;
   max-height: 90vh;
   overflow-y: auto;
 }
-
 .modal h2 {
   color: var(--navy);
   margin-bottom: 6px;
 }
-
 .modal-subtitle {
   color: var(--muted);
   font-size: 14px;
   margin-bottom: 20px;
 }
-
 .modal .field {
   margin-bottom: 12px;
 }
-
 .modal-close {
   position: absolute;
   top: 12px;
@@ -373,29 +328,25 @@ footer {
   font-size: 25px;
   color: var(--muted);
 }
-
-.modal .btn { width: 100%; }
-
+.modal .btn {
+  width: 100%;
+}
 .switch-auth {
   text-align: center;
   margin-top: 17px;
   font-size: 14px;
   color: var(--muted);
 }
-
 .switch-auth a {
   color: var(--navy);
   font-weight: 700;
   cursor: pointer;
 }
-
 /* DASHBOARD */
-
 #dashboard {
   min-height: 100vh;
   background: var(--light);
 }
-
 .dashboard-header {
   background: var(--navy);
   color: white;
@@ -406,15 +357,14 @@ footer {
   flex-wrap: wrap;
   gap: 12px;
 }
-
-.dashboard-header h2 { font-size: 21px; }
-
+.dashboard-header h2 {
+  font-size: 21px;
+}
 .dashboard-content {
   max-width: 1100px;
   margin: 35px auto;
   padding: 0 18px;
 }
-
 .welcome {
   background: white;
   padding: 25px;
@@ -422,36 +372,31 @@ footer {
   box-shadow: var(--shadow);
   margin-bottom: 22px;
 }
-
 .welcome h1 {
   color: var(--navy);
   font-size: 26px;
 }
-
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 17px;
 }
-
 .dashboard-card {
   background: white;
   padding: 23px;
   border-radius: 14px;
   border: 1px solid var(--border);
 }
-
 .dashboard-card h3 {
   color: var(--navy);
   margin-bottom: 8px;
 }
-
 .dashboard-card p {
   color: var(--muted);
   font-size: 14px;
   margin-bottom: 15px;
 }
-
+/* PROFILE EDITOR */
 .profile-editor {
   position: fixed;
   top: 50%;
@@ -462,18 +407,15 @@ footer {
   max-height: 85vh;
   overflow-y: auto;
   z-index: 99999;
-  background: #ffffff;
+  background: white;
   border-radius: 16px;
   padding: 25px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
 }
-}
-
 .profile-editor h2 {
   color: var(--navy);
   margin-bottom: 18px;
 }
-
 .profile-editor label {
   display: block;
   font-size: 13px;
@@ -481,12 +423,11 @@ footer {
   color: var(--text);
   margin: 12px 0 6px;
 }
-
 .profile-editor textarea {
   min-height: 100px;
   resize: vertical;
 }
-
+/* NOTICES */
 .notice {
   padding: 12px 14px;
   border-radius: 9px;
@@ -494,276 +435,343 @@ footer {
   font-size: 14px;
   display: none;
 }
-
-.notice.show { display: block; }
-.notice.error { background: #fff0ee; color: var(--danger); }
-.notice.success { background: #eaf8f1; color: var(--success); }
-.notice.info { background: #edf4fc; color: var(--navy); }
-
-@media(max-width:700px) {
-  header { padding: 15px 5%; }
-  nav { gap: 13px; }
-  nav a { font-size: 13px; }
-  .hero { padding: 65px 6%; }
-  .section { padding: 48px 5%; }
-  .directory-tools { grid-template-columns: 1fr; }
-  .dashboard-header { padding: 15px 5%; }
+.notice.show {
+  display: block;
+}
+.notice.error {
+  background: #fff0ee;
+  color: var(--danger);
+}
+.notice.success {
+  background: #eaf8f1;
+  color: var(--success);
+}
+.notice.info {
+  background: #edf4fc;
+  color: var(--navy);
+}
+/* MOBILE */
+@media (max-width: 700px) {
+  header {
+    padding: 15px 5%;
+  }
+  nav {
+    gap: 13px;
+  }
+  nav a {
+    font-size: 13px;
+  }
+  .hero {
+    padding: 65px 6%;
+  }
+  .section {
+    padding: 48px 5%;
+  }
+  .directory-tools {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-header {
+    padding: 15px 5%;
+  }
 }
 </style>
 </head>
-
 <body>
-
 <!-- PUBLIC WEBSITE -->
-
 <div id="publicSite">
-
-<header>
-  <div class="logo">Connecti<span>fy.</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#directory">Explore</a>
-    <a href="#features">About</a>
-    <button class="btn btn-light" onclick="
-document.getElementById('authModal').classList.remove('hidden');
-document.getElementById('loginForm').classList.remove('hidden');
-document.getElementById('signupForm').classList.add('hidden');
-">Log in</button>
-
-<button class="btn btn-blue" onclick="
-document.getElementById('authModal').classList.remove('hidden');
-document.getElementById('signupForm').classList.remove('hidden');
-document.getElementById('loginForm').classList.add('hidden');
-">Join Connectify</button>
-  </nav>
-</header>
-
-<main>
-<section class="hero" id="home">
-  <h1>Where connections become <span>opportunities.</span></h1>
-  <p>
-    Discover businesses, creators and service providers.
-    Build meaningful connections and grow together with Connectify.
-  </p>
-  <div class="hero-actions">
-    <button class="btn btn-blue" onclick="openAuth('signup')">Get started</button>
-    <a href="#directory"><button class="btn btn-light">Explore directory</button></a>
-  </div>
-</section>
-
-<section class="section" id="features">
-  <div class="section-heading">
-    <h2>One platform. Endless possibilities.</h2>
-    <p>Everything you need to discover people and grow your network.</p>
-  </div>
-
-  <div class="features">
-    <div class="feature">
-      <div class="feature-icon">🏢</div>
-      <h3>For businesses</h3>
-      <p>Showcase your brand and discover businesses worth working with.</p>
-    </div>
-
-    <div class="feature">
-      <div class="feature-icon">🎨</div>
-      <h3>For creators</h3>
-      <p>Find brands, collaborators and opportunities to grow your audience.</p>
-    </div>
-
-    <div class="feature">
-      <div class="feature-icon">💼</div>
-      <h3>For professionals</h3>
-      <p>Make your services discoverable and connect with potential clients.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section directory" id="directory">
-  <div class="section-heading">
-    <h2>Discover the network</h2>
-    <p>Explore businesses, creators and service providers from around the world.</p>
-  </div>
-
-  <div class="directory-tools">
-    <input id="searchInput" class="field" placeholder="Search name, category or keyword..." oninput="filterDirectory()">
-
-    <select id="typeFilter" class="field" onchange="filterDirectory()">
-      <option value="">All account types</option>
-      <option value="Business">Business</option>
-      <option value="Creator">Creator</option>
-      <option value="Service Provider">Service Provider</option>
-    </select>
-
-    <input id="locationFilter" class="field" placeholder="Filter by city or country..." oninput="filterDirectory()">
-  </div>
-
-  <div id="directoryMessage" class="notice info"></div>
-  <div id="directoryGrid" class="directory-grid">
-    <div class="empty-state">Loading Connectify members...</div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="logo">Connecti<span>fy.</span></div>
-  <p>Connect. Collaborate. Grow.</p>
-  <p style="margin-top:10px;">© 2026 Connectify. All rights reserved.</p>
-</footer>
-
+  <header>
+    <div class="logo">Connecti<span>fy.</span></div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#directory">Explore</a>
+      <a href="#features">About</a>
+      <button class="btn btn-light" onclick="openAuth('login')">
+        Log in
+      </button>
+      <button class="btn btn-blue" onclick="openAuth('signup')">
+        Join Connectify
+      </button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <h1>Where connections become <span>opportunities.</span></h1>
+      <p>
+        Discover businesses, creators and service providers.
+        Build meaningful connections and grow together with Connectify.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-blue" onclick="openAuth('signup')">
+          Get started
+        </button>
+        <a href="#directory">
+          <button class="btn btn-light">Explore directory</button>
+        </a>
+      </div>
+    </section>
+    <section class="section" id="features">
+      <div class="section-heading">
+        <h2>One platform. Endless possibilities.</h2>
+        <p>Everything you need to discover people and grow your network.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">🏢</div>
+          <h3>For businesses</h3>
+          <p>Showcase your brand and discover businesses worth working with.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🎨</div>
+          <h3>For creators</h3>
+          <p>Find brands, collaborators and opportunities to grow your audience.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">💼</div>
+          <h3>For professionals</h3>
+          <p>Make your services discoverable and connect with potential clients.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section directory" id="directory">
+      <div class="section-heading">
+        <h2>Discover the network</h2>
+        <p>Explore businesses, creators and service providers from around the world.</p>
+      </div>
+      <div class="directory-tools">
+        <input
+          id="searchInput"
+          class="field"
+          placeholder="Search name, category or keyword..."
+          oninput="filterDirectory()"
+        >
+        <select
+          id="typeFilter"
+          class="field"
+          onchange="filterDirectory()"
+        >
+          <option value="">All account types</option>
+          <option value="Business">Business</option>
+          <option value="Creator">Creator</option>
+          <option value="Service Provider">Service Provider</option>
+        </select>
+        <input
+          id="locationFilter"
+          class="field"
+          placeholder="Filter by city or country..."
+          oninput="filterDirectory()"
+        >
+      </div>
+      <div id="directoryMessage" class="notice info"></div>
+      <div id="directoryGrid" class="directory-grid">
+        <div class="empty-state">Loading Connectify members...</div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="logo">Connecti<span>fy.</span></div>
+    <p>Connect. Collaborate. Grow.</p>
+    <p style="margin-top:10px;">© 2026 Connectify. All rights reserved.</p>
+  </footer>
 </div>
-
 <!-- DASHBOARD -->
-
 <div id="dashboard" class="hidden">
-
   <div class="dashboard-header">
     <h2>Connectify.</h2>
     <div>
-      <button class="btn btn-light" onclick="showPublicSite()">Explore directory</button>
-      <button class="btn btn-blue" onclick="logoutUser()">Log out</button>
+      <button class="btn btn-light" onclick="showPublicSite()">
+        Explore directory
+      </button>
+      <button class="btn btn-blue" onclick="logoutUser()">
+        Log out
+      </button>
     </div>
   </div>
-
   <div class="dashboard-content">
-
     <div class="welcome">
       <h1 id="welcomeName">Welcome to Connectify!</h1>
       <p>Manage your profile and discover your next opportunity.</p>
     </div>
-
     <div class="dashboard-grid">
-
       <div class="dashboard-card">
         <h3>My Profile</h3>
         <p>Create or update your public Connectify profile.</p>
-        <button class="btn btn-primary" onclick="openProfile()">Edit profile</button>
+        <button class="btn btn-primary" onclick="openProfile()">
+          Edit profile
+        </button>
       </div>
-
       <div class="dashboard-card">
         <h3>Discover</h3>
         <p>Browse businesses, creators and service providers.</p>
-        <button class="btn btn-primary" onclick="showPublicSite()">Explore directory</button>
+        <button class="btn btn-primary" onclick="showPublicSite()">
+          Explore directory
+        </button>
       </div>
-
       <div class="dashboard-card">
         <h3>Collaborations</h3>
         <p>Discover people and contact them through the links on their profiles.</p>
-        <button class="btn btn-primary" onclick="showPublicSite()">Find collaborators</button>
+        <button class="btn btn-primary" onclick="showPublicSite()">
+          Find collaborators
+        </button>
       </div>
-
     </div>
-
+    <!-- PROFILE EDITOR -->
     <div id="profileEditor" class="profile-editor hidden">
       <h2>Edit your profile</h2>
       <div id="profileNotice" class="notice"></div>
-
       <label for="profileName">Full name / Brand name</label>
-      <input id="profileName" class="field" maxlength="100" placeholder="Your name or business name">
-
+      <input
+        id="profileName"
+        class="field"
+        maxlength="100"
+        placeholder="Your name or business name"
+      >
       <label for="profileType">I am a</label>
       <select id="profileType" class="field">
         <option value="Business">Business</option>
         <option value="Creator">Creator</option>
         <option value="Service Provider">Service Provider</option>
       </select>
-
       <label for="profileCategory">Category</label>
-      <input id="profileCategory" class="field" maxlength="100" placeholder="Fashion, Technology, Photography...">
-
+      <input
+        id="profileCategory"
+        class="field"
+        maxlength="100"
+        placeholder="Fashion, Technology, Photography..."
+      >
       <label for="profileAbout">About</label>
-      <textarea id="profileAbout" class="field" maxlength="1000" placeholder="Tell people about yourself, your brand or your services..."></textarea>
-
+      <textarea
+        id="profileAbout"
+        class="field"
+        maxlength="1000"
+        placeholder="Tell people about yourself, your brand or your services..."
+      ></textarea>
       <label for="profileCountry">Country</label>
-      <input id="profileCountry" class="field" maxlength="100" placeholder="Country">
-
+      <input
+        id="profileCountry"
+        class="field"
+        maxlength="100"
+        placeholder="Country"
+      >
       <label for="profileCity">City</label>
-      <input id="profileCity" class="field" maxlength="100" placeholder="City">
-
+      <input
+        id="profileCity"
+        class="field"
+        maxlength="100"
+        placeholder="City"
+      >
       <label for="profileInstagram">Instagram username or profile link</label>
-      <input id="profileInstagram" class="field" maxlength="250" placeholder="@yourusername or Instagram URL">
-
+      <input
+        id="profileInstagram"
+        class="field"
+        maxlength="250"
+        placeholder="@yourusername or Instagram URL"
+      >
       <label for="profileWebsite">Website</label>
-      <input id="profileWebsite" class="field" maxlength="250" placeholder="https://yourwebsite.com">
-
+      <input
+        id="profileWebsite"
+        class="field"
+        maxlength="250"
+        placeholder="https://yourwebsite.com"
+      >
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
-        <button class="btn btn-primary" onclick="saveProfile()">Save profile</button>
-        <button class="btn btn-outline" onclick="closeProfile()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveProfile()">
+          Save profile
+        </button>
+        <button class="btn btn-outline" onclick="closeProfile()">
+          Cancel
+        </button>
       </div>
     </div>
-
   </div>
 </div>
-
 <!-- AUTH MODAL -->
-
 <div id="authModal" class="modal-backdrop hidden">
   <div class="modal">
     <button class="modal-close" onclick="closeAuth()">×</button>
-
+    <!-- LOGIN FORM -->
     <div id="loginForm">
       <h2>Welcome back</h2>
       <p class="modal-subtitle">Log in to your Connectify account.</p>
-
       <div id="loginNotice" class="notice"></div>
-
-      <input id="loginEmail" class="field" type="email" placeholder="Email address" autocomplete="email">
-      <input id="loginPassword" class="field" type="password" placeholder="Password" autocomplete="current-password">
-
-      <button class="btn btn-primary" onclick="handleLogin()">Log in</button>
-
+      <input
+        id="loginEmail"
+        class="field"
+        type="email"
+        placeholder="Email address"
+        autocomplete="email"
+      >
+      <input
+        id="loginPassword"
+        class="field"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+      >
+      <button class="btn btn-primary" onclick="handleLogin()">
+        Log in
+      </button>
       <div class="switch-auth">
-        Don't have an account? <a onclick="openAuth('signup')">Sign up</a>
+        Don't have an account?
+        <a onclick="openAuth('signup')">Sign up</a>
       </div>
     </div>
-
+    <!-- SIGNUP FORM -->
     <div id="signupForm" class="hidden">
       <h2>Join Connectify</h2>
       <p class="modal-subtitle">Create your account and start connecting.</p>
-
       <div id="signupNotice" class="notice"></div>
-
-      <input id="signupName" class="field" type="text" placeholder="Your name or brand name" autocomplete="name">
-      <input id="signupEmail" class="field" type="email" placeholder="Email address" autocomplete="email">
-
+      <input
+        id="signupName"
+        class="field"
+        type="text"
+        placeholder="Your name or brand name"
+        autocomplete="name"
+      >
+      <input
+        id="signupEmail"
+        class="field"
+        type="email"
+        placeholder="Email address"
+        autocomplete="email"
+      >
       <select id="signupType" class="field">
         <option value="Business">Business</option>
         <option value="Creator">Creator</option>
         <option value="Service Provider">Service Provider</option>
       </select>
-
-      <input id="signupPassword" class="field" type="password" placeholder="Create password (minimum 6 characters)" autocomplete="new-password">
-
-      <button class="btn btn-primary" onclick="handleSignup()">Create account</button>
-
+      <input
+        id="signupPassword"
+        class="field"
+        type="password"
+        placeholder="Create password (minimum 6 characters)"
+        autocomplete="new-password"
+      >
+      <button class="btn btn-primary" onclick="handleSignup()">
+        Create account
+      </button>
       <div class="switch-auth">
-        Already have an account? <a onclick="openAuth('login')">Log in</a>
+        Already have an account?
+        <a onclick="openAuth('login')">Log in</a>
       </div>
     </div>
-
   </div>
 </div>
-
 <script>
 /* ==========================================
    CONNECTIFY SUPABASE CONFIGURATION
-   Your original project details are preserved.
+   ORIGINAL PROJECT DETAILS PRESERVED
 ========================================== */
-
 const SUPABASE_URL = "https://oxvkaabklsqmkosccwmp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_S6tO-76X1lqoCg4N4bz3hg_TJf40eWD";
-
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-
 let currentUser = null;
 let allProfiles = [];
-
 /* ==========================================
    SMALL HELPERS
 ========================================== */
-
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -773,15 +781,12 @@ function escapeHTML(value) {
     "'": "&#039;"
   })[char]);
 }
-
 function showNotice(id, message, type = "info") {
   const el = document.getElementById(id);
   if (!el) return;
-
   el.textContent = message;
   el.className = "notice show " + type;
 }
-
 function hideNotice(id) {
   const el = document.getElementById(id);
   if (el) {
@@ -789,230 +794,210 @@ function hideNotice(id) {
     el.className = "notice";
   }
 }
-
 function safeExternalUrl(value) {
   if (!value) return "";
-
   let url = String(value).trim();
-
   if (url.startsWith("@")) {
     url = "https://www.instagram.com/" + url.slice(1);
   } else if (!/^https?:\/\//i.test(url)) {
     url = "https://" + url;
   }
-
   try {
     const parsed = new URL(url);
-    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+    if (
+      parsed.protocol === "https:" ||
+      parsed.protocol === "http:"
+    ) {
       return parsed.href;
     }
-  } catch (e) {}
-
+  } catch (error) {
+    return "";
+  }
   return "";
 }
-
 /* ==========================================
    PUBLIC / DASHBOARD NAVIGATION
 ========================================== */
-
 function showPublicSite() {
   document.getElementById("publicSite").classList.remove("hidden");
   document.getElementById("dashboard").classList.add("hidden");
   window.scrollTo(0, 0);
   loadDirectory();
 }
-
 function showDashboard(user) {
   currentUser = user || currentUser;
-
   document.getElementById("publicSite").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
-
   const name =
     currentUser?.user_metadata?.full_name ||
     currentUser?.email?.split("@")[0] ||
     "Member";
-
   document.getElementById("welcomeName").textContent =
     "Welcome, " + name + "!";
-
   closeAuth();
   window.scrollTo(0, 0);
 }
-
 /* ==========================================
    AUTH MODAL
 ========================================== */
-
-window.openAuth = function(mode) {
+function openAuth(mode) {
   const modal = document.getElementById("authModal");
   const login = document.getElementById("loginForm");
   const signup = document.getElementById("signupForm");
-
   if (!modal || !login || !signup) {
     alert("Connectify login system could not load. Please refresh.");
     return;
   }
-
   modal.classList.remove("hidden");
   login.classList.toggle("hidden", mode !== "login");
   signup.classList.toggle("hidden", mode !== "signup");
-
   hideNotice("loginNotice");
   hideNotice("signupNotice");
-};
-
-window.closeAuth = function() {
-  document.getElementById("authModal").classList.add("hidden");
-};
 }
-
 function closeAuth() {
   document.getElementById("authModal").classList.add("hidden");
 }
-
-document.getElementById("authModal").addEventListener("click", function(event) {
-  if (event.target === this) closeAuth();
-});
-
+document.getElementById("authModal").addEventListener(
+  "click",
+  function(event) {
+    if (event.target === this) {
+      closeAuth();
+    }
+  }
+);
 /* ==========================================
    SIGN UP
 ========================================== */
-
 async function handleSignup() {
   const name = document.getElementById("signupName").value.trim();
   const email = document.getElementById("signupEmail").value.trim();
   const type = document.getElementById("signupType").value;
   const password = document.getElementById("signupPassword").value;
-
   if (!name || !email || !password) {
-    showNotice("signupNotice", "Please complete all fields.", "error");
+    showNotice(
+      "signupNotice",
+      "Please complete all fields.",
+      "error"
+    );
     return;
   }
-
   if (password.length < 6) {
-    showNotice("signupNotice", "Your password must contain at least 6 characters.", "error");
+    showNotice(
+      "signupNotice",
+      "Your password must contain at least 6 characters.",
+      "error"
+    );
     return;
   }
-
   const button = document.querySelector("#signupForm button.btn");
   button.disabled = true;
   button.textContent = "Creating account...";
-
-  const { data, error } = await db.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        full_name: name,
-        user_type: type
+  try {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: name,
+          user_type: type
+        }
       }
+    });
+    if (error) {
+      showNotice("signupNotice", error.message, "error");
+      return;
     }
-  });
-
-  button.disabled = false;
-  button.textContent = "Create account";
-
-  if (error) {
+    if (data.session && data.user) {
+      currentUser = data.user;
+      await ensureProfile(data.user, name, type);
+      showDashboard(data.user);
+    } else {
+      showNotice(
+        "signupNotice",
+        "Account created! Please check your email and click the verification link. Then log in.",
+        "success"
+      );
+    }
+  } catch (error) {
     showNotice("signupNotice", error.message, "error");
-    return;
-  }
-
-  if (data.session && data.user) {
-    currentUser = data.user;
-    await ensureProfile(data.user, name, type);
-    showDashboard(data.user);
-  } else {
-    showNotice(
-      "signupNotice",
-      "Account created! Please check your email and click the verification link. Then log in.",
-      "success"
-    );
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create account";
   }
 }
-
 /* ==========================================
    LOG IN
 ========================================== */
-
 async function handleLogin() {
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
-
   if (!email || !password) {
-    showNotice("loginNotice", "Enter your email and password.", "error");
+    showNotice(
+      "loginNotice",
+      "Enter your email and password.",
+      "error"
+    );
     return;
   }
-
   const button = document.querySelector("#loginForm button.btn");
   button.disabled = true;
   button.textContent = "Logging in...";
-
-  const { data, error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  button.disabled = false;
-  button.textContent = "Log in";
-
-  if (error) {
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+    if (error) {
+      showNotice("loginNotice", error.message, "error");
+      return;
+    }
+    currentUser = data.user;
+    await ensureProfile(data.user);
+    showDashboard(data.user);
+  } catch (error) {
     showNotice("loginNotice", error.message, "error");
-    return;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Log in";
   }
-
-  currentUser = data.user;
-  await ensureProfile(data.user);
-  showDashboard(data.user);
 }
-
 /* ==========================================
    PROFILE CREATION SAFETY
 ========================================== */
-
 async function ensureProfile(user, name = "", type = "") {
   if (!user) return;
-
   const { data, error } = await db
     .from("profiles")
     .select("id")
     .eq("id", user.id)
     .maybeSingle();
-
   if (error) {
     console.error("Profile check:", error.message);
     return;
   }
-
   if (!data) {
     const profile = {
       id: user.id,
       full_name: name || user.user_metadata?.full_name || "",
       user_type: type || user.user_metadata?.user_type || "Business"
     };
-
     const result = await db
       .from("profiles")
       .upsert(profile, { onConflict: "id" });
-
     if (result.error) {
       console.error("Profile creation:", result.error.message);
     }
   }
 }
-
 /* ==========================================
    RESTORE EXISTING LOGIN SESSION
 ========================================== */
-
 async function restoreSession() {
   const { data, error } = await db.auth.getSession();
-
   if (error) {
     console.error("Session:", error.message);
     return;
   }
-
   if (data.session?.user) {
     currentUser = data.session.user;
     showDashboard(currentUser);
@@ -1020,53 +1005,46 @@ async function restoreSession() {
     showPublicSite();
   }
 }
-
 db.auth.onAuthStateChange((event, session) => {
   if (event === "SIGNED_OUT") {
     currentUser = null;
     showPublicSite();
   }
 });
-
 /* ==========================================
    LOG OUT
 ========================================== */
-
 async function logoutUser() {
   const { error } = await db.auth.signOut();
-
   if (error) {
     alert("Unable to log out: " + error.message);
     return;
   }
-
   currentUser = null;
   showPublicSite();
 }
-
 /* ==========================================
    PROFILE EDITOR
 ========================================== */
-
-
-  async function openProfile() {
+async function openProfile() {
   if (!currentUser) {
     openAuth("login");
     return;
   }
-
   const editor = document.getElementById("profileEditor");
-
   editor.classList.remove("hidden");
-
-  showNotice("profileNotice", "Loading your profile...", "info");
-
+  showNotice(
+    "profileNotice",
+    "Loading your profile...",
+    "info"
+  );
   const { data, error } = await db
     .from("profiles")
-    .select("id, full_name, user_type, category, about, country, city, instagram, website")
+    .select(
+      "id, full_name, user_type, category, about, country, city, instagram, website"
+    )
     .eq("id", currentUser.id)
     .maybeSingle();
-
   if (error) {
     showNotice(
       "profileNotice",
@@ -1075,38 +1053,43 @@ async function logoutUser() {
     );
     return;
   }
-
   document.getElementById("profileName").value =
-    data?.full_name || currentUser.user_metadata?.full_name || "";
-
+    data?.full_name ||
+    currentUser.user_metadata?.full_name ||
+    "";
   document.getElementById("profileType").value =
-    data?.user_type || currentUser.user_metadata?.user_type || "Business";
-
-  document.getElementById("profileCategory").value = data?.category || "";
-  document.getElementById("profileAbout").value = data?.about || "";
-  document.getElementById("profileCountry").value = data?.country || "";
-  document.getElementById("profileCity").value = data?.city || "";
-  document.getElementById("profileInstagram").value = data?.instagram || "";
-  document.getElementById("profileWebsite").value = data?.website || "";
-
+    data?.user_type ||
+    currentUser.user_metadata?.user_type ||
+    "Business";
+  document.getElementById("profileCategory").value =
+    data?.category || "";
+  document.getElementById("profileAbout").value =
+    data?.about || "";
+  document.getElementById("profileCountry").value =
+    data?.country || "";
+  document.getElementById("profileCity").value =
+    data?.city || "";
+  document.getElementById("profileInstagram").value =
+    data?.instagram || "";
+  document.getElementById("profileWebsite").value =
+    data?.website || "";
   hideNotice("profileNotice");
 }
-}
-
 function closeProfile() {
   document.getElementById("profileEditor").classList.add("hidden");
 }
-
 /* ==========================================
    SAVE PROFILE
 ========================================== */
-
 async function saveProfile() {
   if (!currentUser) {
-    showNotice("profileNotice", "Please log in again.", "error");
+    showNotice(
+      "profileNotice",
+      "Please log in again.",
+      "error"
+    );
     return;
   }
-
   const profile = {
     id: currentUser.id,
     full_name: document.getElementById("profileName").value.trim(),
@@ -1118,108 +1101,142 @@ async function saveProfile() {
     instagram: document.getElementById("profileInstagram").value.trim(),
     website: document.getElementById("profileWebsite").value.trim()
   };
-
   if (!profile.full_name) {
-    showNotice("profileNotice", "Please enter your name or brand name.", "error");
+    showNotice(
+      "profileNotice",
+      "Please enter your name or brand name.",
+      "error"
+    );
     return;
   }
-
-  const button = document.querySelector("#profileEditor button.btn-primary");
+  const button = document.querySelector(
+    "#profileEditor button.btn-primary"
+  );
   button.disabled = true;
   button.textContent = "Saving...";
-
-  const { error } = await db
-    .from("profiles")
-    .upsert(profile, { onConflict: "id" });
-
-  button.disabled = false;
-  button.textContent = "Save profile";
-
-  if (error) {
-    showNotice("profileNotice", "Could not save: " + error.message, "error");
-    return;
+  try {
+    const { error } = await db
+      .from("profiles")
+      .upsert(profile, { onConflict: "id" });
+    if (error) {
+      showNotice(
+        "profileNotice",
+        "Could not save: " + error.message,
+        "error"
+      );
+      return;
+    }
+    await loadDirectory();
+    showNotice(
+      "profileNotice",
+      "Your profile has been saved successfully!",
+      "success"
+    );
+    document.getElementById("welcomeName").textContent =
+      "Welcome, " + profile.full_name + "!";
+  } catch (error) {
+    showNotice(
+      "profileNotice",
+      "Could not save: " + error.message,
+      "error"
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = "Save profile";
   }
-
-  await loadDirectory();
-
-  showNotice("profileNotice", "Your profile has been saved successfully!", "success");
-
-  document.getElementById("welcomeName").textContent =
-    "Welcome, " + profile.full_name + "!";
 }
-
 /* ==========================================
    LOAD REAL PUBLIC DIRECTORY
 ========================================== */
-
 async function loadDirectory() {
   const grid = document.getElementById("directoryGrid");
-
-  grid.innerHTML = '<div class="empty-state">Loading members...</div>';
-
+  if (!grid) return;
+  grid.innerHTML =
+    '<div class="empty-state">Loading members...</div>';
   const { data, error } = await db
     .from("profiles")
-    .select("id, full_name, user_type, category, about, country, city, instagram, website")
+    .select(
+      "id, full_name, user_type, category, about, country, city, instagram, website"
+    )
     .order("created_at", { ascending: false });
-
   if (error) {
     grid.innerHTML = `
       <div class="empty-state">
         <h3>Directory could not load</h3>
         <p>Database access needs to be checked.</p>
-        <p style="font-size:12px;margin-top:8px;">${escapeHTML(error.message)}</p>
+        <p style="font-size:12px;margin-top:8px;">
+          ${escapeHTML(error.message)}
+        </p>
       </div>
     `;
     return;
   }
-
   allProfiles = data || [];
   filterDirectory();
 }
-
 /* ==========================================
    RENDER DIRECTORY CARDS
 ========================================== */
-
 function renderProfiles(profiles) {
   const grid = document.getElementById("directoryGrid");
-
   if (!profiles.length) {
     grid.innerHTML = `
       <div class="empty-state">
         <h3>No members found yet</h3>
         <p>Be one of the first to create a Connectify profile!</p>
-        <button class="btn btn-primary" style="margin-top:15px;" onclick="openAuth('signup')">
+        <button
+          class="btn btn-primary"
+          style="margin-top:15px;"
+          onclick="openAuth('signup')"
+        >
           Join Connectify
         </button>
       </div>
     `;
     return;
   }
-
   grid.innerHTML = profiles.map(profile => {
-    const name = escapeHTML(profile.full_name || "Connectify Member");
-    const type = escapeHTML(profile.user_type || "Member");
-    const category = escapeHTML(profile.category || "General");
+    const name = escapeHTML(
+      profile.full_name || "Connectify Member"
+    );
+    const type = escapeHTML(
+      profile.user_type || "Member"
+    );
+    const category = escapeHTML(
+      profile.category || "General"
+    );
     const city = escapeHTML(profile.city || "");
     const country = escapeHTML(profile.country || "");
-    const about = escapeHTML(profile.about || "This member hasn't added a description yet.");
-    const location = [city, country].filter(Boolean).join(", ");
-    const initial = escapeHTML((profile.full_name || "C").charAt(0).toUpperCase());
-
+    const about = escapeHTML(
+      profile.about ||
+      "This member hasn't added a description yet."
+    );
+    const location = [city, country]
+      .filter(Boolean)
+      .join(", ");
+    const initial = escapeHTML(
+      (profile.full_name || "C").charAt(0).toUpperCase()
+    );
+    const memberId = escapeHTML(profile.id);
     return `
       <article class="profile-card">
         <div class="avatar">${initial}</div>
         <h3>${name}</h3>
-        <div class="profile-meta">${type} · ${category}${location ? " · " + location : ""}</div>
+        <div class="profile-meta">
+          ${type} · ${category}${location ? " · " + location : ""}
+        </div>
         <p class="profile-about">${about}</p>
         <div class="card-actions">
-          <button class="btn btn-primary"
-            onclick="connectWithMember('${escapeHTML(profile.id)}')">
+          <button
+            class="btn btn-primary"
+            onclick="connectWithMember('${memberId}')"
+          >
             Connect
           </button>
-          <button class="btn btn-outline"
-            onclick="viewMember('${escapeHTML(profile.id)}')">
+          <button
+            class="btn btn-outline"
+            onclick="viewMember('${memberId}')"
+          >
             View details
           </button>
         </div>
@@ -1227,16 +1244,21 @@ function renderProfiles(profiles) {
     `;
   }).join("");
 }
-
 /* ==========================================
    SEARCH AND FILTER
 ========================================== */
-
 function filterDirectory() {
-  const search = document.getElementById("searchInput").value.toLowerCase().trim();
-  const type = document.getElementById("typeFilter").value.toLowerCase();
-  const location = document.getElementById("locationFilter").value.toLowerCase().trim();
-
+  const search = document
+    .getElementById("searchInput")
+    .value.toLowerCase()
+    .trim();
+  const type = document
+    .getElementById("typeFilter")
+    .value.toLowerCase();
+  const location = document
+    .getElementById("locationFilter")
+    .value.toLowerCase()
+    .trim();
   const filtered = allProfiles.filter(profile => {
     const searchable = [
       profile.full_name,
@@ -1246,80 +1268,87 @@ function filterDirectory() {
       profile.city,
       profile.country
     ].join(" ").toLowerCase();
-
-    const matchesSearch = !search || searchable.includes(search);
-    const matchesType = !type || (profile.user_type || "").toLowerCase() === type;
-    const matchesLocation = !location ||
-      [profile.city, profile.country].join(" ").toLowerCase().includes(location);
-
-    return matchesSearch && matchesType && matchesLocation;
+    const matchesSearch =
+      !search || searchable.includes(search);
+    const matchesType =
+      !type ||
+      (profile.user_type || "").toLowerCase() === type;
+    const matchesLocation =
+      !location ||
+      [profile.city, profile.country]
+        .join(" ")
+        .toLowerCase()
+        .includes(location);
+    return (
+      matchesSearch &&
+      matchesType &&
+      matchesLocation
+    );
   });
-
   renderProfiles(filtered);
 }
-
 /* ==========================================
    MEMBER DETAILS
 ========================================== */
-
 function viewMember(id) {
-  const profile = allProfiles.find(item => item.id === id);
+  const profile = allProfiles.find(
+    item => item.id === id
+  );
   if (!profile) return;
-
   const details = [
     profile.full_name || "Connectify Member",
     profile.user_type || "Member",
     profile.category || "No category added",
-    [profile.city, profile.country].filter(Boolean).join(", "),
+    [profile.city, profile.country]
+      .filter(Boolean)
+      .join(", "),
     "",
     profile.about || "No description added."
   ].join("\n");
-
   alert(details);
 }
-
 /* ==========================================
    CONNECT ACTION
 ========================================== */
-
 function connectWithMember(id) {
-  const profile = allProfiles.find(item => item.id === id);
+  const profile = allProfiles.find(
+    item => item.id === id
+  );
   if (!profile) return;
-
   if (!currentUser) {
     openAuth("signup");
     return;
   }
-
   if (profile.id === currentUser.id) {
     alert("This is your own profile.");
     return;
   }
-
   const instagram = safeExternalUrl(profile.instagram);
   const website = safeExternalUrl(profile.website);
-
   if (instagram || website) {
     const choice = instagram && website
-      ? confirm("Open this member's Instagram? Press Cancel to open their website.")
+      ? confirm(
+          "Open this member's Instagram? Press Cancel to open their website."
+        )
       : true;
-
     const destination = instagram && website
       ? (choice ? instagram : website)
       : (instagram || website);
-
-    window.open(destination, "_blank", "noopener,noreferrer");
+    window.open(
+      destination,
+      "_blank",
+      "noopener,noreferrer"
+    );
   } else {
-    alert("This member hasn't added public contact links yet.");
+    alert(
+      "This member hasn't added public contact links yet."
+    );
   }
 }
-
 /* ==========================================
    START APP
 ========================================== */
-
 restoreSession();
 </script>
-
 </body>
 </html>
