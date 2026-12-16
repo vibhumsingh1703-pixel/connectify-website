@@ -4,7 +4,7 @@ This phase prepares private database storage for notification preferences, brows
 
 ## Safety and scope
 
-- Additive only: it creates three new tables and one small timestamp trigger function.
+- Additive only: it creates four new tables and one small timestamp trigger function.
 - It does not alter the existing `profiles`, `notifications`, `messages`, `connection_requests`, or collaboration tables.
 - It does not disable or weaken existing Row Level Security.
 - Phone numbers are stored in a private preferences table, not in public profiles.
