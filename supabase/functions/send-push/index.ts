@@ -30,7 +30,7 @@ Deno.serve(async (req: Request) => {
   const userId = String(input.user_id || "");
   const title = String(input.title || "Connectify").slice(0, 80);
   const body = String(input.body || "You have a new update.").slice(0, 220);
-  const eventKey = String(input.event_key || crypto.randomUUID()).slice(0, 180);
+  const eventKey = String(input.event_key || crypto.randomUUID()).slice(0, 140) + ":" + userId;
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(userId)) {
     return jsonResponse({ error: "A valid user_id is required." }, 400);
   }
