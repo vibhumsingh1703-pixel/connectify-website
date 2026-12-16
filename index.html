@@ -399,9 +399,9 @@ $("welcomeName").textContent="Welcome, "+profile.full_name+"!";notice("profileNo
 
 /* PUBLIC DIRECTORY */
 async function loadDirectory(){
-if(!db)return;const grid=$("directoryGrid");if(!grid)return;grid.innerHTML='<div class="empty-state">Loading members...</div>';
+if(!db)return;const grid=$("directoryGrid");if(grid)grid.innerHTML='<div class="empty-state">Loading members...</div>';
 const {data,error}=await db.from("profiles").select("id,full_name,user_type,category,about,country,city,instagram,website,photo_url").order("created_at",{ascending:false});
-if(error){grid.innerHTML=`<div class="empty-state">Directory could not load: ${escapeHTML(error.message)}</div>`;return}allProfiles=data||[];filterDirectory();
+if(error){if(grid)grid.innerHTML=`<div class="empty-state">Directory could not load: ${escapeHTML(error.message)}</div>`;return}allProfiles=data||[];filterDirectory();
 }
 function filterDirectory(){
 const search=($("searchInput")?.value||"").toLowerCase().trim(),type=($("typeFilter")?.value||"").toLowerCase(),location=($("locationFilter")?.value||"").toLowerCase().trim();
