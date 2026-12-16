@@ -497,18 +497,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 </div></div>
 
-<div id="profileModal" class="modal-backdrop hidden"><div class="modal profile-editor"><button class="modal-close" onclick="closeProfile()">×</button><h2>Edit your profile</h2><div id="profileNotice" class="notice"></div>
-<label class="form-label">Profile photo</label><input id="profilePhoto" class="field" type="file" accept="image/*">
-<label class="form-label">Full name / Brand name</label><input id="profileName" class="field" maxlength="100">
-<label class="form-label">Account type</label><select id="profileType" class="field"><option>Business</option><option>Creator</option><option>Service Provider</option></select>
-<label class="form-label">Category</label><input id="profileCategory" class="field" maxlength="100">
-<label class="form-label">About</label><textarea id="profileAbout" class="field" maxlength="1000"></textarea>
-<label class="form-label">Country</label><input id="profileCountry" class="field" maxlength="100">
-<label class="form-label">City</label><input id="profileCity" class="field" maxlength="100">
-<label class="form-label">Instagram username or link</label><input id="profileInstagram" class="field" maxlength="250">
-<label class="form-label">Website</label><input id="profileWebsite" class="field" maxlength="250">
-<div class="card-actions" style="margin-top:17px"><button class="btn btn-primary" onclick="saveProfile()">Save profile</button><button class="btn btn-outline" onclick="closeProfile()">Cancel</button></div>
-</div></div>
+<div id="profileModal" class="modal-backdrop hidden"><div class="modal profile-editor profile-studio"><button class="modal-close" onclick="closeProfile()" aria-label="Close">×</button>
+<div class="profile-studio-head"><span class="preview-eyebrow">YOUR CONNECTIFY IDENTITY</span><h2>Manage your profile</h2><p>Shape how the Connectify community sees you. Your preview updates as you edit.</p></div>
+<div class="profile-studio-layout">
+<div class="profile-studio-fields">
+<div id="profileNotice" class="notice"></div>
+<section class="profile-studio-section"><h3>Profile photo</h3><div class="profile-photo-upload"><input id="profilePhoto" class="field" type="file" accept="image/*" onchange="previewProfilePhoto(this)"></div><p style="font-size:11px;color:#91a2c8;margin-top:7px">Choose an image up to 5 MB. JPG, PNG and other common image formats are supported.</p></section>
+<section class="profile-studio-section"><h3>Identity</h3><label class="form-label">Full name / Brand name</label><input id="profileName" class="field" maxlength="100" placeholder="Your name or brand" oninput="updateProfilePreview()"><label class="form-label">Account type</label><select id="profileType" class="field" onchange="updateProfilePreview()"><option>Business</option><option>Creator</option><option>Service Provider</option></select><label class="form-label">Category</label><input id="profileCategory" class="field" maxlength="100" placeholder="e.g. Fashion, Design, Technology" oninput="updateProfilePreview()"></section>
+<section class="profile-studio-section"><h3>Your introduction</h3><label class="form-label">About</label><textarea id="profileAbout" class="field" maxlength="1000" rows="5" placeholder="Tell the community what you do and what you're looking to connect about..." oninput="updateProfilePreview()"></textarea></section>
+<section class="profile-studio-section"><h3>Location & links</h3><div class="form-grid"><div><label class="form-label">Country</label><input id="profileCountry" class="field" maxlength="100" placeholder="Country" oninput="updateProfilePreview()"></div><div><label class="form-label">City</label><input id="profileCity" class="field" maxlength="100" placeholder="City" oninput="updateProfilePreview()"></div></div><label class="form-label">Instagram username or link</label><input id="profileInstagram" class="field" maxlength="250" placeholder="@yourusername or link" oninput="updateProfilePreview()"><label class="form-label">Website</label><input id="profileWebsite" class="field" maxlength="250" placeholder="https://yourwebsite.com" oninput="updateProfilePreview()"></section>
+<div class="profile-studio-actions"><button class="btn btn-primary" onclick="saveProfile()">Save changes</button><button class="btn btn-outline" onclick="closeProfile()">Cancel</button></div>
+</div>
+<aside class="profile-studio-preview"><span class="preview-eyebrow">LIVE PROFILE PREVIEW</span><div class="profile-live-card"><div id="profilePreviewAvatar" class="profile-live-avatar">C</div><h3 id="profilePreviewName">Your name or brand</h3><span id="profilePreviewType" class="profile-live-type">Business</span><div id="profilePreviewCategory" class="profile-live-meta">Your category</div><div id="profilePreviewLocation" class="profile-live-meta">Your location</div><p id="profilePreviewAbout" class="profile-live-about">Your introduction will appear here as you type.</p></div><div class="profile-completion"><div class="profile-completion-top"><span>PROFILE COMPLETION</span><span id="profileCompletionValue">0%</span></div><div class="profile-progress-track"><div id="profileCompletionBar" class="profile-progress-fill"></div></div><p style="font-size:11px;color:#91a2c8;margin-top:9px">A complete profile helps members understand who you are and what you offer.</p></div></aside>
+</div></div></div>
 
 <script>
 const SUPABASE_URL="https://oxvkaabklsqmkosccwmp.supabase.co";
@@ -632,11 +633,34 @@ notice("recoveryNotice","Your email is verified. Create your new password below.
 });
 
 /* PROFILE EDITOR */
+let currentProfilePhotoUrl="";
 function openProfile(){if(!requireLogin())return;$("profileModal").classList.remove("hidden");clearNotice("profileNotice");loadOwnProfile()}
 function closeProfile(){$("profileModal").classList.add("hidden")}
+function updateProfilePreview(){
+const name=$("profileName").value.trim()||"Your name or brand";
+const type=$("profileType").value||"Business";
+const category=$("profileCategory").value.trim()||"Your category";
+const city=$("profileCity").value.trim(),country=$("profileCountry").value.trim();
+const location=[city,country].filter(Boolean).join(", ")||"Your location";
+const about=$("profileAbout").value.trim()||"Your introduction will appear here as you type.";
+$("profilePreviewName").textContent=name;$("profilePreviewType").textContent=type;$("profilePreviewCategory").textContent=category;$("profilePreviewLocation").textContent=location;$("profilePreviewAbout").textContent=about;
+const avatar=$("profilePreviewAvatar");
+if(currentProfilePhotoUrl){avatar.innerHTML="";const img=document.createElement("img");img.src=currentProfilePhotoUrl;img.alt="Profile photo preview";avatar.appendChild(img)}
+else{avatar.textContent=name==="Your name or brand"?"C":name.split(/\s+/).map(part=>part[0]).join("").slice(0,2).toUpperCase()}
+const checks=[$("profileName").value.trim(),$("profileCategory").value.trim(),$("profileAbout").value.trim(),city,country,$("profileInstagram").value.trim(),$("profileWebsite").value.trim(),currentProfilePhotoUrl||$("profilePhoto").files.length>0];
+const percent=Math.round(checks.filter(Boolean).length/checks.length*100);
+$("profileCompletionValue").textContent=percent+"%";$("profileCompletionBar").style.width=percent+"%";
+}
+function previewProfilePhoto(input){
+const file=input.files?.[0];if(!file)return;
+if(!file.type.startsWith("image/")){notice("profileNotice","Please choose an image file.","error");input.value="";return}
+if(file.size>5*1024*1024){notice("profileNotice","Profile photo must be smaller than 5 MB.","error");input.value="";return}
+const reader=new FileReader();reader.onload=()=>{currentProfilePhotoUrl=String(reader.result);updateProfilePreview()};reader.readAsDataURL(file);
+}
 async function loadOwnProfile(){
 try{const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();if(error)throw error;
 $("profileName").value=data?.full_name||currentUser.user_metadata?.full_name||"";$("profileType").value=data?.user_type||currentUser.user_metadata?.user_type||"Business";$("profileCategory").value=data?.category||"";$("profileAbout").value=data?.about||"";$("profileCountry").value=data?.country||"";$("profileCity").value=data?.city||"";$("profileInstagram").value=data?.instagram||"";$("profileWebsite").value=data?.website||"";
+currentProfilePhotoUrl=data?.photo_url||"";$("profilePhoto").value="";updateProfilePreview();
 }catch(e){notice("profileNotice","Could not load profile: "+e.message,"error")}
 }
 async function saveProfile(){
@@ -645,9 +669,9 @@ try{
 let photoUrl=null;const file=$("profilePhoto").files[0];
 if(file){if(!file.type.startsWith("image/"))throw new Error("Please select an image.");if(file.size>5*1024*1024)throw new Error("Profile photo must be smaller than 5 MB.");const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");const path=currentUser.id+"/"+Date.now()+"."+ext;const {error:uploadError}=await db.storage.from("connectify-avatars").upload(path,file,{upsert:true,contentType:file.type});if(uploadError)throw uploadError;const {data:urlData}=db.storage.from("connectify-avatars").getPublicUrl(path);photoUrl=urlData.publicUrl}
 const profile={id:currentUser.id,full_name:$("profileName").value.trim(),user_type:$("profileType").value,category:$("profileCategory").value.trim(),about:$("profileAbout").value.trim(),country:$("profileCountry").value.trim(),city:$("profileCity").value.trim(),instagram:$("profileInstagram").value.trim(),website:$("profileWebsite").value.trim()};
-if(!profile.full_name)throw new Error("Please enter your name or brand name.");if(photoUrl)profile.photo_url=photoUrl;
+if(!profile.full_name)throw new Error("Please enter your name or brand name.");if(photoUrl)profile.photo_url=photoUrl;else if(currentProfilePhotoUrl&&!currentProfilePhotoUrl.startsWith("data:"))profile.photo_url=currentProfilePhotoUrl;
 const {error}=await db.from("profiles").upsert(profile,{onConflict:"id"});if(error)throw error;
-$("welcomeName").textContent="Welcome, "+profile.full_name+"!";notice("profileNotice","Profile saved successfully!","success");$("profilePhoto").value="";loadDirectory();
+if(photoUrl)currentProfilePhotoUrl=photoUrl;updateProfilePreview();$("welcomeName").textContent="Welcome, "+profile.full_name+"!";notice("profileNotice","Profile saved successfully!","success");$("profilePhoto").value="";loadDirectory();
 }catch(e){notice("profileNotice",e.message,"error")}finally{button.disabled=false;button.textContent="Save profile"}
 }
 
@@ -674,7 +698,43 @@ const p=allProfiles.find(x=>x.id===id);if(!p)return;const links=[];const instagr
 if(instagram)links.push(`<p><a href="${escapeHTML(instagram)}" target="_blank" rel="noopener noreferrer">Instagram profile</a></p>`);if(website)links.push(`<p><a href="${escapeHTML(website)}" target="_blank" rel="noopener noreferrer">Website</a></p>`);
 const content=`<div style="text-align:center">${avatarHTML(p)}<h2>${escapeHTML(p.full_name)}</h2><p class="muted">${escapeHTML(p.user_type)} · ${escapeHTML(p.category)}</p><p>${escapeHTML([p.city,p.country].filter(Boolean).join(", "))}</p></div><hr style="margin:14px 0;border:0;border-top:1px solid #e1e8f0"><p>${escapeHTML(p.about||"No description added.")}</p>${links.join("")}`;
 const win=window.open("","_blank");if(!win){alert((p.full_name||"Member")+"\n"+(p.about||"No description added."));return}
-win.document.write(`<!DOCTYPE html><html><head><title>Connectify profile</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial;background:#f4f7fb;padding:25px;color:#17263b;max-width:600px;margin:auto}.card{background:white;padding:25px;border-radius:15px}h2{color:#071b36}.avatar{width:65px;height:65px;border-radius:50%;overflow:hidden;background:#071b36;color:white;display:grid;place-items:center;margin:auto}.avatar img{width:100%;height:100%;object-fit:cover}a{color:#071b36}</style></head><body><div class="card">${content}</div></body></html>`);win.document.close();
+win.document.write(`<!DOCTYPE html><html><head><title>Connectify profile</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial;background:#f4f7fb;padding:25px;color:#17263b;max-width:600px;margin:auto}.card{background:white;padding:25px;border-radius:15px}h2{color:#071b36}.avatar{width:65px;height:65px;border-radius:50%;overflow:hidden;background:#071b36;color:white;display:grid;place-items:center;margin:auto}.avatar img{width:100%;height:100%;object-fit:cover}a{color:#071b36}
+/* MIDNIGHT GLASS PROFILE STUDIO */
+#profileModal .profile-studio{width:min(1080px,96vw);max-width:1080px;max-height:92vh;padding:0;overflow:hidden;border:1px solid rgba(154,177,255,.22);background:linear-gradient(145deg,#09152e,#101b3b 58%,#171b45);color:#eef3ff;box-shadow:0 35px 110px rgba(0,0,0,.55)}
+#profileModal .profile-studio-head{padding:25px 30px 19px;border-bottom:1px solid rgba(180,198,255,.13);background:radial-gradient(ellipse at 85% 0,rgba(103,90,231,.23),transparent 48%)}
+#profileModal .profile-studio-head h2{color:#fff;font-size:25px;letter-spacing:-.7px;margin:0}
+#profileModal .profile-studio-head p{color:#aebbd9;font-size:13px;margin-top:4px}
+#profileModal .profile-studio .modal-close{color:#d9e3ff;right:20px;top:15px;z-index:2}
+#profileModal .profile-studio-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:20px;padding:22px 25px 25px;max-height:calc(92vh - 90px);overflow:auto}
+#profileModal .profile-studio-fields{min-width:0}
+#profileModal .profile-studio-section{padding:17px;border:1px solid rgba(163,184,255,.14);border-radius:17px;background:rgba(255,255,255,.045);box-shadow:inset 0 1px rgba(255,255,255,.035);margin-bottom:13px}
+#profileModal .profile-studio-section h3{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:#aebdff;margin-bottom:9px}
+#profileModal .profile-studio label,#profileModal .profile-studio .form-label{color:#dce6ff;font-size:12px;margin:10px 0 5px}
+#profileModal .profile-studio .field{background:rgba(5,13,33,.68);border:1px solid rgba(163,184,255,.2);color:#f5f7ff;border-radius:11px;padding:12px 13px}
+#profileModal .profile-studio .field::placeholder{color:#8291b4}
+#profileModal .profile-studio .field:focus{border-color:#8295ff;box-shadow:0 0 0 3px rgba(107,123,255,.18)}
+#profileModal .profile-studio select option{background:#101b3b;color:#fff}
+#profileModal .profile-photo-upload{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+#profileModal .profile-photo-upload .field{flex:1;min-width:180px}
+#profileModal .profile-studio-preview{align-self:start;position:sticky;top:0;padding:19px;border:1px solid rgba(160,179,255,.2);border-radius:19px;background:linear-gradient(150deg,rgba(75,91,190,.18),rgba(255,255,255,.045));box-shadow:0 18px 45px rgba(0,0,0,.2)}
+#profileModal .preview-eyebrow{font-size:10px;letter-spacing:1.5px;color:#aebdff;font-weight:800}
+#profileModal .profile-live-card{margin-top:14px;padding:20px;border-radius:17px;border:1px solid rgba(173,190,255,.2);background:linear-gradient(145deg,rgba(14,27,60,.98),rgba(24,31,76,.94));box-shadow:0 15px 35px rgba(0,0,0,.22);overflow-wrap:anywhere}
+#profileModal .profile-live-avatar{width:76px;height:76px;border-radius:23px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#4567dc,#9a69e8);color:white;font-size:25px;font-weight:850;margin-bottom:15px;box-shadow:0 8px 28px rgba(83,103,230,.3)}
+#profileModal .profile-live-avatar img{width:100%;height:100%;object-fit:cover}
+#profileModal .profile-live-card h3{font-size:21px;color:#fff;line-height:1.2;overflow-wrap:anywhere}
+#profileModal .profile-live-type{display:inline-flex;margin-top:9px;padding:5px 10px;border-radius:30px;background:rgba(111,129,255,.16);color:#cbd4ff;font-size:10px;font-weight:750}
+#profileModal .profile-live-meta{font-size:12px;color:#b1bfdf;margin-top:10px}
+#profileModal .profile-live-about{font-size:13px;color:#d1daf0;line-height:1.65;margin-top:15px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:42px}
+#profileModal .profile-completion{margin-top:20px;padding:15px;border-radius:14px;background:rgba(5,13,33,.48);border:1px solid rgba(173,190,255,.13)}
+#profileModal .profile-completion-top{display:flex;justify-content:space-between;gap:10px;color:#dfe6ff;font-size:11px;font-weight:750}
+#profileModal .profile-progress-track{height:7px;border-radius:10px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:10px}
+#profileModal .profile-progress-fill{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#4e8cff,#a36bff);transition:width .35s ease;box-shadow:0 0 15px rgba(117,126,255,.55)}
+#profileModal .profile-studio-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#profileModal .profile-studio-actions .btn-primary{background:linear-gradient(110deg,#397cff,#875bfa);color:#fff;box-shadow:0 8px 22px rgba(82,104,255,.28)}
+#profileModal .profile-studio-actions .btn-outline{background:rgba(255,255,255,.06);color:#e5ebff;border:1px solid rgba(173,190,255,.2)}
+#profileModal .profile-studio .notice{background:rgba(67,190,139,.13);color:#9af0c5;border:1px solid rgba(67,190,139,.2)}
+@media(max-width:720px){#profileModal .profile-studio{width:100%;max-width:none;max-height:94vh;border-radius:19px}#profileModal .profile-studio-head{padding:22px 20px 16px}#profileModal .profile-studio-layout{grid-template-columns:1fr;padding:15px;gap:14px;max-height:calc(94vh - 80px)}#profileModal .profile-studio-preview{position:static;grid-row:1}#profileModal .profile-live-card{padding:17px}#profileModal .profile-studio-section{padding:14px}}
+</style></head><body><div class="card">${content}</div></body></html>`);win.document.close();
 }
 
 /* CONNECTION REQUESTS */
