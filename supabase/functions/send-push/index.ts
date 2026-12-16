@@ -45,6 +45,18 @@ Deno.serve(async (req: Request) => {
   try {
     webpush.setVapidDetails(vapidSubject, vapidPublicKey, vapidPrivateKey);
     const supabase = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    const { data: preferences, error: preferenceError } = await supabase
+      .from("notification_preferences").select("push_enabled").eq("user_id", userId).maybeSingle();
+    if (preferenceError) throw preferenceError;
+    if (!preferences?.push_enabled) {
+      await supabase.from("notification_delivery_log").upsert({
+        event_key: eventKey, user_id: userId, event_type: "push", channel: "push",
+        status: "skipped", provider: "web-push", attempt_count: 0,
+        last_error: "Push notifications are disabled for this user."
+      }, { onConflict: "event_key,channel" });
+      return jsonResponse({ ok: true, sent: 0, skipped: true });
+    }
+
     const { data: subscriptions, error: readError } = await supabase
       .from("connectify_push_subscriptions").select("id, endpoint, p256dh, auth_secret").eq("user_id", userId);
     if (readError) throw readError;
