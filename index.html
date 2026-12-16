@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,6 +68,28 @@ footer{background:linear-gradient(120deg,#030d1d,#071b36);color:#d5e1ef;padding:
 .modal h2{color:var(--navy);margin-bottom:5px;font-size:25px;letter-spacing:-.7px}.modal-subtitle{color:var(--muted);font-size:14px;margin-bottom:18px}.modal .field{margin:6px 0}
 .modal-close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:27px;color:var(--muted)}
 .switch-auth{text-align:center;margin-top:17px;color:var(--muted);font-size:13px}.switch-auth a{color:#245b9c;font-weight:750;cursor:pointer}
+
+/* FORGOT PASSWORD BUTTON */
+.forgot-password-btn{
+display:block;
+width:100%;
+padding:12px;
+margin:8px 0 12px;
+border:1px solid #cbdcf1;
+border-radius:10px;
+background:#edf4fc;
+color:#174a82;
+font-size:14px;
+font-weight:800;
+text-align:center;
+cursor:pointer;
+transition:.2s;
+}
+.forgot-password-btn:hover{
+background:#dceafa;
+border-color:#3979c9;
+}
+
 .notice{display:none;padding:12px 14px;border-radius:10px;margin:11px 0;font-size:13px}.notice.show{display:block}.notice.error{background:#fff0ee;color:#b83c32}.notice.success{background:#eaf8f1;color:#16845b}.notice.info{background:#edf4fc;color:var(--navy)}
 .item{padding:15px 0;border-bottom:1px solid var(--border)}.item:last-child{border-bottom:0}.item p{font-size:14px;white-space:pre-wrap}.item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .chat-layout{display:grid;grid-template-columns:280px 1fr;gap:15px}.chat-list{max-height:480px;overflow:auto}
@@ -164,7 +188,7 @@ footer{background:linear-gradient(120deg,#030d1d,#071b36);color:#d5e1ef;padding:
 <h2>Welcome back</h2><p class="modal-subtitle">Log in to your Connectify account.</p><div id="loginNotice" class="notice"></div>
 <input id="loginEmail" class="field" type="email" placeholder="Email address" autocomplete="email">
 <input id="loginPassword" class="field" type="password" placeholder="Password" autocomplete="current-password">
-<div style="text-align:right;margin:5px 0 12px"><a onclick="openForgotPassword()" style="color:#245b9c;font-size:13px;font-weight:750;cursor:pointer">Forgot password?</a></div>
+<button type="button" class="forgot-password-btn" onclick="openForgotPassword()">Forgot password? Reset your password</button>
 <button class="btn btn-primary full" onclick="handleLogin()">Log in</button>
 <div class="switch-auth">Don't have an account? <a onclick="openAuth('signup')">Sign up</a></div>
 </div>
@@ -446,3 +470,4 @@ restoreSession();
 </script>
 </body>
 </html>
+
