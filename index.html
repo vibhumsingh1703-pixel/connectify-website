@@ -524,8 +524,17 @@ footer {
     <a href="#home">Home</a>
     <a href="#directory">Explore</a>
     <a href="#features">About</a>
-    <button class="btn btn-light" onclick="openAuth('login')">Log in</button>
-    <button class="btn btn-blue" onclick="openAuth('signup')">Join Connectify</button>
+    <button class="btn btn-light" onclick="
+document.getElementById('authModal').classList.remove('hidden');
+document.getElementById('loginForm').classList.remove('hidden');
+document.getElementById('signupForm').classList.add('hidden');
+">Log in</button>
+
+<button class="btn btn-blue" onclick="
+document.getElementById('authModal').classList.remove('hidden');
+document.getElementById('signupForm').classList.remove('hidden');
+document.getElementById('loginForm').classList.add('hidden');
+">Join Connectify</button>
   </nav>
 </header>
 
