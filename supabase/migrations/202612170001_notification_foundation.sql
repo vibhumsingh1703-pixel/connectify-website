@@ -7,24 +7,23 @@ create table if not exists public.notification_preferences (
   push_enabled boolean not null default false,
   email_enabled boolean not null default true,
   whatsapp_enabled boolean not null default false,
-  whatsapp_phone_e164 text,
-  whatsapp_phone_verified_at timestamptz,
-  whatsapp_consent_at timestamptz,
-  whatsapp_opted_out_at timestamptz,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  constraint notification_preferences_phone_format
-    check (whatsapp_phone_e164 is null or (left(whatsapp_phone_e164, 1) = '+' and length(whatsapp_phone_e164) between 9 and 16 and substring(whatsapp_phone_e164 from 2) !~ '[^0-9]')),
-  constraint notification_preferences_whatsapp_consent
-    check (
-      whatsapp_enabled = false
-      or (
-        whatsapp_phone_e164 is not null
-        and whatsapp_phone_verified_at is not null
-        and whatsapp_consent_at is not null
-        and whatsapp_opted_out_at is null
-      )
-    )
+  updated_at timestamptz not null default now()
+);
+
+-- Consent records are written only by trusted server functions after phone verification
+-- and an explicit user opt-in. The browser can read its own record but cannot create or alter it.
+create table if not exists public.whatsapp_notification_consents (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  phone_e164 text not null
+    check (left(phone_e164, 1) = '+' and length(phone_e164) between 9 and 16 and substring(phone_e164 from 2) !~ '[^0-9]'),
+  phone_verified_at timestamptz not null,
+  consent_at timestamptz not null,
+  consent_text_version text not null,
+  consent_source text not null default 'connectify_settings',
+  opted_out_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
 );
 
 create table if not exists public.connectify_push_subscriptions (
@@ -40,6 +39,9 @@ create table if not exists public.connectify_push_subscriptions (
 
 create index if not exists connectify_push_subscriptions_user_id_idx
   on public.connectify_push_subscriptions(user_id);
+
+create index if not exists whatsapp_notification_consents_phone_idx
+  on public.whatsapp_notification_consents(phone_e164);
 
 create table if not exists public.notification_delivery_log (
   id uuid primary key default gen_random_uuid(),
@@ -83,6 +85,12 @@ create trigger connectify_notification_preferences_updated_at
 before update on public.notification_preferences
 for each row execute function public.connectify_set_updated_at();
 
+drop trigger if exists whatsapp_notification_consents_updated_at
+  on public.whatsapp_notification_consents;
+create trigger whatsapp_notification_consents_updated_at
+before update on public.whatsapp_notification_consents
+for each row execute function public.connectify_set_updated_at();
+
 drop trigger if exists connectify_push_subscriptions_updated_at
   on public.connectify_push_subscriptions;
 create trigger connectify_push_subscriptions_updated_at
@@ -97,6 +105,7 @@ for each row execute function public.connectify_set_updated_at();
 
 alter table public.notification_preferences enable row level security;
 alter table public.connectify_push_subscriptions enable row level security;
+alter table public.whatsapp_notification_consents enable row level security;
 alter table public.notification_delivery_log enable row level security;
 
 -- A user can read and manage only their own notification preferences.
@@ -123,6 +132,15 @@ drop policy if exists "Users can delete their notification preferences"
   on public.notification_preferences;
 create policy "Users can delete their notification preferences"
   on public.notification_preferences for delete to authenticated
+  using (auth.uid() = user_id);
+
+-- Users can view only their own verified WhatsApp consent record.
+-- No client-side write policy is intentionally provided: consent must be recorded
+-- by a trusted Edge Function after verification and an explicit opt-in action.
+drop policy if exists "Users can view their own WhatsApp notification consent"
+  on public.whatsapp_notification_consents;
+create policy "Users can view their own WhatsApp notification consent"
+  on public.whatsapp_notification_consents for select to authenticated
   using (auth.uid() = user_id);
 
 -- A user can manage only their own browser push subscriptions.
@@ -159,9 +177,16 @@ grant select, insert, update, delete
   on public.notification_preferences to authenticated;
 grant select, insert, update, delete
   on public.connectify_push_subscriptions to authenticated;
+grant select
+  on public.whatsapp_notification_consents to authenticated;
+revoke insert, update, delete
+  on public.whatsapp_notification_consents from anon, authenticated;
+grant all on public.whatsapp_notification_consents to service_role;
 
 comment on table public.notification_preferences is
   'Private per-user notification channel settings and explicit WhatsApp consent metadata.';
+comment on table public.whatsapp_notification_consents is
+  'Server-managed proof of verified phone number and explicit WhatsApp notification consent; users can read only their own record.';
 comment on table public.connectify_push_subscriptions is
   'Private browser push subscription endpoints and encryption keys, accessible only to the owning user and trusted server functions.';
 comment on table public.notification_delivery_log is
