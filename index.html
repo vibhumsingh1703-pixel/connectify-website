@@ -835,14 +835,27 @@ function showDashboard(user) {
    AUTH MODAL
 ========================================== */
 
-function openAuth(mode) {
-  document.getElementById("authModal").classList.remove("hidden");
+window.openAuth = function(mode) {
+  const modal = document.getElementById("authModal");
+  const login = document.getElementById("loginForm");
+  const signup = document.getElementById("signupForm");
 
-  document.getElementById("loginForm").classList.toggle("hidden", mode !== "login");
-  document.getElementById("signupForm").classList.toggle("hidden", mode !== "signup");
+  if (!modal || !login || !signup) {
+    alert("Connectify login system could not load. Please refresh.");
+    return;
+  }
+
+  modal.classList.remove("hidden");
+  login.classList.toggle("hidden", mode !== "login");
+  signup.classList.toggle("hidden", mode !== "signup");
 
   hideNotice("loginNotice");
   hideNotice("signupNotice");
+};
+
+window.closeAuth = function() {
+  document.getElementById("authModal").classList.add("hidden");
+};
 }
 
 function closeAuth() {
