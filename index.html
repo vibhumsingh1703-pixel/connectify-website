@@ -497,7 +497,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 </div></div>
 
-<div id="profileModal" class="modal-backdrop hidden"><div class="modal profile-editor profile-studio"><button class="modal-close" onclick="closeProfile()" aria-label="Close">×</button>
+<!-- Profile Studio refresh: 2026-12-17 --><div id="profileModal" class="modal-backdrop hidden"><div class="modal profile-editor profile-studio" data-ui-release="profile-studio-refresh-2026-12-17"><button class="modal-close" onclick="closeProfile()" aria-label="Close">×</button>
 <div class="profile-studio-head"><span class="preview-eyebrow">YOUR CONNECTIFY IDENTITY</span><h2>Manage your profile</h2><p>Shape how the Connectify community sees you. Your preview updates as you edit.</p></div>
 <div class="profile-studio-layout">
 <div class="profile-studio-fields">
@@ -734,6 +734,52 @@ win.document.write(`<!DOCTYPE html><html><head><title>Connectify profile</title>
 #profileModal .profile-studio-actions .btn-outline{background:rgba(255,255,255,.06);color:#e5ebff;border:1px solid rgba(173,190,255,.2)}
 #profileModal .profile-studio .notice{background:rgba(67,190,139,.13);color:#9af0c5;border:1px solid rgba(67,190,139,.2)}
 @media(max-width:720px){#profileModal .profile-studio{width:100%;max-width:none;max-height:94vh;border-radius:19px}#profileModal .profile-studio-head{padding:22px 20px 16px}#profileModal .profile-studio-layout{grid-template-columns:1fr;padding:15px;gap:14px;max-height:calc(94vh - 80px)}#profileModal .profile-studio-preview{position:static;grid-row:1}#profileModal .profile-live-card{padding:17px}#profileModal .profile-studio-section{padding:14px}}
+
+/* CONNECTIFY PROFILE STUDIO VISIBILITY + RESPONSIVE NAV FIX — 2026-12-17 */
+#profileModal.modal-backdrop{z-index:100500!important;background:rgba(2,7,22,.86)!important;padding:clamp(10px,2.5vw,28px)!important;backdrop-filter:blur(14px)!important}
+#profileModal .profile-studio{display:block!important;width:min(1120px,96vw)!important;max-width:1120px!important;max-height:94dvh!important;overflow:hidden!important;padding:0!important;border:1px solid rgba(117,155,255,.48)!important;border-radius:26px!important;background:linear-gradient(145deg,#071329 0%,#101d40 52%,#21194b 100%)!important;color:#f3f6ff!important;box-shadow:0 30px 100px rgba(0,0,0,.68),0 0 55px rgba(65,111,255,.18)!important}
+#profileModal .profile-studio-head{position:relative!important;padding:30px 34px 24px!important;border-bottom:1px solid rgba(147,174,255,.2)!important;background:radial-gradient(ellipse at 90% 0,rgba(108,91,255,.36),transparent 55%),linear-gradient(110deg,rgba(32,102,220,.17),rgba(123,75,220,.12))!important}
+#profileModal .profile-studio-head:before{content:"PROFILE STUDIO  •  CONNECTIFY";display:block;margin-bottom:11px;color:#9dbbff;font-size:10px;font-weight:900;letter-spacing:2.1px}
+#profileModal .profile-studio-head h2{color:#fff!important;font-size:clamp(24px,3vw,32px)!important;letter-spacing:-.9px!important}
+#profileModal .profile-studio-head p{color:#b9c7e8!important;font-size:13px!important;max-width:600px}
+#profileModal .profile-studio .modal-close{position:absolute!important;top:18px!important;right:20px!important;width:38px!important;height:38px!important;border:1px solid rgba(172,194,255,.24)!important;border-radius:12px!important;background:rgba(255,255,255,.08)!important;color:#fff!important}
+#profileModal .profile-studio-layout{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(290px,.88fr)!important;gap:22px!important;padding:24px 28px 28px!important;max-height:calc(94dvh - 118px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+#profileModal .profile-studio-section{padding:19px!important;margin:0 0 15px!important;border:1px solid rgba(139,166,255,.22)!important;border-radius:19px!important;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;box-shadow:inset 0 1px rgba(255,255,255,.06),0 12px 28px rgba(0,0,0,.12)!important}
+#profileModal .profile-studio-section h3{color:#aebfff!important;font-size:12px!important;letter-spacing:1.2px!important}
+#profileModal .profile-studio label,#profileModal .profile-studio .form-label{color:#e0e9ff!important}
+#profileModal .profile-studio .field{width:100%!important;min-height:45px!important;border:1px solid rgba(137,165,255,.3)!important;border-radius:12px!important;background:rgba(3,11,29,.78)!important;color:#fff!important}
+#profileModal .profile-studio .field:focus{border-color:#78a5ff!important;box-shadow:0 0 0 3px rgba(71,130,255,.2),0 0 22px rgba(74,116,255,.12)!important}
+#profileModal .profile-studio .field::placeholder{color:#8294bb!important}
+#profileModal .profile-studio-preview{position:sticky!important;top:0!important;align-self:start!important;padding:21px!important;border:1px solid rgba(130,157,255,.3)!important;border-radius:21px!important;background:radial-gradient(ellipse at 50% 0,rgba(89,112,255,.23),transparent 65%),rgba(255,255,255,.055)!important;box-shadow:0 18px 42px rgba(0,0,0,.24)!important}
+#profileModal .profile-live-card{border:1px solid rgba(145,171,255,.3)!important;border-radius:19px!important;background:linear-gradient(145deg,#142b59,#20204f)!important}
+#profileModal .profile-live-avatar{box-shadow:0 0 0 5px rgba(92,133,255,.13),0 0 28px rgba(87,123,255,.3)!important}
+#profileModal .profile-completion{margin-top:16px!important;padding:16px!important;border:1px solid rgba(145,171,255,.2)!important;border-radius:16px!important;background:rgba(4,12,31,.42)!important}
+#profileModal .profile-studio-actions{position:sticky!important;bottom:0!important;padding:14px 0 3px!important;background:linear-gradient(180deg,transparent,rgba(8,19,43,.96) 25%)!important}
+#profileModal .profile-studio-actions .btn-primary{min-height:46px!important;padding:12px 22px!important;border-radius:12px!important;background:linear-gradient(110deg,#287cff,#8657f5)!important;color:#fff!important;box-shadow:0 10px 28px rgba(72,103,255,.32)!important}
+#profileModal .profile-studio-actions .btn-outline{min-height:46px!important;border-radius:12px!important;background:rgba(255,255,255,.07)!important;color:#e9efff!important;border:1px solid rgba(159,181,255,.24)!important}
+@media(max-width:760px) and (orientation:portrait){
+ #dashboard .dashboard-sidebar{padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important}
+ #dashboard .dashboard-nav{justify-content:flex-start!important;gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:3px 2px 7px!important;scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important}
+ #dashboard .dashboard-nav button{flex:0 0 68px!important;width:68px!important;min-width:68px!important;max-width:68px!important;height:58px!important;gap:5px!important;padding:6px 3px!important;white-space:normal!important;font-size:9px!important;line-height:1.15!important;scroll-snap-align:center!important}
+ #dashboard .dashboard-nav button .nav-symbol{font-size:19px!important;line-height:1!important}
+ #dashboard .dashboard-content{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+ #profileModal.modal-backdrop{align-items:center!important;padding:8px!important}
+ #profileModal .profile-studio{width:100%!important;max-width:100%!important;max-height:96dvh!important;border-radius:21px!important}
+ #profileModal .profile-studio-head{padding:23px 20px 18px!important}
+ #profileModal .profile-studio-head:before{font-size:9px!important;letter-spacing:1.5px!important}
+ #profileModal .profile-studio-layout{display:flex!important;flex-direction:column!important;gap:13px!important;padding:14px!important;max-height:calc(96dvh - 108px)!important}
+ #profileModal .profile-studio-preview{position:relative!important;order:-1!important;width:100%!important}
+ #profileModal .profile-studio-section{padding:15px!important}
+ #profileModal .profile-studio-actions{position:sticky!important;bottom:-14px!important;padding:14px 0 14px!important}
+}
+@media(max-width:900px) and (orientation:landscape){
+ #dashboard .dashboard-sidebar{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;height:auto!important;min-height:0!important;padding:5px 10px calc(5px + env(safe-area-inset-bottom))!important;border-right:0!important;border-top:1px solid rgba(133,163,255,.2)!important;z-index:200!important}
+ #dashboard .sidebar-caption,#dashboard .sidebar-bottom{display:none!important}
+ #dashboard .dashboard-nav{display:flex!important;flex-direction:row!important;justify-content:space-around!important;gap:4px!important;overflow:visible!important}
+ #dashboard .dashboard-nav button{flex:1 1 0!important;min-width:0!important;height:48px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:4px 2px!important;font-size:9px!important;white-space:nowrap!important}
+ #dashboard .dashboard-nav button .nav-symbol{font-size:17px!important}
+ #dashboard .dashboard-content{padding-bottom:75px!important}
+}
 </style></head><body><div class="card">${content}</div></body></html>`);win.document.close();
 }
 
