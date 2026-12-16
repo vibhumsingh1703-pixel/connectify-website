@@ -507,19 +507,21 @@ function urlBase64ToUint8Array(value){
 async function loadPushSettings(){
   const button=$("pushToggleButton");
   if(!currentUser||!button)return;
-  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
-    pushNotice("Push notifications are not supported by this browser. On iPhone, use Safari and add Connectify to your Home Screen.","error");
-    button.disabled=true;return;
-  }
   const {data,error}=await db.from("notification_preferences").select("push_enabled").eq("user_id",currentUser.id).maybeSingle();
   if(error){pushNotice("Could not load push settings: "+error.message,"error");return}
   const enabled=Boolean(data?.push_enabled);
   button.textContent=enabled?"Disable push notifications":"Enable push notifications";
   button.className=enabled?"btn btn-outline":"btn btn-primary";
+  const supported=("serviceWorker" in navigator)&&("PushManager" in window)&&("Notification" in window);
+  if(!supported){
+    pushNotice("Push is not supported in this browser. On iPhone, use Safari and add Connectify to your Home Screen. You can still turn off an existing account preference here.","error");
+    button.disabled=!enabled;return;
+  }
+  button.disabled=false;
   if(Notification.permission==="denied"){
     pushNotice("Notifications are blocked in your device settings. Allow them there before enabling Connectify alerts.","error");
   }else{
-    pushNotice(enabled?"Push notifications are enabled for this account on this device.":"Push notifications are currently off. You can enable them whenever you like.","info");
+    pushNotice(enabled?"Push notifications are enabled for this Connectify account.":"Push notifications are currently off. You can enable them whenever you like.","info");
   }
 }
 async function togglePushNotifications(){
@@ -529,16 +531,14 @@ async function togglePushNotifications(){
     const {data:preference,error:preferenceError}=await db.from("notification_preferences").select("push_enabled").eq("user_id",currentUser.id).maybeSingle();
     if(preferenceError)throw preferenceError;
     if(preference?.push_enabled){
-      const registration=await navigator.serviceWorker.getRegistration("./");
+      const registration=("serviceWorker" in navigator)?await navigator.serviceWorker.getRegistration():null;
       const subscription=registration?await registration.pushManager.getSubscription():null;
-      if(subscription){
-        const {error:deleteError}=await db.from("connectify_push_subscriptions").delete().eq("user_id",currentUser.id);
-        if(deleteError)throw deleteError;
-        await subscription.unsubscribe();
-      }
+      const {error:deleteError}=await db.from("connectify_push_subscriptions").delete().eq("user_id",currentUser.id);
+      if(deleteError)throw deleteError;
+      if(subscription)await subscription.unsubscribe();
       const {error}=await db.from("notification_preferences").upsert({user_id:currentUser.id,push_enabled:false},{onConflict:"user_id"});
       if(error)throw error;
-      pushNotice("Push notifications have been turned off for this account on this device.","success");
+      pushNotice("Push notifications have been turned off for this Connectify account.","success");
       await loadPushSettings();return;
     }
     const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -568,7 +568,7 @@ async function togglePushNotifications(){
     if(subscriptionError)throw subscriptionError;
     const {error:saveError}=await db.from("notification_preferences").upsert({user_id:currentUser.id,push_enabled:true},{onConflict:"user_id"});
     if(saveError)throw saveError;
-    pushNotice("Push notifications are enabled on this device. Connectify will send alerts when event delivery is connected.","success");
+    pushNotice("Push notifications are enabled for this Connectify account. Connectify will send alerts when event delivery is connected.","success");
     await loadPushSettings();
   }catch(error){
     console.error("Connectify push setup:",error);
