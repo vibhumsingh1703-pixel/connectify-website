@@ -42,6 +42,34 @@ label{display:block;font-size:10px;font-weight:800;letter-spacing:.6px;text-tran
 footer{text-align:center;color:#7181a4;font-size:10px;padding:28px}
 @media(max-width:900px){.layout{grid-template-columns:220px minmax(0,1fr)}.grid{grid-template-columns:1fr}.filters{padding:17px}}
 @media(max-width:650px){.topbar{height:66px;padding:0 4%}.brand{font-size:22px}.member-label{display:none}.top-actions{gap:6px}.top-actions .btn{padding:9px 10px;font-size:10px}main{padding:22px 4% 45px}.hero{padding:27px 23px;border-radius:18px}.hero:after{right:-160px}.layout{grid-template-columns:1fr}.filters{position:static}.filters .filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.results{padding:15px}.results-head{align-items:flex-start}.results-head h2{font-size:17px}.grid{grid-template-columns:1fr}}
+
+/* CONNECTIFY EXPLORE MOTION SYSTEM */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+button,a,.field,.card,.filters,.results,.modal,.hero{transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s,border-color .28s,background-color .28s,filter .28s}
+button:not(:disabled):active,.btn:not(:disabled):active{transform:scale(.97)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(102,190,255,.6);outline-offset:3px}
+.hero{animation:exploreHeroIn .75s cubic-bezier(.2,.75,.25,1) both}
+.hero:after{animation:exploreOrbit 18s linear infinite}
+.hero .dot{animation:explorePulse 1.8s ease-in-out infinite}
+.card{animation:exploreRise .55s cubic-bezier(.2,.75,.25,1) both}
+.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}.card:nth-child(5){animation-delay:.24s}.card:nth-child(6){animation-delay:.3s}
+.card:hover{transform:translateY(-6px) scale(1.008);border-color:rgba(113,190,255,.65);box-shadow:0 22px 48px rgba(0,65,190,.25)}
+.btn-primary,.btn-connect{position:relative;overflow:hidden;box-shadow:0 8px 25px rgba(76,104,230,.24)}
+.btn-primary:hover,.btn-connect:hover{transform:translateY(-3px);box-shadow:0 13px 32px rgba(76,104,230,.38);filter:brightness(1.1)}
+.btn-ghost:hover,.btn-outline:hover{transform:translateY(-2px);border-color:rgba(127,174,255,.55);background:rgba(105,124,255,.12)}
+.field{transition:border-color .25s,box-shadow .25s,background .25s,transform .25s}
+.field:focus{transform:translateY(-1px);border-color:#7fdcff;box-shadow:0 0 0 4px rgba(109,160,255,.15),0 8px 24px rgba(45,116,255,.12)}
+.filters,.results{animation:exploreRise .7s cubic-bezier(.2,.75,.25,1) both}
+.filters{animation-delay:.08s}.results{animation-delay:.15s}
+.modal-backdrop:not(.hidden) .modal{animation:exploreModalIn .35s cubic-bezier(.2,.75,.25,1) both}
+@keyframes exploreRise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes exploreHeroIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes exploreModalIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes exploreOrbit{to{transform:rotate(360deg)}}
+@keyframes explorePulse{50%{opacity:.5;box-shadow:0 0 22px #67e4bd}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
