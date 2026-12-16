@@ -14,7 +14,7 @@ create table if not exists public.notification_preferences (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint notification_preferences_phone_format
-    check (whatsapp_phone_e164 is null or whatsapp_phone_e164 ~ '^\\+[1-9][0-9]{7,14}$'),
+    check (whatsapp_phone_e164 is null or (left(whatsapp_phone_e164, 1) = '+' and length(whatsapp_phone_e164) between 9 and 16 and substring(whatsapp_phone_e164 from 2) !~ '[^0-9]')),
   constraint notification_preferences_whatsapp_consent
     check (
       whatsapp_enabled = false
