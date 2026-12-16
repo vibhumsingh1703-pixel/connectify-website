@@ -532,7 +532,7 @@ async function togglePushNotifications(){
       const registration=await navigator.serviceWorker.getRegistration("./");
       const subscription=registration?await registration.pushManager.getSubscription():null;
       if(subscription){
-        const {error:deleteError}=await db.from("connectify_push_subscriptions").delete().eq("user_id",currentUser.id).eq("endpoint",subscription.endpoint);
+        const {error:deleteError}=await db.from("connectify_push_subscriptions").delete().eq("user_id",currentUser.id);
         if(deleteError)throw deleteError;
         await subscription.unsubscribe();
       }
