@@ -22,8 +22,8 @@ Deno.serve(async (req: Request) => {
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const vapidPublicKey = Deno.env.get("VAPID_PUBLIC_KEY");
   const vapidPrivateKey = Deno.env.get("VAPID_PRIVATE_KEY");
-  const vapidSubject = Deno.env.get("VAPID_SUBJECT") || "mailto:hello@connectify.global";
-  if (!supabaseUrl || !vapidPublicKey || !vapidPrivateKey) return jsonResponse({ error: "Push delivery is not configured." }, 503);
+  const vapidSubject = Deno.env.get("VAPID_SUBJECT");
+  if (!supabaseUrl || !vapidPublicKey || !vapidPrivateKey || !vapidSubject) return jsonResponse({ error: "Push delivery is not configured." }, 503);
 
   let input: Record<string, unknown>;
   try { input = await req.json(); } catch { return jsonResponse({ error: "A valid JSON body is required." }, 400); }
