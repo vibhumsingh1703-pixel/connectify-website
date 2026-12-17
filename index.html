@@ -348,17 +348,129 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  #dashboard .luxury-dashboard-grid .dashboard-card,#dashboard .overview-feature-panel,#dashboard .overview-checklist-panel,#dashboard .page-panel .panel{transition:none!important}
 }
 
+
+/* CONNECTIFY 2.0 — PUBLIC EXPERIENCE POLISH */
+#publicSite{background:#070f24;color:#eaf0ff;overflow:hidden}
+#publicSite .connectify-public-header{position:sticky;top:0;z-index:1000;padding:14px clamp(18px,6vw,92px);background:rgba(5,12,29,.88);border-bottom:1px solid rgba(143,164,255,.14);backdrop-filter:blur(22px);box-shadow:0 8px 30px rgba(0,0,0,.13)}
+#publicSite .connectify-public-header .logo{color:#f5f7ff;text-decoration:none;font-size:25px;letter-spacing:-1.1px}
+#publicSite .connectify-public-header .logo span{color:#7ba7ff}
+#publicSite .connectify-public-header nav{gap:clamp(10px,2vw,25px)}
+#publicSite .connectify-public-header nav a{color:#aebbdc;font-size:12px;transition:color .2s}
+#publicSite .connectify-public-header nav a:hover{color:#fff}
+#publicSite .connectify-public-header .btn-light{background:rgba(112,140,219,.1);border:1px solid rgba(150,171,255,.2);color:#e9efff}
+#publicSite .connectify-public-header .btn-blue{background:linear-gradient(115deg,#397dff,#8158f2);color:#fff;box-shadow:0 8px 24px rgba(67,105,255,.25)}
+#publicSite .hero{min-height:760px;padding:90px clamp(22px,7vw,110px) 90px;background:radial-gradient(ellipse at 76% 44%,rgba(108,78,232,.28),transparent 35%),radial-gradient(ellipse at 12% 75%,rgba(34,126,255,.24),transparent 40%),linear-gradient(125deg,#050b1c,#091735 52%,#171747)}
+#publicSite .hero:before{opacity:.1;background-size:62px 62px}
+#publicSite .hero-content{max-width:660px}
+#publicSite .hero h1{font-size:clamp(44px,5.6vw,72px);letter-spacing:-2.8px;line-height:1.06}
+#publicSite .hero h1 span{background:linear-gradient(95deg,#7eb6ff,#c0a4ff,#fff);-webkit-background-clip:text;background-clip:text}
+#publicSite .hero p{color:#b8c6e7;max-width:590px;font-size:16px;line-height:1.85}
+#publicSite .welcome-pill{background:rgba(93,130,255,.1);border-color:rgba(137,165,255,.25);color:#c7d7ff}
+#publicSite .hero-actions .btn-blue{background:linear-gradient(115deg,#3984ff,#8258f2);color:#fff;box-shadow:0 12px 30px rgba(68,104,255,.28)}
+#publicSite .hero-actions .btn-light{background:rgba(255,255,255,.055);border:1px solid rgba(190,205,255,.25);color:#eef2ff}
+#publicSite .hero-stats{gap:clamp(18px,3.5vw,44px);margin-top:42px}
+#publicSite .hero-stats strong{font-size:14px;letter-spacing:.3px}
+#publicSite .hero-stats span{color:#9eafd4;font-size:10px}
+#publicSite .hero-preview{right:clamp(18px,4vw,65px);width:min(40vw,500px);padding:20px;border:1px solid rgba(156,177,255,.22);border-radius:20px;background:linear-gradient(145deg,rgba(25,39,82,.92),rgba(9,19,45,.94));box-shadow:0 30px 85px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(22px);transform:translateY(-45%) perspective(1000px) rotateY(-5deg);animation:connectifyPreviewFloat 7s ease-in-out infinite}
+#publicSite .preview-top{font-size:10px;letter-spacing:1.2px;color:#cdd9ff}
+#publicSite .preview-side span{font-size:9px;color:#91a3ce;padding:9px 6px}
+#publicSite .preview-side span:first-child{background:rgba(76,120,255,.18);color:#dce7ff}
+#publicSite .preview-greeting{font-size:16px}
+#publicSite .preview-sub{font-size:10px;color:#9dadd2;margin:5px 0 16px}
+#publicSite .preview-preview-list{display:grid;gap:8px}
+#publicSite .preview-preview-list>div{display:flex;align-items:center;gap:9px;padding:10px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(161,179,255,.1)}
+#publicSite .preview-mini-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:linear-gradient(135deg,rgba(64,131,255,.25),rgba(137,86,255,.25));color:#b9caff;font-size:16px}
+#publicSite .preview-preview-list>div>span:nth-child(2){display:grid;gap:1px;min-width:0}
+#publicSite .preview-preview-list b{font-size:10px;color:#eaf0ff}
+#publicSite .preview-preview-list small{font-size:8px;color:#91a3ce}
+#publicSite .preview-preview-list i{margin-left:auto;color:#9cb4ff;font-style:normal}
+#publicSite .floating-card{border-color:rgba(168,187,255,.2);background:rgba(22,36,77,.72);box-shadow:0 18px 48px rgba(0,0,0,.25)}
+#publicSite .card-one{left:3%;top:18%}
+#publicSite .card-two{right:3%;top:19%}
+#publicSite .card-three{right:8%;bottom:12%}
+#publicSite .connectify-how,#publicSite .connectify-audience{padding:92px clamp(20px,7vw,110px);background:#090f25}
+#publicSite .connectify-section-heading,#publicSite .connectify-audience .section-heading{max-width:760px;margin:0 auto 42px;text-align:center}
+#publicSite .connectify-kicker{display:inline-block;color:#91aaff;font-size:9px;font-weight:800;letter-spacing:2px;margin-bottom:12px}
+#publicSite .connectify-section-heading h2,#publicSite .connectify-audience .section-heading h2{font-size:clamp(28px,4vw,43px);line-height:1.15;letter-spacing:-1.5px;color:#f2f5ff}
+#publicSite .connectify-section-heading h2 span,#publicSite .connectify-final-cta h2 span{background:linear-gradient(95deg,#77b5ff,#a58bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#publicSite .connectify-section-heading p,#publicSite .connectify-audience .section-heading p{color:#9eafd1;font-size:14px;margin-top:12px}
+#publicSite .connectify-steps{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#publicSite .connectify-step{position:relative;min-height:255px;padding:27px;border-radius:18px;border:1px solid rgba(141,164,241,.14);background:linear-gradient(145deg,rgba(23,36,75,.78),rgba(12,21,48,.86));box-shadow:0 15px 40px rgba(0,0,0,.15);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+#publicSite .connectify-step:hover{transform:translateY(-6px);border-color:rgba(117,154,255,.4);box-shadow:0 22px 55px rgba(0,0,0,.27),0 0 28px rgba(68,105,255,.1)}
+#publicSite .connectify-step-number{position:absolute;right:22px;top:18px;color:rgba(159,179,255,.35);font-size:12px;font-weight:800;letter-spacing:1px}
+#publicSite .connectify-step-icon{width:48px;height:48px;display:grid;place-items:center;margin-bottom:24px;border-radius:14px;background:linear-gradient(135deg,rgba(61,133,255,.24),rgba(139,87,255,.22));border:1px solid rgba(145,170,255,.18);color:#b8ccff;font-size:23px}
+#publicSite .connectify-step h3{font-size:17px;color:#f0f3ff;margin-bottom:9px}
+#publicSite .connectify-step p{max-width:290px;color:#9eafd1;font-size:12px;line-height:1.8}
+#publicSite .connectify-step-line{position:absolute;left:27px;right:27px;bottom:0;height:2px;background:linear-gradient(90deg,#3c86ff,#8c60f2,transparent);opacity:.8}
+#publicSite .connectify-audience{background:linear-gradient(180deg,#090f25,#0c1530)}
+#publicSite .connectify-audience .section-heading{margin-bottom:35px}
+#publicSite .connectify-audience .features{max-width:1120px}
+#publicSite .connectify-audience .feature{position:relative;min-height:250px;padding:27px;background:linear-gradient(145deg,rgba(23,36,75,.85),rgba(11,20,47,.92));border:1px solid rgba(141,164,241,.15);box-shadow:0 16px 42px rgba(0,0,0,.17)}
+#publicSite .connectify-audience .feature:hover{border-color:rgba(117,154,255,.4);box-shadow:0 22px 55px rgba(0,0,0,.25),0 0 25px rgba(68,105,255,.09)}
+#publicSite .connectify-audience .feature-icon{background:linear-gradient(135deg,rgba(61,133,255,.22),rgba(139,87,255,.2));border:1px solid rgba(145,170,255,.16);color:#dce7ff}
+#publicSite .connectify-audience .feature h3{color:#f1f4ff;font-size:17px}
+#publicSite .connectify-audience .feature p{color:#9eafd1;font-size:12px;line-height:1.8}
+#publicSite .connectify-feature-link{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:13px;border-top:1px solid rgba(145,165,231,.12);color:#a9c0ff;font-size:11px;font-weight:750}
+#publicSite .connectify-feature-link b{font-size:15px}
+#publicSite .connectify-final-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 clamp(20px,7vw,110px) 75px;padding:34px clamp(24px,4vw,55px);border-radius:22px;border:1px solid rgba(149,169,255,.2);background:radial-gradient(ellipse at 85% 10%,rgba(137,86,255,.28),transparent 38%),linear-gradient(110deg,#142b5c,#242052);box-shadow:0 25px 60px rgba(0,0,0,.22)}
+#publicSite .connectify-final-cta h2{color:#f5f7ff;font-size:clamp(24px,3vw,35px);letter-spacing:-1px;line-height:1.2}
+#publicSite .connectify-final-cta p{margin-top:8px;color:#b3c1e2;font-size:13px}
+#publicSite .connectify-final-cta .btn{flex-shrink:0;background:linear-gradient(115deg,#3984ff,#8258f2);padding:14px 21px;color:#fff;box-shadow:0 10px 25px rgba(66,104,255,.24)}
+#publicSite .connectify-footer{padding:35px clamp(20px,7vw,110px) 22px;background:#050b1b;border-top:1px solid rgba(144,165,244,.12);text-align:left}
+#publicSite .connectify-footer-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:28px}
+#publicSite .connectify-footer .logo{color:#f5f7ff;text-decoration:none;font-size:24px}
+#publicSite .connectify-footer .logo span{color:#7ba7ff}
+#publicSite .connectify-footer-top p{color:#8fa1c8;font-size:12px}
+#publicSite .connectify-footer-top .btn{background:linear-gradient(115deg,#3984ff,#8258f2);color:#fff}
+#publicSite .connectify-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:18px;border-top:1px solid rgba(144,165,244,.1);color:#7182a8;font-size:10px}
+#publicSite .connectify-footer-bottom div{display:flex;gap:20px}
+#publicSite .connectify-footer-bottom a{color:#91a5d1;text-decoration:none}
+#publicSite .connectify-footer-bottom a:hover{color:#fff}
+@keyframes connectifyPreviewFloat{0%,100%{transform:translateY(-45%) perspective(1000px) rotateY(-5deg)}50%{transform:translateY(-48%) perspective(1000px) rotateY(-2deg)}}
+@media(max-width:1000px){
+ #publicSite .hero{min-height:auto;padding:100px 6% 65px;text-align:center}
+ #publicSite .hero-content{margin:auto}
+ #publicSite .hero h1,#publicSite .hero p{margin-left:auto;margin-right:auto}
+ #publicSite .hero-stats{justify-content:center}
+ #publicSite .hero-preview{position:relative;right:auto;top:auto;transform:none;width:min(100%,560px);margin:42px auto 0;animation:none}
+ #publicSite .hero-actions{justify-content:center}
+ #publicSite .floating-card{display:none}
+}
+@media(max-width:760px){
+ #publicSite .connectify-public-header{align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px}
+ #publicSite .connectify-public-header nav{width:100%;justify-content:center;gap:8px 14px}
+ #publicSite .connectify-public-header nav a{font-size:10px}
+ #publicSite .connectify-public-header nav .btn{font-size:10px;padding:8px 11px}
+ #publicSite .hero{padding:78px 20px 55px}
+ #publicSite .hero h1{font-size:clamp(38px,10vw,54px);letter-spacing:-1.7px}
+ #publicSite .hero p{font-size:14px}
+ #publicSite .hero-stats{gap:18px}
+ #publicSite .hero-stats strong{font-size:12px}
+ #publicSite .hero-stats span{font-size:9px}
+ #publicSite .hero-preview{padding:14px;border-radius:15px}
+ #publicSite .preview-layout{grid-template-columns:72px 1fr;gap:9px}
+ #publicSite .connectify-how,#publicSite .connectify-audience{padding:65px 18px}
+ #publicSite .connectify-steps{grid-template-columns:1fr;gap:12px}
+ #publicSite .connectify-step{min-height:0;padding:23px}
+ #publicSite .connectify-step-icon{margin-bottom:15px}
+ #publicSite .connectify-final-cta{margin:0 18px 48px;padding:25px;flex-direction:column;align-items:flex-start}
+ #publicSite .connectify-footer{padding:28px 20px 18px}
+ #publicSite .connectify-footer-top{align-items:flex-start;flex-wrap:wrap}
+ #publicSite .connectify-footer-bottom{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){#publicSite .hero-preview{animation:none!important}}
+
 </style>
 </head>
 <body>
 
 <div id="publicSite">
-<header>
-<div class="logo">Connecti<span>fy.</span></div>
-<nav>
-<a href="#home">Home</a><a href="./explore/">Explore</a><a href="#features">About</a>
+<header class="connectify-public-header">
+<a class="logo" href="#home" aria-label="Connectify home">Connecti<span>fy.</span></a>
+<nav aria-label="Main navigation">
+<a href="#home">Home</a><a href="#how-it-works">How it works</a><a href="#features">Who it's for</a><a href="./explore/">Explore</a>
 <button class="btn btn-light" onclick="openAuth('login')">Log in</button>
-<button class="btn btn-blue" onclick="openAuth('signup')">Join Connectify</button>
+<button class="btn btn-blue" onclick="openAuth('signup')">Join Connectify <span aria-hidden="true">↗</span></button>
 </nav>
 </header>
 <section class="hero" id="home">
@@ -368,23 +480,34 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <h1>Great things happen when <span>people connect.</span></h1>
 <p>Discover businesses, meet creators, find collaborators and turn meaningful connections into real opportunities.</p>
 <div class="hero-actions"><button class="btn btn-blue" onclick="openAuth('signup')">Get Started →</button><a href="./explore/"><button class="btn btn-light">Explore Connectify</button></a></div>
-<div class="hero-stats"><div><strong>Discover</strong><span>New opportunities</span></div><div><strong>Connect</strong><span>With people worldwide</span></div><div><strong>Grow</strong><span>Together</span></div></div><div class="hero-preview" aria-label="Connectify dashboard preview"><div class="preview-top"><strong>Connectify workspace</strong><span class="preview-dots">•••</span></div><div class="preview-layout"><div class="preview-side"><span>Overview</span><span>Network</span><span>Discover</span><span>Messages</span></div><div class="preview-main"><div class="preview-greeting">Your network is growing</div><div class="preview-sub">A snapshot of your Connectify community</div><div class="preview-stats"><div class="preview-stat"><b>128</b><small>Connections</small></div><div class="preview-stat"><b>24</b><small>Requests</small></div><div class="preview-stat"><b>16</b><small>Leads</small></div></div><div class="preview-chart"></div></div></div></div>
+<div class="hero-stats"><div><strong>Discover</strong><span>People and businesses</span></div><div><strong>Connect</strong><span>Build real relationships</span></div><div><strong>Grow</strong><span>Find new opportunities</span></div></div><div class="hero-preview" aria-label="Illustrative Connectify workspace preview"><div class="preview-top"><strong>YOUR CONNECTIFY WORKSPACE</strong><span class="preview-dots">•••</span></div><div class="preview-layout"><div class="preview-side"><span>Overview</span><span>Network</span><span>Discover</span><span>Messages</span></div><div class="preview-main"><div class="preview-greeting">Make your next connection count.</div><div class="preview-sub">One place to discover, connect and collaborate.</div><div class="preview-preview-list"><div><span class="preview-mini-icon">⌕</span><span><b>Discover members</b><small>Find people and businesses</small></span><i>↗</i></div><div><span class="preview-mini-icon">◎</span><span><b>Build your network</b><small>Grow meaningful connections</small></span><i>↗</i></div><div><span class="preview-mini-icon">◇</span><span><b>Explore opportunities</b><small>Start something together</small></span><i>↗</i></div></div></div></div></div>
 </div>
 <div class="floating-card card-one"><div class="float-icon">🏢</div><div><strong>Businesses</strong><small>Build your network</small></div><span class="float-check">✓</span></div>
 <div class="floating-card card-two"><div class="float-icon">🎨</div><div><strong>Creators</strong><small>Find collaborations</small></div><span class="float-check">✓</span></div>
 <div class="floating-card card-three"><div class="float-icon">🤝</div><div><strong>New connections</strong><small>Start growing today</small></div></div>
 <div class="hero-bottom">SCROLL TO DISCOVER <span>↓</span></div>
 </section>
-<section class="section" id="features">
-<div class="section-heading"><h2>One platform. Endless possibilities.</h2><p>Discover people, build relationships and find your next opportunity.</p></div>
-<div class="features">
-<div class="feature"><div class="feature-icon">🏢</div><h3>For businesses</h3><p>Showcase your brand and discover businesses worth working with.</p></div>
-<div class="feature"><div class="feature-icon">🎨</div><h3>For creators</h3><p>Find brands, collaborators and opportunities to grow your audience.</p></div>
-<div class="feature"><div class="feature-icon">💼</div><h3>For professionals</h3><p>Make your services discoverable and connect with potential clients.</p></div>
+<section class="connectify-how" id="how-it-works">
+<div class="connectify-section-heading"><span class="connectify-kicker">A BETTER WAY TO BUILD YOUR NETWORK</span><h2>From first hello to <span>what's next.</span></h2><p>Make meaningful professional connections without the noise.</p></div>
+<div class="connectify-steps">
+<article class="connectify-step"><span class="connectify-step-number">01</span><div class="connectify-step-icon">✦</div><h3>Create your presence</h3><p>Introduce yourself, your business or the services you offer with a profile that represents you.</p><span class="connectify-step-line"></span></article>
+<article class="connectify-step"><span class="connectify-step-number">02</span><div class="connectify-step-icon">⌕</div><h3>Discover your people</h3><p>Explore businesses, creators and professionals by category and location.</p><span class="connectify-step-line"></span></article>
+<article class="connectify-step"><span class="connectify-step-number">03</span><div class="connectify-step-icon">↗</div><h3>Start something together</h3><p>Send connection requests, start conversations and explore collaboration opportunities.</p><span class="connectify-step-line"></span></article>
 </div>
 </section>
-
-<footer><div class="logo">Connecti<span>fy.</span></div><p>Connect. Collaborate. Grow.</p><p>© 2026 Connectify. All rights reserved.</p></footer>
+<section class="section connectify-audience" id="features">
+<div class="section-heading"><span class="connectify-kicker">MADE FOR PEOPLE WITH IDEAS</span><h2>One platform. Different ambitions.</h2><p>Wherever you're building, there's room to make your next connection.</p></div>
+<div class="features">
+<div class="feature"><div class="feature-icon">🏢</div><h3>Businesses</h3><p>Showcase your brand, meet potential partners and discover businesses worth working with.</p><span class="connectify-feature-link">Build your network <b>↗</b></span></div>
+<div class="feature"><div class="feature-icon">🎨</div><h3>Creators</h3><p>Meet brands, find creative collaborators and discover opportunities to grow your work.</p><span class="connectify-feature-link">Find collaborators <b>↗</b></span></div>
+<div class="feature"><div class="feature-icon">💼</div><h3>Professionals & services</h3><p>Make your expertise discoverable and connect with people who need what you offer.</p><span class="connectify-feature-link">Get discovered <b>↗</b></span></div>
+</div>
+</section>
+<section class="connectify-final-cta">
+<div><span class="connectify-kicker">YOUR NEXT CONNECTION STARTS HERE</span><h2>Good things grow <span>together.</span></h2><p>Create your free Connectify account and start building your network.</p></div>
+<button class="btn btn-blue" onclick="openAuth('signup')">Join Connectify <span aria-hidden="true">↗</span></button>
+</section>
+<footer class="connectify-footer"><div class="connectify-footer-top"><a class="logo" href="#home">Connecti<span>fy.</span></a><p>Connect. Collaborate. Grow.</p><button class="btn btn-blue" onclick="openAuth('signup')">Get started <span aria-hidden="true">↗</span></button></div><div class="connectify-footer-bottom"><span>© 2026 Connectify. All rights reserved.</span><div><a href="#home">Back to top ↑</a><a href="./explore/">Explore members</a></div></div></footer>
 </div>
 
 <div id="dashboard" class="hidden">
