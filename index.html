@@ -744,7 +744,24 @@ function requireLogin(){if(!currentUser){openAuth("login");return false}return t
 
 function showPublicSite(){$("publicSite").classList.remove("hidden");$("dashboard").classList.add("hidden");window.scrollTo(0,0)}
 function openExplore(){if(currentUser){window.location.href="./explore/";return}window.location.href="./?exploreLogin=1"}
-function showDashboard(user){currentUser=user||currentUser;if(new URLSearchParams(location.search).get("next")==="community"){location.replace("./community/");return}if(new URLSearchParams(location.search).get("exploreLogin")==="1"){location.replace("./explore/");return}$("publicSite").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcomeName").textContent="Welcome back, "+(currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Member")+"! 👋";$("composerAvatar").textContent=initials(currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"C");closeAuth();window.scrollTo(0,0);loadDirectory();loadConnections();loadChatList();loadPosts();loadApplications();loadNotifications();loadPushSettings();loadOverviewStats();loadOverviewPeople();startRealtime()}
+function requestedAccountType(){const value=new URLSearchParams(location.search).get("account");return ["Business","Customer"].includes(value)?value:""}
+async function showDashboard(user){
+ currentUser=user||currentUser;
+ const params=new URLSearchParams(location.search);
+ if(params.get("exploreLogin")==="1"){location.replace("./explore/");return}
+ let memberType=currentUser.user_metadata?.user_type||"";
+ try{const {data:memberProfile}=await db.from("profiles").select("user_type").eq("id",currentUser.id).maybeSingle();if(memberProfile?.user_type)memberType=memberProfile.user_type}catch(e){console.warn("Could not read member type:",e)}
+ if(params.get("manageProfile")!=="1"){
+  if(memberType==="Business"){location.replace("./business/");return}
+  if(memberType==="Customer"){location.replace("./customer/");return}
+  if(params.get("next")==="community"){location.replace("./community/");return}
+ }
+ $("publicSite").classList.add("hidden");$("dashboard").classList.remove("hidden");
+ $("welcomeName").textContent="Welcome back, "+(currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Member")+"! 👋";
+ $("composerAvatar").textContent=initials(currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"C");
+ closeAuth();window.scrollTo(0,0);loadDirectory();loadConnections();loadChatList();loadPosts();loadApplications();loadNotifications();loadPushSettings();loadOverviewStats();loadOverviewPeople();startRealtime();
+ if(params.get("manageProfile")==="1")openProfile();
+}
 function showPage(page,button){document.querySelectorAll(".page-panel").forEach(p=>p.classList.remove("active"));const target=$("page-"+page);if(target)target.classList.add("active");document.querySelectorAll(".dashboard-nav button[data-page]").forEach(b=>b.classList.remove("active"));const activeButton=button||document.querySelector('.dashboard-nav button[data-page="'+page+'"]');if(activeButton)activeButton.classList.add("active");if(page==="network"||page==="connections")loadConnections();if(page==="messages")loadChatList();if(page==="collaborations"){loadPosts();loadApplications()}if(page==="notifications")loadNotifications()}
 
 
@@ -822,7 +839,14 @@ async function handleLogin(){
 const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
 if(!email||!password){notice("loginNotice","Enter your email and password.","error");return}
 const button=document.querySelector("#loginForm button.full");button.disabled=true;button.textContent="Logging in...";
-try{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;await ensureProfile(data.user);showDashboard(data.user)}
+try{
+ const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
+ await ensureProfile(data.user);
+ const {data:memberProfile,error:profileError}=await db.from("profiles").select("user_type").eq("id",data.user.id).maybeSingle();if(profileError)throw profileError;
+ const expected=requestedAccountType(),actual=memberProfile?.user_type||data.user.user_metadata?.user_type||"Member";
+ if(expected&&actual!==expected){await db.auth.signOut();currentUser=null;openAuth("login");notice("loginNotice","This account is registered as "+actual+". Please use the "+actual+" login option.","error");return}
+ currentUser=data.user;showDashboard(data.user)
+}
 catch(e){notice("loginNotice",e.message,"error")}finally{button.disabled=false;button.textContent="Log in"}
 }
 
@@ -867,7 +891,16 @@ finally{button.disabled=false;button.textContent="Save new password"}
 }
 
 async function logoutUser(){if(realtimeChannel){await db.removeChannel(realtimeChannel);realtimeChannel=null}const {error}=await db.auth.signOut();if(error){alert(error.message);return}currentUser=null;activeConnection=null;activeChatUser=null;showPublicSite()}
-async function restoreSession(){if(!db)return;const {data,error}=await db.auth.getSession();if(error){console.error(error);showPublicSite();return}if(data.session?.user){currentUser=data.session.user;try{await ensureProfile(currentUser)}catch(e){console.error(e)}showDashboard(currentUser)}else{showPublicSite();const params=new URLSearchParams(location.search);const authMode=params.get("auth");if(authMode==="login"||authMode==="signup"){if(authMode==="signup"&&params.get("account")==="Customer")$("signupType").value="Customer";openAuth(authMode)}else if(params.get("exploreLogin")==="1"){openAuth("login");notice("loginNotice","Sign up/ Login to explore the different businesses listed on the site","info")}}}
+async function restoreSession(){
+ if(!db)return;const {data,error}=await db.auth.getSession();if(error){console.error(error);showPublicSite();return}
+ if(data.session?.user){currentUser=data.session.user;try{await ensureProfile(currentUser)}catch(e){console.error(e)}showDashboard(currentUser)}
+ else{
+  showPublicSite();const params=new URLSearchParams(location.search),authMode=params.get("auth"),account=params.get("account");
+  if(account==="Business"||account==="Customer")$("signupType").value=account;
+  if(authMode==="login"||authMode==="signup")openAuth(authMode);
+  else if(params.get("exploreLogin")==="1"){openAuth("login");notice("loginNotice","Sign up/ Login to explore the different businesses listed on the site","info")}
+ }
+}
 db?.auth.onAuthStateChange((event,session)=>{
 if(event==="SIGNED_OUT"){currentUser=null;showPublicSite();return}
 if(event==="PASSWORD_RECOVERY"&&session?.user){
