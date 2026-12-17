@@ -167,5 +167,65 @@ async function logout(){await db.auth.signOut();window.location.replace("../")}
 db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||!session?.user){window.location.replace("../?exploreLogin=1")}});
 boot();
 </script>
+
+<script>
+/* Public business ratings: averages are calculated from submitted customer ratings. */
+let businessRatings=[];
+const connectifyOriginalLoadProfiles=loadProfiles;
+loadProfiles=async function(){
+  await connectifyOriginalLoadProfiles();
+  const {data,error}=await db.from("business_ratings").select("business_id,customer_id,rating");
+  if(error){console.warn("Business ratings could not be loaded:",error);businessRatings=[]}
+  else businessRatings=data||[];
+  applyFilters();
+};
+const connectifyOriginalRender=render;
+render=function(list){
+  connectifyOriginalRender(list);
+  const cards=[...document.querySelectorAll("#profiles .card")];
+  list.forEach((p,i)=>{
+    if(p.user_type!=="Business"||!cards[i])return;
+    const rows=businessRatings.filter(r=>r.business_id===p.id);
+    const avg=rows.length?rows.reduce((sum,r)=>sum+Number(r.rating),0)/rows.length:null;
+    const meta=cards[i].querySelector(".card-top .meta");
+    if(meta){const line=document.createElement("div");line.style.marginTop="5px";line.style.color="#f5c15d";line.textContent="★ "+(avg===null?"Not rated yet":avg.toFixed(1)+" / 5 · "+rows.length+" rating(s)");meta.appendChild(line)}
+  });
+};
+const connectifyOriginalViewProfile=viewProfile;
+viewProfile=function(id){
+  connectifyOriginalViewProfile(id);
+  const p=profiles.find(x=>x.id===id);
+  if(!p||p.user_type!=="Business")return;
+  const rows=businessRatings.filter(r=>r.business_id===id);
+  const avg=rows.length?rows.reduce((sum,r)=>sum+Number(r.rating),0)/rows.length:null;
+  const panel=document.createElement("section");
+  panel.style.cssText="margin:18px 0;padding:15px;border:1px solid rgba(166,185,255,.2);border-radius:13px;background:#ffffff08";
+  const heading=document.createElement("strong");heading.textContent="Average Business Rating";
+  const value=document.createElement("div");value.style.cssText="font-size:23px;color:#f5c15d;margin:8px 0";value.textContent="★ "+(avg===null?"Not rated yet":avg.toFixed(1)+" / 5");
+  const count=document.createElement("div");count.className="meta";count.textContent=rows.length+" customer rating(s)";
+  panel.append(heading,value,count);
+  const ownProfile=profiles.find(x=>x.id===currentUser?.id);
+  if(ownProfile?.user_type==="Customer"){
+    const mine=rows.find(r=>r.customer_id===currentUser.id);
+    const label=document.createElement("label");label.textContent="Your rating";
+    const select=document.createElement("select");select.className="field";
+    [["5","5 — Excellent"],["4","4 — Very good"],["3","3 — Good"],["2","2 — Fair"],["1","1 — Poor"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;select.appendChild(o)});
+    if(mine)select.value=String(mine.rating);
+    const submit=document.createElement("button");submit.className="btn btn-primary";submit.style.width="100%";submit.textContent=mine?"Update your rating":"Rate this business";
+    const status=document.createElement("div");status.className="meta";status.style.marginTop="8px";
+    submit.onclick=async()=>{
+      submit.disabled=true;status.textContent="Saving your rating…";
+      const {error}=await db.from("business_ratings").upsert({business_id:id,customer_id:currentUser.id,rating:Number(select.value)},{onConflict:"business_id,customer_id"});
+      submit.disabled=false;
+      if(error){status.textContent="Could not save: "+error.message;return}
+      const result=await db.from("business_ratings").select("business_id,customer_id,rating");
+      if(result.error){status.textContent="Saved, but refresh the profile to see the updated average.";return}
+      businessRatings=result.data||[];viewProfile(id);applyFilters();
+    };
+    panel.append(label,select,submit,status);
+  }
+  $("profileDetails").appendChild(panel);
+};
+</script>
 </body>
 </html>
