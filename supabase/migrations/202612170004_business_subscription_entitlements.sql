@@ -48,7 +48,9 @@ grant execute on function public.connectify_has_active_business_subscription() t
 
 -- Replace the original broad publisher policy with subscription-aware rules.
 drop policy if exists "Businesses can publish product ideas" on public.product_ideas;
+drop policy if exists "Subscribed businesses can publish product ideas" on public.product_ideas;
 drop policy if exists "Owners can update their product ideas" on public.product_ideas;
+drop policy if exists "Subscribed businesses can update their product ideas" on public.product_ideas;
 create policy "Subscribed businesses can update their product ideas"
 on public.product_ideas for update to authenticated
 using (auth.uid() = owner_id and public.connectify_has_active_business_subscription())
