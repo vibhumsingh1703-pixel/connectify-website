@@ -98,7 +98,7 @@ function closeIdea(){$("ideaModal").classList.add("hidden");activeIdea=null}
 function setRating(n){selectedRating=n;openIdea(activeIdea.id)}
 async function castVote(vote){
  if(!requireCustomer())return;
- try{const {error}=await db.from("product_idea_votes").upsert({idea_id:activeIdea.id,user_id:user.id,vote},{onConflict:"idea_id,user_id"});if(error)throw error;const existing=votes.find(v=>v.idea_id===activeIdea.id);if(existing)existing.vote=vote;else votes.push({idea_id:activeIdea.id,vote});await openIdea(activeIdea.id);renderIdeas()}catch(e){alert("Could not save your vote: "+e.message)}
+ try{const ideaId=activeIdea.id;const {error}=await db.from("product_idea_votes").upsert({idea_id:ideaId,user_id:user.id,vote},{onConflict:"idea_id,user_id"});if(error)throw error;await loadIdeas();await openIdea(ideaId);renderIdeas()}catch(e){alert("Could not save your vote: "+e.message)}
 }
 async function sendFeedback(){
  if(!requireCustomer())return;const message=$("feedbackText").value.trim();if(message.length<2){alert("Please write a little more feedback.");return}
