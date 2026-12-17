@@ -67,7 +67,7 @@ $$;
 
 drop trigger if exists connectify_keep_profile_instagram_private on public.profiles;
 create trigger connectify_keep_profile_instagram_private
-before insert or update of instagram, website on public.profiles
+before insert or update on public.profiles
 for each row execute function public.connectify_keep_profile_instagram_private();
 
 update public.profiles
@@ -122,7 +122,7 @@ $$;
 
 drop trigger if exists connectify_block_contact_details_in_chat on public.messages;
 create trigger connectify_block_contact_details_in_chat
-before insert or update of message on public.messages
+before insert or update on public.messages
 for each row execute function public.connectify_block_contact_details_in_chat();
 
 comment on table public.private_contact_details is
