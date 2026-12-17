@@ -15,10 +15,19 @@
 </main><footer>CONNECTIFY CUSTOMER · CONNECT. COLLABORATE. GROW.</footer>
 <script>
 const SUPABASE_URL="https://oxvkaabklsqmkosccwmp.supabase.co",SUPABASE_KEY="sb_publishable_S6tO-76X1lqoCg4N4bz3hg_TJf40eWD";const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-async function boot(){const {data}=await db.auth.getSession();const user=data.session?.user;if(!user){location.replace("../?auth=login&account=Customer");return}
-const {data:p,error}=await db.from("profiles").select("full_name,user_type").eq("id",user.id).maybeSingle();if(error||p?.user_type!=="Customer"){await db.auth.signOut();location.replace("../?auth=login&account=Customer");return}
-document.getElementById("welcome").textContent="Welcome, "+(p.full_name||"Customer")+".";
+async function boot(){
+const {data:sessionData,error:sessionError}=await db.auth.getSession();
+if(sessionError){console.error("Customer session check failed:",sessionError);document.getElementById("welcome").textContent="We couldn't verify your session. Please refresh this page.";return}
+const user=sessionData.session?.user;
+if(!user){location.replace("../?auth=login&account=Customer");return}
+const {data:p,error:profileError}=await db.from("profiles").select("full_name,user_type").eq("id",user.id).maybeSingle();
+const accountType=p?.user_type||user.user_metadata?.user_type||"";
+if(profileError){console.warn("Customer profile lookup failed; using verified sign-in metadata:",profileError)}
+if(accountType&&accountType!=="Customer"){location.replace(accountType==="Business"?"../business/":"../");return}
+if(!accountType){document.getElementById("welcome").textContent="Your account is signed in, but its account type could not be confirmed. Please refresh or contact Connectify support.";return}
+document.getElementById("welcome").textContent="Welcome, "+(p?.full_name||user.user_metadata?.full_name||"Customer")+".";
 const [ideas,reviews]=await Promise.all([db.from("product_ideas").select("id",{count:"exact",head:true}).eq("published",true),db.from("customer_product_reviews").select("id",{count:"exact",head:true})]);
-document.getElementById("ideaCount").textContent=ideas.error?"—":String(ideas.count??0);document.getElementById("reviewCount").textContent=reviews.error?"—":String(reviews.count??0)}
+document.getElementById("ideaCount").textContent=ideas.error?"—":String(ideas.count??0);document.getElementById("reviewCount").textContent=reviews.error?"—":String(reviews.count??0);
+}
 async function logout(){await db.auth.signOut();location.replace("../")}boot();
 </script></body></html>
