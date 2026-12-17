@@ -91,8 +91,25 @@ for delete to authenticated using (auth.uid() = owner_id);
 
 -- Votes: one current vote per customer per idea; updates replace the prior vote.
 drop policy if exists "Votes are publicly readable" on public.product_idea_votes;
-create policy "Votes are publicly readable" on public.product_idea_votes
-for select to anon, authenticated using (true);
+drop policy if exists "Users can view their own idea votes" on public.product_idea_votes;
+create policy "Users can view their own idea votes" on public.product_idea_votes
+for select to authenticated using (auth.uid() = user_id);
+
+-- Return aggregate vote totals without exposing individual customer identities.
+create or replace function public.connectify_product_idea_vote_counts(p_idea_id uuid)
+returns table(vote text, total bigint)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $
+  select v.vote, count(*)::bigint
+  from public.product_idea_votes v
+  where v.idea_id = p_idea_id
+  group by v.vote;
+$;
+revoke all on function public.connectify_product_idea_vote_counts(uuid) from public;
+grant execute on function public.connectify_product_idea_vote_counts(uuid) to anon, authenticated;
 drop policy if exists "Customers can vote on product ideas" on public.product_idea_votes;
 create policy "Customers can vote on product ideas" on public.product_idea_votes
 for insert to authenticated with check (
