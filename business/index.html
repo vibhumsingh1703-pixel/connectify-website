@@ -21,13 +21,26 @@
 <script>
 const SUPABASE_URL="https://oxvkaabklsqmkosccwmp.supabase.co",SUPABASE_KEY="sb_publishable_S6tO-76X1lqoCg4N4bz3hg_TJf40eWD";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let currentUser=null;
-async function boot(){const {data}=await db.auth.getSession();currentUser=data.session?.user;if(!currentUser){location.replace("../?auth=login&account=Business");return}
-const {data:profile,error}=await db.from("profiles").select("full_name,user_type").eq("id",currentUser.id).maybeSingle();if(error||profile?.user_type!=="Business"){await db.auth.signOut();location.replace("../?auth=login&account=Business");return}
-document.getElementById("welcome").textContent="Welcome, "+(profile.full_name||"Business member")+".";
+async function boot(){
+const {data:sessionData,error:sessionError}=await db.auth.getSession();
+if(sessionError){console.error("Business session check failed:",sessionError);document.getElementById("subscriptionStatus").textContent="We couldn't verify your session just now. Please refresh this page. You have not been signed out.";return}
+currentUser=sessionData.session?.user;
+if(!currentUser){location.replace("../?auth=login&account=Business");return}
+const {data:profile,error:profileError}=await db.from("profiles").select("full_name,user_type").eq("id",currentUser.id).maybeSingle();
+const accountType=profile?.user_type||currentUser.user_metadata?.user_type||"";
+if(profileError){console.warn("Business profile lookup failed; using verified sign-in metadata:",profileError)}
+if(accountType&&accountType!=="Business"){
+const destination=accountType==="Customer"?"../customer/":"../";
+location.replace(destination);return
+}
+if(!accountType){document.getElementById("subscriptionStatus").textContent="Your account is signed in, but its account type could not be confirmed. Please contact Connectify support. You have not been signed out.";return}
+document.getElementById("welcome").textContent="Welcome, "+(profile?.full_name||currentUser.user_metadata?.full_name||"Business member")+".";
 const {data:sub,error:subError}=await db.from("business_subscriptions").select("status,current_period_end,plan_key").eq("user_id",currentUser.id).maybeSingle();
 const active=!subError&&sub&&["active","trialing"].includes(sub.status)&&(!sub.current_period_end||new Date(sub.current_period_end)>new Date());
 const status=document.getElementById("subscriptionStatus");
-if(active){status.className="status good";status.textContent="Your business membership is active. The first subscription-enabled community publishing module can be accessed from the Customer Community. Other business modules are being built and will appear here when ready.";document.getElementById("ideaLock").textContent="SUBSCRIPTION ACTIVE · MODULE ROLLOUT";}else{status.textContent="Your business tools are currently locked. An active Business subscription is required before publishing products or using paid business features. Subscription checkout is not live yet, so no payment is being requested.";}}
+if(active){status.className="status good";status.textContent="Your business membership is active. The first subscription-enabled community publishing module can be accessed from the Customer Community. Other business modules are being built and will appear here when ready.";document.getElementById("ideaLock").textContent="SUBSCRIPTION ACTIVE · MODULE ROLLOUT";}
+else{status.textContent="Your business tools are currently locked. An active Business subscription is required before publishing products or using paid business features. Subscription checkout is not live yet, so no payment is being requested.";}
+}
 function showBillingInfo(){const el=document.getElementById("billingInfo");el.style.display=el.style.display==="none"?"block":"none";el.scrollIntoView({behavior:"smooth",block:"center"})}
 async function logout(){await db.auth.signOut();location.replace("../")}
 boot();
