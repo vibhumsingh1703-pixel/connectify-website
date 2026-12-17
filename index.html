@@ -807,7 +807,7 @@ try{
 let photoUrl=null;const file=$("profilePhoto").files[0];
 if(file){if(!file.type.startsWith("image/"))throw new Error("Please select an image.");if(file.size>5*1024*1024)throw new Error("Profile photo must be smaller than 5 MB.");const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");const path=currentUser.id+"/"+Date.now()+"."+ext;const {error:uploadError}=await db.storage.from("connectify-avatars").upload(path,file,{upsert:true,contentType:file.type});if(uploadError)throw uploadError;const {data:urlData}=db.storage.from("connectify-avatars").getPublicUrl(path);photoUrl=urlData.publicUrl}
 const profile={id:currentUser.id,full_name:$("profileName").value.trim(),user_type:$("profileType").value,category:$("profileCategory").value.trim(),about:$("profileAbout").value.trim(),country:$("profileCountry").value.trim(),city:$("profileCity").value.trim(),website:$("profileWebsite").value.trim()};
-if(!profile.full_name)throw new Error("Please enter your name or brand name.");if(photoUrl)profile.photo_url=photoUrl;else if(currentProfilePhotoUrl&&!currentProfilePhotoUrl.startsWith("data:"))profile.photo_url=currentProfilePhotoUrl;
+if(!profile.full_name)throw new Error("Please enter your name or brand name.");if(/instagram[.]com|instagr[.]am/i.test(profile.website))throw new Error("Please add Instagram in the private contact details section, not the public website field.");if(photoUrl)profile.photo_url=photoUrl;else if(currentProfilePhotoUrl&&!currentProfilePhotoUrl.startsWith("data:"))profile.photo_url=currentProfilePhotoUrl;
 const {error}=await db.from("profiles").upsert(profile,{onConflict:"id"});if(error)throw error;
 const privateContact={user_id:currentUser.id,phone_number:$("profilePhone").value.trim(),personal_email:$("profilePersonalEmail").value.trim(),instagram_handle:$("profileInstagram").value.trim(),whatsapp_number:$("profileWhatsapp").value.trim(),allow_premium_access:$("profilePremiumShare").checked};
 const {error:privateSaveError}=await db.from("private_contact_details").upsert(privateContact,{onConflict:"user_id"});if(privateSaveError)throw privateSaveError;
@@ -962,7 +962,7 @@ const looksLikeDate=/(^|[^0-9])[0-9]{4}-[0-9]{2}-[0-9]{2}([^0-9]|$)/.test(text);
 return /[A-Z0-9._%+-]+@[A-Z0-9.-]+[.]([A-Z]{2,})/i.test(text)
 ||/[A-Z0-9._%+-]+\s*(?:\[at\]|\(at\)|\sat\s)\s*[A-Z0-9.-]+\s*(?:\[dot\]|\(dot\)|\sdot\s)\s*[A-Z]{2,}/i.test(text)
 ||(!looksLikeDate&&/(^|[^A-Za-z0-9])[+]?[0-9][0-9\s().-]{6,}[0-9]([^A-Za-z0-9]|$)/.test(text))
-||/(instagram[.]com|instagr[.]am|(^|[^A-Za-z0-9])@[A-Z0-9._]{2,30}([^A-Za-z0-9_]|$))/i.test(text);
+||/(instagram[.]com|instagr[.]am|instagram\\s*[:=]\\s*@?[A-Z0-9._]{2,30}|(^|[^A-Za-z0-9])@[A-Z0-9._]{2,30}([^A-Za-z0-9_]|$))/i.test(text);
 }
 async function sendMessage(){
 if(!activeConnection||!activeChatUser||!requireLogin())return;const input=$("messageInput"),message=input.value.trim();if(!message)return;
