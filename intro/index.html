@@ -8,10 +8,20 @@ main{max-width:1180px;margin:auto;padding:54px 6% 70px}.eyebrow{display:inline-f
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 </style></head><body>
 <header class="topbar"><a class="brand" href="../">Connecti<span>fy.</span></a><div class="top-actions"><a class="btn ghost" href="../">Main landing page</a><a class="btn ghost" href="../community/">Customer Community</a></div></header>
+<script>
+function goToAuth(mode,account){
+  if(!["login","signup"].includes(mode)||!["Business","Customer"].includes(account))return;
+  const destination=new URL("../",window.location.href);
+  destination.searchParams.set("auth",mode);
+  destination.searchParams.set("account",account);
+  destination.searchParams.set("next",account.toLowerCase());
+  window.location.assign(destination.href);
+}
+</script>
 <main><span class="eyebrow">WELCOME TO CONNECTIFY</span><h1>One network. <span>Two experiences.</span></h1><p class="lead">Choose how you want to take part. Businesses get tools to build, launch and understand their market. Customers get a free space to discover products and shape what gets made.</p>
 <section class="role-grid">
-<article class="role business"><div class="role-icon">🏢</div><span class="paid-tag">BUSINESS MEMBERSHIP</span><h2>I'm a Business</h2><p>Build your brand, test ideas with real customers and grow with customer intelligence.</p><ul><li>Business profile and product launches</li><li>Customer reviews and order management</li><li>Campaign and advertisement analytics</li><li>Customer insights and performance charts</li><li>Business-to-business collaboration</li></ul><div class="role-actions"><a class="btn primary" href="../?auth=login&amp;account=Business&amp;next=business">Login as Business</a><a class="btn ghost" href="../?auth=signup&amp;account=Business&amp;next=business">Create Business account</a></div></article>
-<article class="role customer"><div class="role-icon">🛍️</div><span class="free-tag">100% FREE · ALWAYS</span><h2>I'm a Customer</h2><p>Discover new products, help shape ideas, share honest reviews and shop from businesses.</p><ul><li>Discover businesses and products</li><li>Vote on ideas before launch</li><li>Share feedback and product reviews</li><li>Explore launches and offers</li><li>Free customer community access</li></ul><div class="role-actions"><a class="btn primary" href="../?auth=login&amp;account=Customer&amp;next=customer">Login as Customer</a><a class="btn ghost" href="../?auth=signup&amp;account=Customer&amp;next=customer">Join free as Customer</a></div></article>
+<article class="role business"><div class="role-icon">🏢</div><span class="paid-tag">BUSINESS MEMBERSHIP</span><h2>I'm a Business</h2><p>Build your brand, test ideas with real customers and grow with customer intelligence.</p><ul><li>Business profile and product launches</li><li>Customer reviews and order management</li><li>Campaign and advertisement analytics</li><li>Customer insights and performance charts</li><li>Business-to-business collaboration</li></ul><div class="role-actions"><button class="btn primary" type="button" onclick="goToAuth('login','Business')">Login as Business</button><button class="btn ghost" type="button" onclick="goToAuth('signup','Business')">Create Business account</button></div></article>
+<article class="role customer"><div class="role-icon">🛍️</div><span class="free-tag">100% FREE · ALWAYS</span><h2>I'm a Customer</h2><p>Discover new products, help shape ideas, share honest reviews and shop from businesses.</p><ul><li>Discover businesses and products</li><li>Vote on ideas before launch</li><li>Share feedback and product reviews</li><li>Explore launches and offers</li><li>Free customer community access</li></ul><div class="role-actions"><button class="btn primary" type="button" onclick="goToAuth('login','Customer')">Login as Customer</button><button class="btn ghost" type="button" onclick="goToAuth('signup','Customer')">Join free as Customer</button></div></article>
 </section>
 <div class="section-title">How the two sides work together</div><section class="features">
 <div class="feature"><b>01 · Businesses build</b><p>Businesses share concepts, prototypes and launches, then invite customers to respond.</p></div>
