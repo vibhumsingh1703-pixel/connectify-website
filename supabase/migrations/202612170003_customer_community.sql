@@ -102,12 +102,12 @@ language sql
 stable
 security definer
 set search_path = public, pg_temp
-as $
+as $$
   select v.vote, count(*)::bigint
   from public.product_idea_votes v
   where v.idea_id = p_idea_id
   group by v.vote;
-$;
+$$;
 revoke all on function public.connectify_product_idea_vote_counts(uuid) from public;
 grant execute on function public.connectify_product_idea_vote_counts(uuid) to anon, authenticated;
 drop policy if exists "Customers can vote on product ideas" on public.product_idea_votes;
