@@ -175,3 +175,30 @@ comment on table public.customer_orders is
 'Order foundation. Rows must be created/updated by trusted server-side checkout or order management only; no client checkout is enabled by this migration.';
 comment on table public.customer_contact_access_requests is
 'Business contact access requests tied to a real order. Customer consent is required and can be checked/revoked by future server workflows.';
+
+
+-- Extend the database chat guard to cover obvious attempts to exchange home or delivery details.
+-- This is a safety layer in addition to the customer dashboard's input warning.
+create or replace function public.connectify_block_contact_details_in_chat()
+returns trigger
+language plpgsql
+set search_path = pg_catalog, public
+as $$
+declare
+  message_text text;
+begin
+  message_text := coalesce(new.message, '');
+  if message_text ~* '[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}'
+     or message_text ~* '[A-Z0-9._%+-]+[[:space:]]*(\\[at\\]|\\(at\\)|[[:space:]]at[[:space:]])[[:space:]]*[A-Z0-9.-]+[[:space:]]*(\\[dot\\]|\\(dot\\)|[[:space:]]dot[[:space:]])[[:space:]]*[A-Z]{2,}'
+     or (message_text !~ '(^|[^0-9])[0-9]{4}-[0-9]{2}-[0-9]{2}([^0-9]|$)'
+         and message_text ~ '(^|[^[:alnum:]])[+]?[0-9][0-9[:space:]().-]{6,}[0-9]([^[:alnum:]]|$)')
+     or message_text ~* '(instagram[.]com|instagr[.]am|instagram[[:space:]]*[:=][[:space:]]*@?[A-Z0-9._]{2,30}|(^|[^[:alnum:]])@[A-Z0-9._]{2,30}([^[:alnum:]_]|$))'
+     or message_text ~* '(my[[:space:]]+address|home[[:space:]]+address|delivery[[:space:]]+address|address[[:space:]]+is|house[[:space:]]+(number|no)|flat[[:space:]]+(number|no)|pin[[:space:]]*code|pincode)'
+  then
+    raise exception using
+      errcode = '22023',
+      message = 'Connectify chat does not allow sharing phone numbers, personal email addresses, social accounts, PIN codes, or home and delivery addresses.';
+  end if;
+  return new;
+end;
+$$;
