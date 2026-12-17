@@ -958,9 +958,10 @@ $("chatMessages").innerHTML=(data||[]).map(m=>`<div class="bubble ${m.sender_id=
 }
 function containsRestrictedContact(message){
 const text=String(message||"");
+const looksLikeDate=/(^|[^0-9])[0-9]{4}-[0-9]{2}-[0-9]{2}([^0-9]|$)/.test(text);
 return /[A-Z0-9._%+-]+@[A-Z0-9.-]+[.]([A-Z]{2,})/i.test(text)
-||/[A-Z0-9._%+-]+\\s*(?:\\[at\\]|\\(at\\)|\\sat\\s)\\s*[A-Z0-9.-]+\\s*(?:\\[dot\\]|\\(dot\\)|\\sdot\\s)\\s*[A-Z]{2,}/i.test(text)
-||/(^|[^A-Za-z0-9])[+]?[0-9][0-9\\s().-]{6,}[0-9]([^A-Za-z0-9]|$)/.test(text)
+||/[A-Z0-9._%+-]+\s*(?:\[at\]|\(at\)|\sat\s)\s*[A-Z0-9.-]+\s*(?:\[dot\]|\(dot\)|\sdot\s)\s*[A-Z]{2,}/i.test(text)
+||(!looksLikeDate&&/(^|[^A-Za-z0-9])[+]?[0-9][0-9\s().-]{6,}[0-9]([^A-Za-z0-9]|$)/.test(text))
 ||/(instagram[.]com|instagr[.]am|(^|[^A-Za-z0-9])@[A-Z0-9._]{2,30}([^A-Za-z0-9_]|$))/i.test(text);
 }
 async function sendMessage(){
