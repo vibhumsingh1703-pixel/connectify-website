@@ -46,8 +46,13 @@ $$;
 revoke all on function public.connectify_has_active_business_subscription() from public;
 grant execute on function public.connectify_has_active_business_subscription() to authenticated;
 
--- Replace the original broad publisher policy with a subscription-aware rule.
+-- Replace the original broad publisher policy with subscription-aware rules.
 drop policy if exists "Businesses can publish product ideas" on public.product_ideas;
+drop policy if exists "Owners can update their product ideas" on public.product_ideas;
+create policy "Subscribed businesses can update their product ideas"
+on public.product_ideas for update to authenticated
+using (auth.uid() = owner_id and public.connectify_has_active_business_subscription())
+with check (auth.uid() = owner_id and public.connectify_has_active_business_subscription());
 create policy "Subscribed businesses can publish product ideas"
 on public.product_ideas for insert to authenticated
 with check (
