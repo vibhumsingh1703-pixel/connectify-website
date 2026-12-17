@@ -97,7 +97,8 @@ begin
   end if;
 
   -- Phone-like sequences with at least eight digits, including spaced or punctuated formats.
-  if message_text ~ '(^|[^[:alnum:]])[+]?[0-9][0-9[:space:]().-]{6,}[0-9]([^[:alnum:]]|$)' then
+  if message_text !~ '(^|[^0-9])[0-9]{4}-[0-9]{2}-[0-9]{2}([^0-9]|$)'
+     and message_text ~ '(^|[^[:alnum:]])[+]?[0-9][0-9[:space:]().-]{6,}[0-9]([^[:alnum:]]|$)' then
     raise exception using
       errcode = '22023',
       message = 'Connectify chat does not allow phone numbers, personal email addresses, or Instagram accounts.';
