@@ -460,6 +460,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media(prefers-reduced-motion:reduce){#publicSite .hero-preview{animation:none!important}}
 
+
+/* PRIVATE CONTACT DETAILS — OWNER CONTROLLED, NEVER PUBLIC */
+.connectify-private-contact{margin:18px 0;padding:18px;border:1px solid rgba(91,139,255,.28);border-radius:16px;background:linear-gradient(145deg,rgba(27,47,91,.55),rgba(17,26,57,.72))}
+.connectify-private-heading{display:flex;align-items:flex-start;gap:12px;margin-bottom:15px}
+.connectify-private-lock{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:rgba(76,126,255,.16);font-size:18px}
+.connectify-private-heading strong{display:block;color:#edf3ff;font-size:14px}
+.connectify-private-heading p,.connectify-private-note{margin:5px 0 0;color:#9eafd1;font-size:11px;line-height:1.6}
+.connectify-private-consent{display:flex;align-items:flex-start;gap:10px;margin-top:17px;padding:13px;border:1px solid rgba(145,169,239,.17);border-radius:12px;background:rgba(7,14,34,.42);cursor:pointer}
+.connectify-private-consent input{width:17px;height:17px;flex:0 0 17px;margin-top:2px;accent-color:#6b8dff}
+.connectify-private-consent span{display:grid;gap:5px}
+.connectify-private-consent strong{color:#dce7ff;font-size:12px}
+.connectify-private-consent small{color:#94a6cc;font-size:10px;line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -628,7 +641,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="profile-studio-section"><h3>Profile photo</h3><div class="profile-photo-upload"><input id="profilePhoto" class="field" type="file" accept="image/*" onchange="previewProfilePhoto(this)"></div><p style="font-size:11px;color:#91a2c8;margin-top:7px">Choose an image up to 5 MB. JPG, PNG and other common image formats are supported.</p></section>
 <section class="profile-studio-section"><h3>Identity</h3><label class="form-label">Full name / Brand name</label><input id="profileName" class="field" maxlength="100" placeholder="Your name or brand" oninput="updateProfilePreview()"><label class="form-label">Account type</label><select id="profileType" class="field" onchange="updateProfilePreview()"><option>Business</option><option>Creator</option><option>Service Provider</option></select><label class="form-label">Category</label><input id="profileCategory" class="field" maxlength="100" placeholder="e.g. Fashion, Design, Technology" oninput="updateProfilePreview()"></section>
 <section class="profile-studio-section"><h3>Your introduction</h3><label class="form-label">About</label><textarea id="profileAbout" class="field" maxlength="1000" rows="5" placeholder="Tell the community what you do and what you're looking to connect about..." oninput="updateProfilePreview()"></textarea></section>
-<section class="profile-studio-section"><h3>Location & links</h3><div class="form-grid"><div><label class="form-label">Country</label><input id="profileCountry" class="field" maxlength="100" placeholder="Country" oninput="updateProfilePreview()"></div><div><label class="form-label">City</label><input id="profileCity" class="field" maxlength="100" placeholder="City" oninput="updateProfilePreview()"></div></div><label class="form-label">Instagram username or link</label><input id="profileInstagram" class="field" maxlength="250" placeholder="@yourusername or link" oninput="updateProfilePreview()"><label class="form-label">Website</label><input id="profileWebsite" class="field" maxlength="250" placeholder="https://yourwebsite.com" oninput="updateProfilePreview()"></section>
+<section class="profile-studio-section"><h3>Location & links</h3><div class="form-grid"><div><label class="form-label">Country</label><input id="profileCountry" class="field" maxlength="100" placeholder="Country" oninput="updateProfilePreview()"></div><div><label class="form-label">City</label><input id="profileCity" class="field" maxlength="100" placeholder="City" oninput="updateProfilePreview()"></div></div><div class="connectify-private-contact"><div class="connectify-private-heading"><span class="connectify-private-lock">🔒</span><div><strong>Private contact details</strong><p>These details are never shown on public profiles, Explore or member search.</p></div></div><label class="form-label">Phone number</label><input id="profilePhone" class="field" maxlength="30" type="tel" autocomplete="tel" placeholder="Your phone number"><label class="form-label">Personal email address</label><input id="profilePersonalEmail" class="field" maxlength="254" type="email" autocomplete="email" placeholder="you@example.com"><label class="form-label">Instagram username or link</label><input id="profileInstagram" class="field" maxlength="250" placeholder="@yourusername or Instagram link" oninput="updateProfilePreview()"><label class="form-label">WhatsApp number</label><input id="profileWhatsapp" class="field" maxlength="30" type="tel" placeholder="Your WhatsApp number"><label class="connectify-private-consent"><input id="profilePremiumShare" type="checkbox"><span><strong>Allow Premium members to view these details</strong><small>Off by default. Premium access is not active yet; Connectify will not expose these details until a secure Premium access system is launched.</small></span></label><p class="connectify-private-note">You stay in control. You can change this permission or remove your details at any time.</p></div><label class="form-label">Public website</label><input id="profileWebsite" class="field" maxlength="250" placeholder="https://yourwebsite.com"></section>
 <div class="profile-studio-actions"><button class="btn btn-primary" onclick="saveProfile()">Save changes</button><button class="btn btn-outline" onclick="closeProfile()">Cancel</button></div>
 </div>
 <aside class="profile-studio-preview"><span class="preview-eyebrow">LIVE PROFILE PREVIEW</span><div class="profile-live-card"><div id="profilePreviewAvatar" class="profile-live-avatar">C</div><h3 id="profilePreviewName">Your name or brand</h3><span id="profilePreviewType" class="profile-live-type">Business</span><div id="profilePreviewCategory" class="profile-live-meta">Your category</div><div id="profilePreviewLocation" class="profile-live-meta">Your location</div><p id="profilePreviewAbout" class="profile-live-about">Your introduction will appear here as you type.</p></div><div class="profile-completion"><div class="profile-completion-top"><span>PROFILE COMPLETION</span><span id="profileCompletionValue">0%</span></div><div class="profile-progress-track"><div id="profileCompletionBar" class="profile-progress-fill"></div></div><p style="font-size:11px;color:#91a2c8;margin-top:9px">A complete profile helps members understand who you are and what you offer.</p></div></aside>
@@ -782,7 +795,9 @@ const reader=new FileReader();reader.onload=()=>{currentProfilePhotoUrl=String(r
 }
 async function loadOwnProfile(){
 try{const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();if(error)throw error;
-$("profileName").value=data?.full_name||currentUser.user_metadata?.full_name||"";$("profileType").value=data?.user_type||currentUser.user_metadata?.user_type||"Business";$("profileCategory").value=data?.category||"";$("profileAbout").value=data?.about||"";$("profileCountry").value=data?.country||"";$("profileCity").value=data?.city||"";$("profileInstagram").value=data?.instagram||"";$("profileWebsite").value=data?.website||"";
+$("profileName").value=data?.full_name||currentUser.user_metadata?.full_name||"";$("profileType").value=data?.user_type||currentUser.user_metadata?.user_type||"Business";$("profileCategory").value=data?.category||"";$("profileAbout").value=data?.about||"";$("profileCountry").value=data?.country||"";$("profileCity").value=data?.city||"";$("profileWebsite").value=data?.website||"";
+const {data:privateDetails,error:privateError}=await db.from("private_contact_details").select("phone_number,personal_email,instagram_handle,whatsapp_number,allow_premium_access").eq("user_id",currentUser.id).maybeSingle();if(privateError)throw privateError;
+$("profilePhone").value=privateDetails?.phone_number||"";$("profilePersonalEmail").value=privateDetails?.personal_email||"";$("profileInstagram").value=privateDetails?.instagram_handle||"";$("profileWhatsapp").value=privateDetails?.whatsapp_number||"";$("profilePremiumShare").checked=!!privateDetails?.allow_premium_access;
 currentProfilePhotoUrl=data?.photo_url||"";$("profilePhoto").value="";updateProfilePreview();
 }catch(e){notice("profileNotice","Could not load profile: "+e.message,"error")}
 }
@@ -791,9 +806,11 @@ if(!requireLogin())return;const button=document.querySelector("#profileModal but
 try{
 let photoUrl=null;const file=$("profilePhoto").files[0];
 if(file){if(!file.type.startsWith("image/"))throw new Error("Please select an image.");if(file.size>5*1024*1024)throw new Error("Profile photo must be smaller than 5 MB.");const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");const path=currentUser.id+"/"+Date.now()+"."+ext;const {error:uploadError}=await db.storage.from("connectify-avatars").upload(path,file,{upsert:true,contentType:file.type});if(uploadError)throw uploadError;const {data:urlData}=db.storage.from("connectify-avatars").getPublicUrl(path);photoUrl=urlData.publicUrl}
-const profile={id:currentUser.id,full_name:$("profileName").value.trim(),user_type:$("profileType").value,category:$("profileCategory").value.trim(),about:$("profileAbout").value.trim(),country:$("profileCountry").value.trim(),city:$("profileCity").value.trim(),instagram:$("profileInstagram").value.trim(),website:$("profileWebsite").value.trim()};
+const profile={id:currentUser.id,full_name:$("profileName").value.trim(),user_type:$("profileType").value,category:$("profileCategory").value.trim(),about:$("profileAbout").value.trim(),country:$("profileCountry").value.trim(),city:$("profileCity").value.trim(),website:$("profileWebsite").value.trim()};
 if(!profile.full_name)throw new Error("Please enter your name or brand name.");if(photoUrl)profile.photo_url=photoUrl;else if(currentProfilePhotoUrl&&!currentProfilePhotoUrl.startsWith("data:"))profile.photo_url=currentProfilePhotoUrl;
 const {error}=await db.from("profiles").upsert(profile,{onConflict:"id"});if(error)throw error;
+const privateContact={user_id:currentUser.id,phone_number:$("profilePhone").value.trim(),personal_email:$("profilePersonalEmail").value.trim(),instagram_handle:$("profileInstagram").value.trim(),whatsapp_number:$("profileWhatsapp").value.trim(),allow_premium_access:$("profilePremiumShare").checked};
+const {error:privateSaveError}=await db.from("private_contact_details").upsert(privateContact,{onConflict:"user_id"});if(privateSaveError)throw privateSaveError;
 if(photoUrl)currentProfilePhotoUrl=photoUrl;updateProfilePreview();$("welcomeName").textContent="Welcome, "+profile.full_name+"!";notice("profileNotice","Profile saved successfully!","success");$("profilePhoto").value="";loadDirectory();
 }catch(e){notice("profileNotice",e.message,"error")}finally{button.disabled=false;button.textContent="Save profile"}
 }
@@ -801,7 +818,7 @@ if(photoUrl)currentProfilePhotoUrl=photoUrl;updateProfilePreview();$("welcomeNam
 /* PUBLIC DIRECTORY */
 async function loadDirectory(){
 if(!db)return;const grid=$("directoryGrid");if(grid)grid.innerHTML='<div class="empty-state">Loading members...</div>';
-const {data,error}=await db.from("profiles").select("id,full_name,user_type,category,about,country,city,instagram,website,photo_url").order("created_at",{ascending:false});
+const {data,error}=await db.from("profiles").select("id,full_name,user_type,category,about,country,city,website,photo_url").order("created_at",{ascending:false});
 if(error){if(grid)grid.innerHTML=`<div class="empty-state">Directory could not load: ${escapeHTML(error.message)}</div>`;return}allProfiles=data||[];filterDirectory();
 }
 function filterDirectory(){
@@ -817,8 +834,8 @@ const grid=$("directoryGrid");if(!grid)return;if(!profiles.length){grid.innerHTM
 grid.innerHTML=profiles.map(p=>{const id=escapeHTML(p.id);return`<article class="profile-card">${avatarHTML(p)}<h3>${escapeHTML(p.full_name||"Connectify Member")}</h3><div class="profile-meta">${escapeHTML(p.user_type||"Member")} · ${escapeHTML(p.category||"General")} · ${escapeHTML([p.city,p.country].filter(Boolean).join(", "))}</div><p class="profile-about">${escapeHTML(p.about||"This member hasn't added a description yet.")}</p><div class="card-actions"><button class="btn btn-primary btn-small" onclick="sendConnectionRequest('${id}')">Connect</button><button class="btn btn-outline btn-small" onclick="viewMember('${id}')">View profile</button></div></article>`}).join("");
 }
 function viewMember(id){
-const p=allProfiles.find(x=>x.id===id);if(!p)return;const links=[];const instagram=safeExternalUrl(p.instagram),website=safeExternalUrl(p.website);
-if(instagram)links.push(`<p><a href="${escapeHTML(instagram)}" target="_blank" rel="noopener noreferrer">Instagram profile</a></p>`);if(website)links.push(`<p><a href="${escapeHTML(website)}" target="_blank" rel="noopener noreferrer">Website</a></p>`);
+const p=allProfiles.find(x=>x.id===id);if(!p)return;const links=[];const website=safeExternalUrl(p.website);
+if(website)links.push(`<p><a href="${escapeHTML(website)}" target="_blank" rel="noopener noreferrer">Website</a></p>`);
 const content=`<div style="text-align:center">${avatarHTML(p)}<h2>${escapeHTML(p.full_name)}</h2><p class="muted">${escapeHTML(p.user_type)} · ${escapeHTML(p.category)}</p><p>${escapeHTML([p.city,p.country].filter(Boolean).join(", "))}</p></div><hr style="margin:14px 0;border:0;border-top:1px solid #e1e8f0"><p>${escapeHTML(p.about||"No description added.")}</p>${links.join("")}`;
 const win=window.open("","_blank");if(!win){alert((p.full_name||"Member")+"\n"+(p.about||"No description added."));return}
 win.document.write(`<!DOCTYPE html><html><head><title>Connectify profile</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial;background:#f4f7fb;padding:25px;color:#17263b;max-width:600px;margin:auto}.card{background:white;padding:25px;border-radius:15px}h2{color:#071b36}.avatar{width:65px;height:65px;border-radius:50%;overflow:hidden;background:#071b36;color:white;display:grid;place-items:center;margin:auto}.avatar img{width:100%;height:100%;object-fit:cover}a{color:#071b36}
