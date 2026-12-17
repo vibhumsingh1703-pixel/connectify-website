@@ -58,18 +58,23 @@ set search_path = pg_catalog, public
 as $$
 begin
   new.instagram := '';
+  if coalesce(new.website, '') ~* '(instagram[.]com|instagr[.]am)' then
+    new.website := '';
+  end if;
   return new;
 end;
 $$;
 
 drop trigger if exists connectify_keep_profile_instagram_private on public.profiles;
 create trigger connectify_keep_profile_instagram_private
-before insert or update of instagram on public.profiles
+before insert or update of instagram, website on public.profiles
 for each row execute function public.connectify_keep_profile_instagram_private();
 
 update public.profiles
-set instagram = ''
-where instagram is not null and instagram <> '';
+set instagram = '',
+    website = case when coalesce(website, '') ~* '(instagram[.]com|instagr[.]am)' then '' else website end
+where (instagram is not null and instagram <> '')
+   or coalesce(website, '') ~* '(instagram[.]com|instagr[.]am)';
 
 -- Database-level chat guard: this runs even if a client bypasses the website UI.
 create or replace function public.connectify_block_contact_details_in_chat()
@@ -105,7 +110,7 @@ begin
   end if;
 
   -- Instagram URLs, short links, and @handles.
-  if message_text ~* '(instagram[.]com|instagr[.]am|(^|[^[:alnum:]])@[A-Z0-9._]{2,30}([^[:alnum:]_]|$))' then
+  if message_text ~* '(instagram[.]com|instagr[.]am|instagram[[:space:]]*[:=][[:space:]]*@?[A-Z0-9._]{2,30}|(^|[^[:alnum:]])@[A-Z0-9._]{2,30}([^[:alnum:]_]|$))' then
     raise exception using
       errcode = '22023',
       message = 'Connectify chat does not allow phone numbers, personal email addresses, or Instagram accounts.';
