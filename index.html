@@ -473,54 +473,64 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .connectify-private-consent strong{color:#dce7ff;font-size:12px}
 .connectify-private-consent small{color:#94a6cc;font-size:10px;line-height:1.6}
 
+
+/* CONNECTIFY 2.1 — focused one-screen public landing */
+html,body{min-height:100%;overflow-x:hidden}
+.launch-page{min-height:100svh;background:#050b1d;color:#f5f7ff}
+.launch-brand{position:absolute;z-index:10;top:27px;left:6%;font-size:27px;font-weight:900;letter-spacing:-1.4px;color:#fff}
+.launch-brand span{background:linear-gradient(90deg,#72d8ff,#a58bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#publicSite .launch-hero{position:relative;min-height:100svh;height:auto;padding:120px 7% 90px;display:flex;align-items:center;justify-content:space-between;gap:35px;overflow:hidden;text-align:left;background:radial-gradient(ellipse at 78% 48%,rgba(104,75,226,.28),transparent 35%),radial-gradient(ellipse at 12% 80%,rgba(31,115,226,.26),transparent 39%),linear-gradient(125deg,#030918 0%,#07152f 48%,#17133e 100%)}
+#publicSite .launch-hero:before{opacity:.09;background-size:62px 62px}
+#publicSite .launch-hero:after{width:680px;height:680px;left:75%;top:52%;border-color:rgba(145,166,255,.13);box-shadow:0 0 0 65px rgba(145,166,255,.025),0 0 0 130px rgba(145,166,255,.018)}
+.launch-copy{position:relative;z-index:4;width:min(100%,610px);animation:heroEnter .8s ease both}
+.launch-copy .welcome-pill{font-size:10px;letter-spacing:1.6px}
+.launch-copy h1{font-size:clamp(44px,5.5vw,72px);line-height:1.08;letter-spacing:-2.8px;margin:27px 0 20px;max-width:650px}
+.launch-copy h1 span{display:inline;background:linear-gradient(90deg,#78d9ff,#a8a0ff,#e0c4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.launch-copy p{max-width:540px;margin:0 0 30px;color:#bdc9e5;font-size:16px;line-height:1.8}
+.launch-cta{display:inline-flex;align-items:center;gap:12px;text-decoration:none!important;padding:16px 25px!important;border-radius:13px!important;background:linear-gradient(110deg,#347cff,#7859ed)!important;color:white!important;font-size:13px!important;font-weight:850!important;letter-spacing:.5px;box-shadow:0 12px 35px rgba(74,105,255,.34)!important;transition:transform .25s,box-shadow .25s,filter .25s}
+.launch-cta:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(89,103,255,.48)!important;filter:brightness(1.1)}
+.launch-art{position:relative;z-index:2;flex:0 0 min(43%,530px);height:510px;display:grid;place-items:center;animation:heroEnter 1s .12s ease both}
+.launch-orbit{position:absolute;border:1px solid rgba(151,173,255,.24);border-radius:50%;box-shadow:0 0 35px rgba(91,123,255,.08),inset 0 0 35px rgba(91,123,255,.04)}
+.launch-orbit-one{width:390px;height:390px;animation:launchSpin 32s linear infinite}
+.launch-orbit-two{width:500px;height:500px;border-style:dashed;opacity:.55;animation:launchSpin 48s linear infinite reverse}
+.launch-core{width:170px;height:170px;display:grid;place-items:center;border-radius:48px;background:linear-gradient(145deg,rgba(75,130,255,.32),rgba(130,82,235,.25));border:1px solid rgba(177,194,255,.5);box-shadow:0 0 65px rgba(79,112,255,.32),inset 0 1px rgba(255,255,255,.2);backdrop-filter:blur(18px);transform:rotate(-8deg)}
+.launch-core span{font-size:92px;font-weight:950;letter-spacing:-9px;color:#fff;text-shadow:0 0 35px rgba(117,189,255,.8);transform:rotate(8deg)}
+.launch-node{position:absolute;display:flex;align-items:center;gap:9px;padding:12px 15px;border:1px solid rgba(186,201,255,.24);border-radius:15px;background:rgba(17,31,67,.72);backdrop-filter:blur(16px);box-shadow:0 15px 45px rgba(0,0,0,.25);color:#eaf0ff;font-size:11px;font-weight:750;animation:cardFloat 5s ease-in-out infinite}
+.launch-node b{font-size:22px}.node-business{top:68px;left:20px}.node-creator{top:112px;right:0;animation-delay:1s}.node-connect{bottom:105px;left:4px;animation-delay:2s}
+.launch-glass-card{position:absolute;right:3px;bottom:44px;display:flex;flex-direction:column;gap:4px;padding:16px 19px;border:1px solid rgba(184,199,255,.24);border-radius:16px;background:rgba(15,28,62,.78);backdrop-filter:blur(17px);box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.launch-card-kicker{font-size:8px;letter-spacing:1.6px;color:#9bb9ff;font-weight:850}.launch-glass-card strong{font-size:15px;color:#fff}.launch-glass-card small{font-size:10px;color:#aebde0}
+.launch-bottom-mark{position:absolute;bottom:24px;left:7%;color:#7284ac;font-size:9px;letter-spacing:2px;font-weight:800}.launch-bottom-mark span{color:#7f8dff;margin:0 7px}
+@keyframes launchSpin{to{transform:rotate(360deg)}}
+@media(max-width:900px){#publicSite .launch-hero{padding:115px 6% 80px}.launch-art{flex-basis:40%;height:410px}.launch-orbit-one{width:290px;height:290px}.launch-orbit-two{width:370px;height:370px}.launch-core{width:130px;height:130px;border-radius:38px}.launch-core span{font-size:72px}.launch-node{padding:9px 11px;font-size:9px}.node-business{top:50px;left:0}.node-creator{top:75px;right:-5px}.node-connect{bottom:80px;left:-8px}.launch-glass-card{right:-5px;bottom:20px}}
+@media(max-width:650px){.launch-brand{top:21px;left:6%;font-size:24px}#publicSite .launch-hero{min-height:100svh;padding:105px 6% 65px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}#publicSite .launch-hero:after{left:80%;width:440px;height:440px}.launch-copy{width:100%}.launch-copy h1{font-size:clamp(39px,11vw,53px);letter-spacing:-1.8px;margin:22px 0 15px}.launch-copy p{font-size:14px;line-height:1.7;margin-bottom:23px}.launch-copy .welcome-pill{font-size:8px;letter-spacing:1px;padding:8px 11px}.launch-cta{padding:14px 18px!important;font-size:11px!important}.launch-art{align-self:center;flex:0 0 auto;width:100%;height:210px;margin-top:4px;transform:scale(.72);transform-origin:top center;margin-bottom:-55px}.launch-orbit-one{width:245px;height:245px}.launch-orbit-two{width:315px;height:315px}.launch-core{width:105px;height:105px;border-radius:30px}.launch-core span{font-size:59px}.launch-node{padding:7px 9px;font-size:8px}.launch-node b{font-size:16px}.node-business{top:5px;left:4%}.node-creator{top:15px;right:3%}.node-connect{bottom:18px;left:3%}.launch-glass-card{right:3%;bottom:0;padding:11px 13px}.launch-glass-card strong{font-size:12px}.launch-bottom-mark{left:6%;bottom:15px;font-size:7px;letter-spacing:1.2px}}
+@media(prefers-reduced-motion:reduce){.launch-orbit-one,.launch-orbit-two,.launch-node{animation:none!important}}
+
 </style>
 </head>
 <body>
 
 <div id="publicSite">
-<header class="connectify-public-header">
-<a class="logo" href="#home" aria-label="Connectify home">Connecti<span>fy.</span></a>
-<nav aria-label="Main navigation">
-<a href="#home">Home</a><a href="#how-it-works">How it works</a><a href="#features">Who it's for</a><a href="./explore/">Explore</a>
-<button class="btn btn-light" onclick="openAuth('login')">Log in</button>
-<button class="btn btn-blue" onclick="openAuth('signup')">Join Connectify <span aria-hidden="true">↗</span></button>
-</nav>
-</header>
-<section class="hero" id="home">
-<div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
-<div class="hero-content">
-<div class="welcome-pill"><span class="live-dot"></span> WELCOME TO THE FUTURE OF CONNECTIONS</div>
-<h1>Great things happen when <span>people connect.</span></h1>
-<p>Discover businesses, meet creators, find collaborators and turn meaningful connections into real opportunities.</p>
-<div class="hero-actions"><button class="btn btn-blue" onclick="openAuth('signup')">Get Started →</button><a href="./explore/"><button class="btn btn-light">Explore Connectify</button></a></div>
-<div class="hero-stats"><div><strong>Discover</strong><span>People and businesses</span></div><div><strong>Connect</strong><span>Build real relationships</span></div><div><strong>Grow</strong><span>Find new opportunities</span></div></div><div class="hero-preview" aria-label="Illustrative Connectify workspace preview"><div class="preview-top"><strong>YOUR CONNECTIFY WORKSPACE</strong><span class="preview-dots">•••</span></div><div class="preview-layout"><div class="preview-side"><span>Overview</span><span>Network</span><span>Discover</span><span>Messages</span></div><div class="preview-main"><div class="preview-greeting">Make your next connection count.</div><div class="preview-sub">One place to discover, connect and collaborate.</div><div class="preview-preview-list"><div><span class="preview-mini-icon">⌕</span><span><b>Discover members</b><small>Find people and businesses</small></span><i>↗</i></div><div><span class="preview-mini-icon">◎</span><span><b>Build your network</b><small>Grow meaningful connections</small></span><i>↗</i></div><div><span class="preview-mini-icon">◇</span><span><b>Explore opportunities</b><small>Start something together</small></span><i>↗</i></div></div></div></div></div>
-</div>
-<div class="floating-card card-one"><div class="float-icon">🏢</div><div><strong>Businesses</strong><small>Build your network</small></div><span class="float-check">✓</span></div>
-<div class="floating-card card-two"><div class="float-icon">🎨</div><div><strong>Creators</strong><small>Find collaborations</small></div><span class="float-check">✓</span></div>
-<div class="floating-card card-three"><div class="float-icon">🤝</div><div><strong>New connections</strong><small>Start growing today</small></div></div>
-<div class="hero-bottom">SCROLL TO DISCOVER <span>↓</span></div>
-</section>
-<section class="connectify-how" id="how-it-works">
-<div class="connectify-section-heading"><span class="connectify-kicker">A BETTER WAY TO BUILD YOUR NETWORK</span><h2>From first hello to <span>what's next.</span></h2><p>Make meaningful professional connections without the noise.</p></div>
-<div class="connectify-steps">
-<article class="connectify-step"><span class="connectify-step-number">01</span><div class="connectify-step-icon">✦</div><h3>Create your presence</h3><p>Introduce yourself, your business or the services you offer with a profile that represents you.</p><span class="connectify-step-line"></span></article>
-<article class="connectify-step"><span class="connectify-step-number">02</span><div class="connectify-step-icon">⌕</div><h3>Discover your people</h3><p>Explore businesses, creators and professionals by category and location.</p><span class="connectify-step-line"></span></article>
-<article class="connectify-step"><span class="connectify-step-number">03</span><div class="connectify-step-icon">↗</div><h3>Start something together</h3><p>Send connection requests, start conversations and explore collaboration opportunities.</p><span class="connectify-step-line"></span></article>
-</div>
-</section>
-<section class="section connectify-audience" id="features">
-<div class="section-heading"><span class="connectify-kicker">MADE FOR PEOPLE WITH IDEAS</span><h2>One platform. Different ambitions.</h2><p>Wherever you're building, there's room to make your next connection.</p></div>
-<div class="features">
-<div class="feature"><div class="feature-icon">🏢</div><h3>Businesses</h3><p>Showcase your brand, meet potential partners and discover businesses worth working with.</p><span class="connectify-feature-link">Build your network <b>↗</b></span></div>
-<div class="feature"><div class="feature-icon">🎨</div><h3>Creators</h3><p>Meet brands, find creative collaborators and discover opportunities to grow your work.</p><span class="connectify-feature-link">Find collaborators <b>↗</b></span></div>
-<div class="feature"><div class="feature-icon">💼</div><h3>Professionals & services</h3><p>Make your expertise discoverable and connect with people who need what you offer.</p><span class="connectify-feature-link">Get discovered <b>↗</b></span></div>
-</div>
-</section>
-<section class="connectify-final-cta">
-<div><span class="connectify-kicker">YOUR NEXT CONNECTION STARTS HERE</span><h2>Good things grow <span>together.</span></h2><p>Create your free Connectify account and start building your network.</p></div>
-<button class="btn btn-blue" onclick="openAuth('signup')">Join Connectify <span aria-hidden="true">↗</span></button>
-</section>
-<footer class="connectify-footer"><div class="connectify-footer-top"><a class="logo" href="#home">Connecti<span>fy.</span></a><p>Connect. Collaborate. Grow.</p><button class="btn btn-blue" onclick="openAuth('signup')">Get started <span aria-hidden="true">↗</span></button></div><div class="connectify-footer-bottom"><span>© 2026 Connectify. All rights reserved.</span><div><a href="#home">Back to top ↑</a><a href="./explore/">Explore members</a></div></div></footer>
+<main class="launch-page">
+  <div class="launch-brand">Connecti<span>fy.</span></div>
+  <section class="hero launch-hero" id="home">
+    <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
+    <div class="launch-copy">
+      <div class="welcome-pill"><span class="live-dot"></span> THE FUTURE OF CONNECTIONS STARTS HERE</div>
+      <h1>Great things happen when <span>people connect.</span></h1>
+      <p>Discover businesses, meet creators, find collaborators and turn meaningful connections into real opportunities.</p>
+      <a class="btn btn-blue launch-cta" href="./intro/">GET STARTED FOR FREE! <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="launch-art" aria-hidden="true">
+      <div class="launch-orbit launch-orbit-one"></div><div class="launch-orbit launch-orbit-two"></div>
+      <div class="launch-core"><span>C</span></div>
+      <div class="launch-node node-business"><b>🏢</b><span>Businesses</span></div>
+      <div class="launch-node node-creator"><b>🎨</b><span>Creators</span></div>
+      <div class="launch-node node-connect"><b>🤝</b><span>Connections</span></div>
+      <div class="launch-glass-card"><span class="launch-card-kicker">YOUR NEXT OPPORTUNITY</span><strong>Starts with a connection.</strong><small>Connect · Collaborate · Grow</small></div>
+    </div>
+    <div class="launch-bottom-mark">CONNECTIFY <span>•</span> CONNECT. COLLABORATE. GROW.</div>
+  </section>
+</main>
 </div>
 
 <div id="dashboard" class="hidden">
@@ -749,7 +759,7 @@ finally{button.disabled=false;button.textContent="Save new password"}
 }
 
 async function logoutUser(){if(realtimeChannel){await db.removeChannel(realtimeChannel);realtimeChannel=null}const {error}=await db.auth.signOut();if(error){alert(error.message);return}currentUser=null;activeConnection=null;activeChatUser=null;showPublicSite()}
-async function restoreSession(){if(!db)return;const {data,error}=await db.auth.getSession();if(error){console.error(error);showPublicSite();return}if(data.session?.user){currentUser=data.session.user;try{await ensureProfile(currentUser)}catch(e){console.error(e)}showDashboard(currentUser)}else{showPublicSite();if(new URLSearchParams(location.search).get("exploreLogin")==="1"){openAuth("login");notice("loginNotice","Sign up/ Login to explore the different businesses listed on the site","info")}}}
+async function restoreSession(){if(!db)return;const {data,error}=await db.auth.getSession();if(error){console.error(error);showPublicSite();return}if(data.session?.user){currentUser=data.session.user;try{await ensureProfile(currentUser)}catch(e){console.error(e)}showDashboard(currentUser)}else{showPublicSite();const params=new URLSearchParams(location.search);const authMode=params.get("auth");if(authMode==="login"||authMode==="signup"){openAuth(authMode)}else if(params.get("exploreLogin")==="1"){openAuth("login");notice("loginNotice","Sign up/ Login to explore the different businesses listed on the site","info")}}}
 db?.auth.onAuthStateChange((event,session)=>{
 if(event==="SIGNED_OUT"){currentUser=null;showPublicSite();return}
 if(event==="PASSWORD_RECOVERY"&&session?.user){
