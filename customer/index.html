@@ -3,22 +3,92 @@
 :root{--bg:#070d20;--panel:#111b35;--line:rgba(169,190,255,.14);--text:#f4f6ff;--muted:#9ba9c8}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 80% 0,rgba(96,80,220,.22),transparent 35%),radial-gradient(ellipse at 0 45%,rgba(36,116,202,.15),transparent 36%),var(--bg);color:var(--text)}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.top{height:68px;padding:0 4%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#080f25e8;position:sticky;top:0;z-index:10}.brand{font-size:22px;font-weight:900}.brand span{color:#82cfff}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:11px;font-weight:800;background:#ffffff08;color:#e7edff}.primary{border:0;background:linear-gradient(110deg,#3979e8,#7959df);color:#fff}.shell{max-width:1400px;margin:auto;padding:22px 3%;display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px}.side{align-self:start;position:sticky;top:88px;padding:13px;border:1px solid var(--line);border-radius:17px;background:#0f1933}.side small{display:block;color:#8394bd;font-size:9px;font-weight:900;letter-spacing:1.5px;padding:9px}.nav{width:100%;display:flex;gap:10px;text-align:left;padding:12px 10px;border:1px solid transparent;border-radius:10px;background:none;color:#bac7e5;font-size:11px;font-weight:750}.nav.active{color:#fff;background:linear-gradient(100deg,#4171e43d,#7e53db33);border-color:#8397ff38}.privacyhint{margin:14px 4px 3px;padding:11px;border:1px solid #5edcb030;border-radius:11px;background:#5edcb00e;color:#a5ebd0;font-size:10px;line-height:1.6}main{min-width:0}.page{display:none}.page.active{display:block}.hero{padding:27px;border:1px solid #8ea6ff33;border-radius:20px;background:radial-gradient(ellipse at 85% 0,#7e55ff3d,transparent 43%),linear-gradient(115deg,#172c58,#272052)}.eyebrow{font-size:9px;letter-spacing:1.7px;color:#b8b1ff;font-weight:900}.hero h1{font-size:clamp(27px,4vw,40px);margin:10px 0 7px}.hero p{font-size:12px;line-height:1.8;color:#c0cbe5;max-width:720px;margin:0}.free{display:inline-block;margin-top:14px;padding:7px 10px;border:1px solid #59e1ac38;border-radius:25px;background:#59e1ac1a;color:#9bf0cb;font-size:9px;font-weight:900}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:17px}.card,.item{padding:17px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#152244f2,#0c152bf7);min-width:0}.card h3,.item h3{font-size:14px;margin:9px 0 6px}.card p,.item p{font-size:11px;line-height:1.7;color:var(--muted);margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}.ico{font-size:22px}.head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:4px 0 16px}.head h2{font-size:22px;margin:0}.head p,.meta{font-size:10px;color:var(--muted);margin:5px 0 0}.list{display:grid;gap:10px}.empty{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:12px;line-height:1.7}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;color:#f3f6ff;outline:none;font-size:12px}.field::placeholder{color:#8494b7}.field:focus{border-color:#8195ff}.label{display:block;font-size:10px;color:#aebce0;margin-bottom:6px}.full{grid-column:1/-1}.notice{display:none;margin:12px 0;padding:11px 13px;border-radius:10px;font-size:11px;line-height:1.6}.notice.show{display:block}.notice.error{background:#ff686817;color:#ffb4b4}.notice.success{background:#56d9a21a;color:#9aebc9}.notice.info{background:#6d8cff1a;color:#c8d4ff}.chatlayout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px;min-height:400px}.chatlist,.chatwindow{border:1px solid var(--line);border-radius:14px;background:#111b35cc;padding:13px;min-width:0}.chatperson{display:block;width:100%;padding:11px;text-align:left;background:#ffffff08;border:1px solid var(--line);border-radius:10px;color:#e8edff;margin:6px 0;font-size:11px}.chatperson small{display:block;color:var(--muted);margin-top:4px}.chatmessages{height:280px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0}.bubble{max-width:82%;align-self:flex-start;padding:10px 12px;border-radius:12px;background:#ffffff0c;font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.mine{align-self:flex-end;background:linear-gradient(110deg,#315fbd,#6549b5)}.bubble small{display:block;font-size:9px;color:#c2cbea;margin-top:4px}.sendrow{display:flex;gap:8px}.sendrow input{flex:1;min-width:0}
 @media(max-width:850px){.shell{grid-template-columns:1fr;padding:13px 3%;gap:12px}.side{position:sticky;top:68px;z-index:5;display:flex;overflow-x:auto;gap:3px;padding:7px}.side small,.privacyhint{display:none}.nav{width:auto;flex:0 0 auto;white-space:nowrap;padding:10px;font-size:10px}.cards{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.top{height:60px}.brand{font-size:19px}.top .btn{padding:8px 9px;font-size:9px}.hero{padding:21px}.cards{grid-template-columns:1fr}.form{grid-template-columns:1fr}.full{grid-column:auto}.chatlayout{grid-template-columns:1fr}.chatlist{max-height:150px;overflow:auto}.chatmessages{height:230px}}
+
+/* Customer dashboard refresh: bright marketplace layout with Connectify identity */
+:root{--bg:#f4f7fb;--panel:#fff;--line:#e5eaf1;--text:#17243a;--muted:#718096}
+body{background:#f4f7fb;color:#17243a}
+.top{height:72px;padding:0 max(3%,calc((100vw - 1380px)/2));background:#fff;border-bottom:1px solid #e8edf4;box-shadow:0 2px 12px #17243a08}
+.brand{font-size:23px;color:#132b4d;letter-spacing:-.8px}.brand span{color:#3478c7}
+.top .btn{background:#fff;color:#24415f;border-color:#dce5ef;font-size:11px}
+.top .btn.primary,.btn.primary{background:#173b67;color:#fff;border:1px solid #173b67}
+.shell{max-width:1440px;grid-template-columns:245px minmax(0,1fr);gap:22px;padding:25px 3% 55px}
+.side{top:91px;background:#fff;border:1px solid #e7edf4;border-radius:18px;padding:13px;box-shadow:0 8px 28px #203a5a08}
+.side small{color:#8291a5;font-size:9px;letter-spacing:1.4px}
+.nav{color:#52647a;border-radius:11px;padding:12px 11px;font-size:11px}
+.nav:hover{background:#f3f7fc;color:#173b67}
+.nav.active{background:#edf4fc;border-color:#dbe9f8;color:#174a7e}
+.privacyhint{background:#f0f8f5;border-color:#d6eee4;color:#34745e}
+main{min-width:0}
+.hero{padding:30px 32px;border:1px solid #e2eaf4;border-radius:20px;background:linear-gradient(112deg,#102f55,#1d5487);box-shadow:0 12px 30px #173b6714}
+.eyebrow{color:#c7dcf5}
+.hero h1{color:#fff;letter-spacing:-1.1px}
+.hero p{color:#d8e5f3;font-size:13px}
+.free{background:#ffffff18;border-color:#ffffff35;color:#e5f5ff}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.card,.item{background:#fff;border:1px solid #e6ebf2;border-radius:16px;box-shadow:0 5px 18px #1a355008;color:#17243a}
+.card{padding:19px;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 26px #1a355012}
+.card h3,.item h3{color:#1b304b;font-size:14px}
+.card p,.item p{color:#718096;font-size:11px}
+.card .btn{background:#fff;color:#254b75;border-color:#dce6f1}
+.card .btn.primary{background:#173b67;color:#fff;border-color:#173b67}
+.head{margin:6px 0 18px}.head h2{color:#183553;font-size:23px;letter-spacing:-.5px}.head p,.meta{color:#718096}
+.item{padding:18px}
+.empty{background:#fff;border:1px dashed #d7e1ed;color:#718096;border-radius:14px}
+.field{background:#fff;color:#17243a;border-color:#dce5ef}
+.field::placeholder{color:#9aa8b8}
+.field:focus{border-color:#6e9ed1;box-shadow:0 0 0 3px #3478c718}
+.label{color:#53677f}
+.notice.info{background:#eef5fc;color:#365d83}
+.notice.success{background:#edf8f2;color:#34745e}
+.notice.error{background:#fff1f0;color:#a34c48}
+.chatlist,.chatwindow{background:#fff;border-color:#e4eaf1}
+.chatperson{background:#f7f9fc;border-color:#e5ebf2;color:#28435f}
+.bubble{background:#f0f4f9;color:#263d58}
+.bubble.mine{background:#173f6b;color:#fff}
+.panel{background:#fff;border:1px solid #e5ebf2;border-radius:16px;padding:18px}
+@media(max-width:850px){.shell{grid-template-columns:1fr;padding:14px 3%;gap:14px}.side{top:72px;box-shadow:0 5px 18px #203a5a0b}.nav{padding:10px 12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.top{height:60px;padding:0 12px}.brand{font-size:19px}.top .btn{padding:8px 10px;font-size:9px}.shell{padding:12px 12px 42px}.hero{padding:22px 20px}.cards{grid-template-columns:1fr}.card{padding:17px}.head h2{font-size:20px}}
 </style><script src="/connectify-website/connectify-navigation.js" defer></script>
 </head><body>
-<header class="top"><a class="brand" href="../">Connecti<span>fy.</span> <small style="font-size:9px;color:#aebbe0">CUSTOMER</small></a><div><a class="btn" href="../community/">Community</a> <button class="btn" onclick="logout()">Log out</button></div></header>
+<header class="top"><a class="brand" href="../">Connecti<span>fy.</span> <small style="font-size:9px;color:#8291a5;letter-spacing:.8px">CUSTOMER SPACE</small></a><div style="display:flex;align-items:center;gap:8px"><a class="btn primary" href="../marketplace/shop/">Shop marketplace ↗</a><a class="btn" href="../community/">Community</a><button class="btn" onclick="logout()">Log out</button></div></header>
 <div class="shell"><aside class="side"><small>CUSTOMER SPACE</small>
-<button class="nav active" data-page="overview">⌂ &nbsp; Overview</button><button class="nav" data-page="reviews">✦ &nbsp; Product Review</button><button class="nav" data-page="businesses">▦ &nbsp; Explore Businesses</button><button class="nav" data-page="chat">▤ &nbsp; Chat with Businesses</button><a class="nav" href="../marketplace/shop/" style="text-decoration:none">🛍️ &nbsp; Shop Connectify</a><button class="nav" data-page="orders">▣ &nbsp; Your Orders</button><button class="nav" data-page="enquiries">✉ &nbsp; Your Enquiries</button><a class="nav" href="../marketplace/orders/" style="text-decoration:none">🚚 &nbsp; Track Deliveries</a><button class="nav" data-page="yourreviews">★ &nbsp; Your Reviews</button><button class="nav" data-page="profile">◉ &nbsp; Your Profile</button><button class="nav" data-page="privacy">♢ &nbsp; Privacy Requests</button><button class="nav" data-page="needs">✧ &nbsp; Tell Businesses What You Need</button>
-<div class="privacyhint">Your account is always free. Your address and phone number stay private unless you approve a specific request.</div></aside>
+<button class="nav active" data-page="overview">⌂ &nbsp; Home</button>
+<button class="nav" data-page="reviews">✦ &nbsp; Product Review</button>
+<button class="nav" data-page="businesses">▦ &nbsp; Explore Businesses</button>
+<a class="nav" href="../marketplace/shop/" style="text-decoration:none">🛍️ &nbsp; Shop Connectify</a>
+<button class="nav" data-page="chat">💬 &nbsp; Chat with Businesses</button>
+<button class="nav" data-page="orders">▣ &nbsp; Your Orders</button>
+<button class="nav" data-page="enquiries">✉ &nbsp; Your Enquiries</button>
+<a class="nav" href="../marketplace/orders/" style="text-decoration:none">🚚 &nbsp; Track Deliveries</a>
+<button class="nav" data-page="yourreviews">★ &nbsp; Your Reviews</button>
+<button class="nav" data-page="profile">◉ &nbsp; Your Profile</button>
+<button class="nav" data-page="privacy">♢ &nbsp; Privacy Requests</button>
+<button class="nav" data-page="needs">✧ &nbsp; Tell Businesses What You Need</button>
+<div class="privacyhint">Your Connectify customer account is free. Your private contact details stay protected and are shared only when you approve an eligible request.</div></aside>
 <main>
-<section class="page active" id="page-overview"><div class="hero"><span class="eyebrow">YOUR CUSTOMER COMMUNITY</span><h1 id="welcome">Welcome to Connectify.</h1><p>Discover upcoming products, explore businesses, talk with business owners and keep your product enquiries and reviews together in one place.</p><span class="free">100% FREE CUSTOMER ACCESS</span></div>
+<section class="page active" id="page-overview">
+<div class="hero">
+<span class="eyebrow">WELCOME TO YOUR CONNECTIFY</span>
+<h1 id="welcome">Welcome to Connectify.</h1>
+<p>Discover products from independent businesses, share your ideas, talk directly with sellers and keep every Connectify interaction organised in one place.</p>
+<span class="free">FREE CUSTOMER ACCOUNT · MADE FOR DISCOVERY</span>
+<div class="actions" style="margin-top:18px"><a class="btn primary" href="../marketplace/shop/" style="background:#fff;color:#173b67;border-color:#fff">Explore marketplace ↗</a><button class="btn" style="background:#ffffff18;color:#fff;border-color:#ffffff50" onclick="showPage('reviews')">Review upcoming products</button></div>
+</div>
+<div class="head" style="margin-top:24px"><div><h2>Your Connectify space</h2><p>Everything you need, organised around your shopping and community activity.</p></div></div>
 <div class="cards">
-<article class="card"><span class="ico">⭐</span><h3>Product Review</h3><p>Vote on upcoming ideas, share feedback and review launched products.</p><button class="btn primary" onclick="showPage('reviews')">Explore products ↗</button></article><article class="card"><span class="ico">💡</span><h3>Tell Businesses What You Need</h3><p>Request a unique product or share a specific need directly with businesses.</p><button class="btn primary" onclick="showPage('needs')">Post your need ↗</button></article>
-<article class="card"><span class="ico">🏢</span><h3>Explore Businesses</h3><p>Discover businesses and collaboration opportunities.</p><button class="btn primary" onclick="showPage('businesses')">Explore businesses ↗</button></article>
-<article class="card"><span class="ico">💬</span><h3>Chat with Businesses</h3><p>Continue conversations with businesses you've connected with.</p><button class="btn" onclick="showPage('chat')">Open messages ↗</button></article>
-<article class="card"><span class="ico">📦</span><h3>Your Orders</h3><p>View confirmed order records and delivery updates. Product enquiries are tracked separately.</p><button class="btn" onclick="showPage('orders')">View orders ↗</button></article><article class="card"><span class="ico">✉️</span><h3>Your Product Enquiries</h3><p>See seller replies and follow up on products you are interested in.</p><button class="btn" onclick="showPage('enquiries')">View enquiries ↗</button></article>
-<article class="card"><span class="ico">✍️</span><h3>Your Reviews</h3><p>See the product reviews you've shared.</p><button class="btn" onclick="showPage('yourreviews')">My reviews ↗</button></article>
-<article class="card"><span class="ico">🔐</span><h3>Your Privacy</h3><p>Manage private details and decide whether a business may access them for an order.</p><button class="btn" onclick="showPage('profile')">Manage profile ↗</button></article></div></section>
-<section class="page" id="page-reviews"><div class="head"><div><h2>Product Review</h2><p>Help businesses improve ideas before launch and review products after launch.</p></div><a class="btn primary" href="../community/">Full community ↗</a></div><div id="productList" class="list"><div class="empty">Loading ideas…</div></div></section>
+<article class="card"><span class="ico">🛍️</span><h3>Shop Connectify</h3><p>Browse products from independent businesses, compare details and ask sellers questions before making a decision.</p><a class="btn primary" href="../marketplace/shop/">Start exploring ↗</a></article>
+<article class="card"><span class="ico">⭐</span><h3>Product Review</h3><p>Discover upcoming ideas and prototypes, vote, share suggestions and review launched products to help businesses improve.</p><button class="btn primary" onclick="showPage('reviews')">Review products ↗</button></article>
+<article class="card"><span class="ico">🏢</span><h3>Explore Businesses</h3><p>Discover independent businesses, their updates and collaboration opportunities across Connectify.</p><button class="btn primary" onclick="showPage('businesses')">Discover businesses ↗</button></article>
+<article class="card"><span class="ico">💬</span><h3>Chat with Businesses</h3><p>Continue conversations with businesses you've connected with and ask questions directly.</p><button class="btn" onclick="showPage('chat')">Open conversations ↗</button></article>
+<article class="card"><span class="ico">📦</span><h3>Your Orders</h3><p>See confirmed order records and available delivery updates. Product enquiries remain separate from orders.</p><button class="btn" onclick="showPage('orders')">View orders ↗</button></article>
+<article class="card"><span class="ico">✉️</span><h3>Your Enquiries</h3><p>Follow product enquiries, check seller responses and see whether a seller has accepted or declined.</p><button class="btn" onclick="showPage('enquiries')">View enquiries ↗</button></article>
+<article class="card"><span class="ico">✍️</span><h3>Your Reviews</h3><p>Keep track of the product feedback and reviews you've submitted through Connectify.</p><button class="btn" onclick="showPage('yourreviews')">My reviews ↗</button></article>
+<article class="card"><span class="ico">💡</span><h3>Tell Businesses What You Need</h3><p>Share a product idea, describe something you wish existed and help businesses understand real customer needs.</p><button class="btn primary" onclick="showPage('needs')">Share your need ↗</button></article>
+<article class="card"><span class="ico">🚚</span><h3>Track Deliveries</h3><p>Open your delivery tracking area to view shipment information when a seller has arranged a delivery.</p><a class="btn" href="../marketplace/orders/">Track a delivery ↗</a></article>
+<article class="card"><span class="ico">👤</span><h3>Your Profile & Privacy</h3><p>Manage your personal details, saved delivery address information and privacy approvals.</p><button class="btn" onclick="showPage('profile')">Manage account ↗</button></article>
+</div>
+</section><section class="page" id="page-reviews"><div class="head"><div><h2>Product Review</h2><p>Help businesses improve ideas before launch and review products after launch.</p></div><a class="btn primary" href="../community/">Full community ↗</a></div><div id="productList" class="list"><div class="empty">Loading ideas…</div></div></section>
 <section class="page" id="page-businesses"><div class="head"><div><h2>Explore Businesses</h2><p>Discover business profiles and collaboration opportunities.</p></div><a class="btn" href="../explore/">Browse directory ↗</a></div><div id="businessList" class="list"><div class="empty">Loading businesses…</div></div></section>
 <section class="page" id="page-chat"><div class="head"><div><h2>Chat with Businesses</h2><p>Do not share your address, phone number or personal accounts in chat.</p></div></div><div class="chatlayout"><div class="chatlist"><strong style="font-size:11px">Business conversations</strong><div id="chatList" class="meta">Loading…</div></div><div class="chatwindow"><strong id="chatHeading" style="font-size:12px">Select a business</strong><div id="chatMessages" class="chatmessages"><div class="empty">Choose a conversation.</div></div><div id="chatNotice" class="notice"></div><div class="sendrow"><input id="messageInput" class="field" placeholder="Write a message…" disabled><button id="sendButton" class="btn primary" onclick="sendMessage()" disabled>Send</button></div></div></div></section>
 <section class="page" id="page-orders"><div class="head"><div><h2>Your Orders</h2><p>Confirmed purchases and delivery records only.</p></div></div><div id="ordersList" class="list"><div class="empty">Loading orders…</div></div><div class="notice info show">Connectify is not processing checkout or payments yet. To ask about a product, send a purchase enquiry from the <a href="../marketplace/shop/" style="text-decoration:underline">marketplace shop</a>.</div></section><section class="page" id="page-enquiries"><div class="head"><div><h2>Your Product Enquiries</h2><p>Follow up on products you have asked sellers about. An enquiry is not a confirmed order.</p></div><a class="btn primary" href="../marketplace/shop/">Browse products</a></div><div id="myProductEnquiries" class="list"><div class="empty">Loading enquiries…</div></div></section>
