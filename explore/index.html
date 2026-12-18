@@ -113,7 +113,6 @@ const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 function initials(name){return esc((name||"C").trim().charAt(0).toUpperCase()||"C")}
 function avatar(p){return p.photo_url?'<div class="avatar"><img src="'+esc(p.photo_url)+'" alt="Profile photo"></div>':'<div class="avatar">'+initials(p.full_name)+'</div>'}
-function safeUrl(value){if(!value)return"";let u=String(value).trim();if(u.startsWith("@"))u="https://www.instagram.com/"+u.slice(1);else if(!/^https?:\/\//i.test(u))u="https://"+u;try{const x=new URL(u);return["https:","http:"].includes(x.protocol)?x.href:""}catch(e){return""}}
 function showStatus(message,type="info"){$("status").textContent=message;$("status").className="status show "+type}
 async function boot(){
   const {data,error}=await db.auth.getSession();
@@ -124,7 +123,7 @@ async function boot(){
 }
 async function loadProfiles(){
   $("profiles").innerHTML='<div class="empty">Finding Connectify members…</div>';
-  const {data,error}=await db.from("profiles").select("id,full_name,user_type,category,about,country,city,website,photo_url").order("created_at",{ascending:false});
+  const {data,error}=await db.from("profiles").select("id,full_name,user_type,category,about,country,city,photo_url").order("created_at",{ascending:false});
   if(error){$("profiles").innerHTML='<div class="empty">We could not load members. '+esc(error.message)+'</div>';return}
   profiles=data||[];applyFilters();
 }
@@ -145,7 +144,7 @@ function viewProfile(id){
   const p=profiles.find(x=>x.id===id);if(!p)return;
   const links=[];const site=safeUrl(p.website);
   if(site)links.push('<a href="'+esc(site)+'" target="_blank" rel="noopener noreferrer">Website ↗</a>');
-  $("profileDetails").innerHTML='<div style="text-align:center">'+avatar(p)+'<h2>'+esc(p.full_name||"Connectify member")+'</h2><div class="meta">'+esc(p.user_type||"Member")+' · '+esc(p.category||"General")+'</div><div class="meta">'+esc([p.city,p.country].filter(Boolean).join(", "))+'</div></div><p>'+esc(p.about||"This member has not added a description yet.")+'</p>'+links.join("")+'<button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="connectTo(\''+esc(p.id)+'\')">Connect with this member</button>';
+  $("profileDetails").innerHTML='<div style="text-align:center">'+avatar(p)+'<h2>'+esc(p.full_name||"Connectify member")+'</h2><div class="meta">'+esc(p.user_type||"Member")+' · '+esc(p.category||"General")+'</div><div class="meta">'+esc([p.city,p.country].filter(Boolean).join(", "))+'</div></div><p>'+esc(p.about||"This member has not added a description yet.")+'</p>'+''+'<button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="connectTo(\''+esc(p.id)+'\')">Connect with this member</button>';
   $("profileModal").classList.remove("hidden");
 }
 function closeProfile(){$("profileModal").classList.add("hidden")}
