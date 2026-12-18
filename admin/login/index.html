@@ -67,6 +67,14 @@ async function startMfa(){
    $("mfaIntro").textContent="Two-factor authentication is enabled for this administrator account.";
  }else{
    mode="enroll";
+   // A previous interrupted setup can leave an unverified TOTP factor behind.
+   // It cannot provide the original QR secret again, so remove only the pending
+   // Connectify Admin factor before generating a fresh enrollment QR.
+   const pending=(data.totp||[]).find(f=>f.status!=="verified"&&f.friendly_name==="Connectify Admin");
+   if(pending){
+     const {error:removeError}=await db.auth.mfa.unenroll({factorId:pending.id});
+     if(removeError)throw new Error("Could not restart the incomplete authenticator setup. "+removeError.message);
+   }
    const {data:enrollment,error:enrollError}=await db.auth.mfa.enroll({factorType:"totp",friendlyName:"Connectify Admin"});
    if(enrollError)throw enrollError;
    factorId=enrollment.id;
