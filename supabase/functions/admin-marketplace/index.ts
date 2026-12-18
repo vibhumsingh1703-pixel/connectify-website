@@ -26,7 +26,8 @@ Deno.serve(async(req:Request)=>{
     const {data:{user},error:userError}=await userClient.auth.getUser(token);
     if(userError||!user) return json({error:"Invalid session"},401);
     const payloadPart=token.split(".")[1];
-    const claims=JSON.parse(atob(payloadPart.replace(/-/g,"+").replace(/_/g,"/")));
+    const normalized=payloadPart.replace(/-/g,"+").replace(/_/g,"/");
+    const claims=JSON.parse(atob(normalized+"=".repeat((4-normalized.length%4)%4)));
     if(claims.aal!=="aal2") return json({error:"Two-factor authentication is required"},403);
     const admin=createClient(url,service,{auth:{persistSession:false}});
     const {data:member,error:memberError}=await admin.from("connectify_admin_users").select("role,is_active").eq("user_id",user.id).eq("is_active",true).maybeSingle();
@@ -63,8 +64,12 @@ Deno.serve(async(req:Request)=>{
     if(action==="list_products"||action==="moderate_product"){
       if(!canModerate) return json({error:"Seller moderator role required"},403);
       if(action==="list_products"){
-        const {data,error}=await admin.from("connectify_products").select("id,seller_id,name,description,category,product_type,price,currency,image_urls,stock_quantity,shipping_mode,shipping_fee,status,created_at,connectify_seller_profiles!inner(store_name,verification_status)").order("created_at",{ascending:false}).limit(250);
-        if(error) throw error; return json({data});
+        const {data:products,error}=await admin.from("connectify_products").select("id,seller_id,name,description,category,product_type,price,currency,image_urls,stock_quantity,shipping_mode,shipping_fee,status,created_at").order("created_at",{ascending:false}).limit(250);
+        if(error) throw error;
+        const sellerIds=[...new Set((products||[]).map((p:any)=>p.seller_id))];
+        const {data:sellers}=sellerIds.length?await admin.from("connectify_seller_profiles").select("seller_id,store_name,verification_status").in("seller_id",sellerIds):{data:[]};
+        const sellerMap=new Map((sellers||[]).map((s:any)=>[s.seller_id,s]));
+        return json({data:(products||[]).map((p:any)=>({...p,connectify_seller_profiles:sellerMap.get(p.seller_id)||null}))});
       }
       const status=String(body.status||"");
       if(!allowedProductStatuses.has(status)||!body.product_id) return json({error:"Invalid product moderation update"},400);
@@ -92,7 +97,9 @@ Deno.serve(async(req:Request)=>{
       if(status==="delivered") patch.delivered_at=now;
       const {data,error}=await admin.from("connectify_shipments").update(patch).eq("id",body.shipment_id).select("*").single();
       if(error) throw error;
-      await admin.from("customer_orders").update({delivery_status:status==="pickup_scheduled"?"pickup_requested":status,delivered_at:status==="delivered"?now:null,updated_at:now}).eq("id",shipment.order_id);
+      const orderPatch:Record<string,unknown>={delivery_status:status==="pickup_scheduled"?"pickup_requested":status,updated_at:now};
+      if(status==="delivered") orderPatch.delivered_at=now;
+      await admin.from("customer_orders").update(orderPatch).eq("id",shipment.order_id);
       await admin.from("connectify_shipment_events").insert({shipment_id:shipment.id,event_status:status,description:String(body.description||"Shipment status updated by Connectify support").slice(0,1000),location:String(body.location||"").slice(0,180)||null,occurred_at:now});
       await audit("shipment_status_changed","shipment",String(body.shipment_id),{status,description:String(body.description||"").slice(0,500)});
       return json({data});
