@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#10131c">
+<title>Admin Sign In · Connectify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--bg:#10131c;--panel:#191e2b;--line:#2b3345;--muted:#9ba5b8;--text:#f5f7fb;--blue:#7c9cff;--blue2:#5379f5;--red:#ff8585;--green:#75d6ad}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#27355a 0,transparent 40%),radial-gradient(ellipse at 90% 85%,#1d2940 0,transparent 35%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;display:grid;place-items:center;padding:22px}
+.wrap{width:min(100%,440px)}.brand{display:flex;align-items:center;gap:12px;margin:0 0 25px 4px}.mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#8ba7ff,#4e6ff0);display:grid;place-items:center;color:#11182b;font:800 22px Manrope}.brand strong{font:800 19px Manrope;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px;letter-spacing:1.6px;text-transform:uppercase}
+.card{background:rgba(25,30,43,.94);border:1px solid var(--line);border-radius:23px;padding:30px;box-shadow:0 25px 90px #0006;backdrop-filter:blur(16px)}.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--blue);font-weight:700}.card h1{font:800 27px Manrope;letter-spacing:-1px;margin:10px 0 8px}.sub{color:var(--muted);line-height:1.6;font-size:14px;margin:0 0 25px}.fieldlabel{display:block;font-size:12px;color:#c8cfdd;margin:16px 0 8px;font-weight:600}.field{width:100%;background:#111622;border:1px solid #333d52;border-radius:11px;padding:14px;color:#fff;font:inherit;outline:none}.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #7c9cff20}.btn{width:100%;border:0;border-radius:11px;background:linear-gradient(100deg,var(--blue2),#829dff);color:#10182b;padding:14px;font:700 14px Manrope;margin-top:20px;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.notice{display:none;border-radius:10px;padding:12px 13px;font-size:13px;line-height:1.5;margin-top:15px}.notice.show{display:block}.notice.error{background:#48252d;color:#ffc0c0;border:1px solid #713943}.notice.info{background:#202e4c;color:#c8d7ff;border:1px solid #394f80}.notice.success{background:#173a32;color:#a8f1d0;border:1px solid #28614e}.qr{display:block;max-width:220px;width:100%;background:white;border-radius:12px;padding:10px;margin:18px auto}.hidden{display:none!important}.security{border-top:1px solid var(--line);margin-top:24px;padding-top:18px;color:var(--muted);font-size:12px;line-height:1.6}.security span{color:var(--green);font-weight:700}.back{display:block;text-align:center;color:var(--muted);font-size:12px;text-decoration:none;margin:19px}.back:hover{color:white}
+</style></head>
+<body><main class="wrap">
+<div class="brand"><div class="mark">C</div><div><strong>Connectify</strong><small>Private administration</small></div></div>
+<section class="card">
+<div class="eyebrow">Restricted workspace</div>
+<h1 id="heading">Admin sign in</h1>
+<p class="sub" id="description">This area is only for administrators who have been manually approved by Connectify. There is no public admin registration.</p>
+<form id="loginForm">
+<label class="fieldlabel" for="email">Admin email</label><input class="field" id="email" type="email" autocomplete="username" required placeholder="you@company.com">
+<label class="fieldlabel" for="password">Password</label><input class="field" id="password" type="password" autocomplete="current-password" required placeholder="Your password">
+<button class="btn" id="loginButton" type="submit">Continue securely</button>
+</form>
+<div id="mfaPanel" class="hidden">
+<div id="mfaIntro" class="sub"></div>
+<img id="qr" class="qr hidden" alt="Authenticator app setup QR code">
+<label class="fieldlabel" for="otp">6-digit authenticator code</label>
+<input class="field" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+<button class="btn" id="verifyButton" type="button">Verify and enter admin</button>
+</div>
+<div id="notice" class="notice"></div>
+<div class="security"><span>● Protected access</span><br>Admin access requires an approved account and two-factor authentication. Never share your password or authenticator code.</div>
+</section>
+<a class="back" href="../../">← Return to Connectify</a>
+</main>
+<script>
+const SUPABASE_URL="https://oxvkaabklsqmkosccwmp.supabase.co";
+const SUPABASE_KEY="sb_publishable_S6tO-76X1lqoCg4N4bz3hg_TJf40eWD";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let factorId=null,challengeId=null,mode="login";
+function note(message,type="info"){const el=$("notice");el.textContent=message;el.className="notice show "+type}
+function setBusy(on){$("loginButton").disabled=on;$("verifyButton").disabled=on}
+async function checkMembership(userId){
+ const {data,error}=await db.from("connectify_admin_users").select("role,is_active").eq("user_id",userId).eq("is_active",true).maybeSingle();
+ if(error)throw new Error("Admin access could not be verified. Apply the admin foundation migration first. "+error.message);
+ if(!data)throw new Error("This account is not on the Connectify administrator allowlist.");
+ return data;
+}
+async function startMfa(){
+ const {data:assurance,error:assuranceError}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
+ if(assuranceError)throw assuranceError;
+ if(assurance?.currentLevel==="aal2"){location.replace("../");return}
+ const {data,error}=await db.auth.mfa.listFactors();if(error)throw error;
+ const verified=(data.totp||[]).find(f=>f.status==="verified");
+ if(verified){
+   factorId=verified.id;mode="challenge";
+   const {data:challenge,error:challengeError}=await db.auth.mfa.challenge({factorId});
+   if(challengeError)throw challengeError;
+   challengeId=challenge.id;
+   $("heading").textContent="Verify it's you";
+   $("description").textContent="Enter the current code from your authenticator app to continue.";
+   $("mfaIntro").textContent="Two-factor authentication is enabled for this administrator account.";
+ }else{
+   mode="enroll";
+   const {data:enrollment,error:enrollError}=await db.auth.mfa.enroll({factorType:"totp",friendlyName:"Connectify Admin"});
+   if(enrollError)throw enrollError;
+   factorId=enrollment.id;
+   $("heading").textContent="Set up two-factor authentication";
+   $("description").textContent="Scan this QR code with an authenticator app, then enter the 6-digit code it generates.";
+   $("mfaIntro").textContent="This is required before the admin workspace can be opened.";
+   if(enrollment.totp?.qr_code){$("qr").src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(enrollment.totp.qr_code);$("qr").classList.remove("hidden")}
+ }
+ $("loginForm").classList.add("hidden");$("mfaPanel").classList.remove("hidden");$("otp").focus();
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();setBusy(true);
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  if(error)throw error;
+  try{await checkMembership(data.user.id)}catch(err){await db.auth.signOut();throw err}
+  await startMfa();
+ }catch(err){note(err.message||"Sign in failed.","error")}finally{setBusy(false)}
+});
+$("verifyButton").addEventListener("click",async()=>{
+ const code=$("otp").value.trim();if(!/^\d{6}$/.test(code)){note("Enter the 6-digit code from your authenticator app.","error");return}
+ setBusy(true);
+ try{
+  if(mode==="enroll"){
+   const {data:challenge,error}=await db.auth.mfa.challenge({factorId});if(error)throw error;challengeId=challenge.id;
+  }
+  const {error}=await db.auth.mfa.verify({factorId,challengeId,code});if(error)throw error;
+  const {data:assurance,error:assuranceError}=await db.auth.mfa.getAuthenticatorAssuranceLevel();if(assuranceError)throw assuranceError;
+  if(assurance?.currentLevel!=="aal2")throw new Error("Two-factor verification did not reach the required security level. Try again.");
+  location.replace("../");
+ }catch(err){note(err.message||"Code verification failed.","error")}finally{setBusy(false)}
+});
+(async()=>{
+ const {data}=await db.auth.getSession();
+ if(data.session){
+  try{await checkMembership(data.session.user.id);await startMfa()}catch(err){await db.auth.signOut();note(err.message,"error")}
+ }
+})();
+</script></body></html>
