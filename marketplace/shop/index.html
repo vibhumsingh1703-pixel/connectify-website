@@ -2,13 +2,68 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fb"><title>Shop | Connectify Marketplace</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--navy:#0a2142;--blue:#3276c8;--bg:#f4f7fc;--line:#e1e8f2;--muted:#6c7d94}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17263b;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}a{color:inherit;text-decoration:none}.top{background:#fff;border-bottom:1px solid var(--line);padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:3}.brand{font-size:22px;font-weight:900;color:var(--navy)}.brand span{color:var(--blue)}.btn{border:1px solid var(--line);background:white;padding:10px 14px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer}.primary{background:var(--navy);color:white;border-color:var(--navy)}.wrap{max-width:1200px;margin:auto;padding:25px 18px 70px}.hero{padding:30px;border-radius:20px;background:linear-gradient(115deg,#0a2142,#1c4d83);color:white}.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 7px}.hero p{color:#c5d7ed;font-size:13px;line-height:1.7;margin:0}.tools{display:grid;grid-template-columns:1fr 220px;gap:10px;margin:22px 0}.field{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:white}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.product{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column}.photo{height:190px;background:#edf2f8;display:grid;place-items:center;color:#8a9bb2;font-size:42px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.info{padding:14px;display:flex;flex-direction:column;flex:1}.info h3{font-size:14px;margin:0 0 6px}.desc{font-size:11px;color:var(--muted);line-height:1.5;flex:1}.price{font-size:18px;font-weight:900;color:var(--navy);margin:10px 0}.meta{font-size:10px;color:var(--muted)}.actions{display:flex;gap:7px;margin-top:12px}.actions button{flex:1}.notice{padding:13px;background:#fff6e7;color:#815313;border-radius:10px;font-size:12px;margin:14px 0}.empty{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted);background:#fff;border-radius:14px}.cart{position:fixed;right:16px;bottom:16px;z-index:5;background:var(--navy);color:white;padding:14px 18px;border-radius:30px;box-shadow:0 10px 35px #10264a44;font-weight:800;font-size:12px;cursor:pointer}.cartbox{position:fixed;right:15px;bottom:75px;z-index:6;width:min(360px,calc(100vw - 30px));max-height:65vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 20px 60px #10264a33;padding:17px;display:none}.cartbox.open{display:block}.cartline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}@media(max-width:950px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:140px}.wrap{padding:15px 10px 80px}.hero{padding:22px}.tools{grid-template-columns:1fr}.top{padding:12px}.info{padding:10px}.actions{flex-direction:column}}
-</style></head><body><header class="top"><a class="brand" href="../">Connecti<span>fy.</span> <small style="font-size:10px;color:#6c7d94">MARKETPLACE</small></a><div><a class="btn" href="../customer/">MY ACCOUNT</a></div></header><main class="wrap"><section class="hero"><h1>Discover something you’ll love.</h1><p>Explore products from independent businesses on Connectify. Physical and digital products, all in one marketplace.</p></section><div class="notice">Shopping catalogue and cart are available. Checkout, payment collection and digital downloads are intentionally not enabled in this release.</div><div class="tools"><input class="field" id="search" placeholder="Search products or stores…"><select class="field" id="category"><option value="">All categories</option></select></div><div class="grid" id="products"><div class="empty">Loading products…</div></div></main><button class="cart" id="cartButton">CART · 0</button><aside class="cartbox" id="cartBox"><h3 style="margin:0 0 12px">Your cart</h3><div id="cartItems"></div><div id="cartTotal" style="font-weight:900;margin-top:12px"></div><p class="meta">Checkout will be enabled in the separately authorized payments update.</p></aside>
+</style><script src="/connectify-website/connectify-navigation.js" defer></script>
+<style>
+.modal-backdrop{position:fixed;inset:0;z-index:1000;background:#071329b8;display:grid;place-items:center;padding:18px}
+.modal-backdrop[hidden]{display:none!important}
+.enquiry-modal{position:relative;width:min(100%,520px);max-height:90vh;overflow:auto;background:#fff;border:1px solid #dce5f1;border-radius:20px;padding:25px;color:#17263b;box-shadow:0 24px 70px #07132955}
+.enquiry-modal h2{margin:8px 0;font-size:23px}.enquiry-modal .meta{line-height:1.6;color:#64748b}.field-label{display:block;font-size:12px;font-weight:800;margin:14px 0 6px}.enquiry-modal .field{width:100%;padding:11px 12px;border:1px solid #d7e0ec;border-radius:10px;background:#fff;color:#17263b}.enquiry-modal textarea{resize:vertical}.enquiry-modal .btn{margin-top:14px;width:100%}.modal-close{position:absolute;right:13px;top:11px;border:0;background:#eef2f7;border-radius:10px;width:34px;height:34px;font-size:22px;cursor:pointer}
+</style></head><body>
+<header class="top"><a class="brand" href="../../">Connecti<span>fy.</span> <small style="font-size:10px;color:#6c7d94">MARKETPLACE</small></a><div><a class="btn" href="../../customer/">MY ACCOUNT</a></div></header>
+<main class="wrap">
+<section class="hero"><h1>Discover something you’ll love.</h1><p>Explore products from independent businesses on Connectify. Ask sellers questions and send a purchase enquiry directly — no payment or checkout required.</p></section>
+<div class="notice">Browse published products and contact the seller. Sending an enquiry does not place an order or require payment.</div>
+<div class="tools"><input class="field" id="search" placeholder="Search products or stores…"><select class="field" id="category"><option value="">All categories</option></select></div>
+<div class="grid" id="products"><div class="empty">Loading products…</div></div>
+</main>
+<div class="modal-backdrop" id="enquiryModal" hidden>
+<section class="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="enquiryTitle">
+<button class="modal-close" type="button" onclick="closeEnquiry()" aria-label="Close">×</button>
+<span class="eyebrow">CONNECT WITH THE SELLER</span><h2 id="enquiryTitle">Ask about this product</h2><p class="meta" id="enquiryProductName"></p>
+<form id="enquiryForm">
+<label class="field-label" for="enquiryQuantity">Quantity you're interested in</label><input class="field" id="enquiryQuantity" type="number" min="1" max="99" value="1" required>
+<label class="field-label" for="enquiryMessage">Message to the seller</label><textarea class="field" id="enquiryMessage" rows="4" maxlength="2000" placeholder="Ask a question or tell the seller what you need…"></textarea>
+<div class="notice" id="enquiryNotice" hidden></div>
+<button class="btn primary" id="sendEnquiryButton" type="submit">SEND PURCHASE ENQUIRY</button>
+</form>
+<p class="meta">This is an enquiry only. The seller will respond in Connectify. No order or payment is created.</p>
+</section>
+</div>
 <script>
 const db=supabase.createClient("https://oxvkaabklsqmkosccwmp.supabase.co","sb_publishable_S6tO-76X1lqoCg4N4bz3hg_TJf40eWD"),$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let products=[],cart=JSON.parse(localStorage.getItem("connectify_cart")||"[]");
-async function load(){const {data,error}=await db.from("connectify_products").select("id,seller_id,name,description,category,product_type,price,image_urls,stock_quantity,shipping_mode,shipping_fee,profiles:profiles!connectify_products_seller_id_fkey(full_name,display_name)").eq("status","published").eq("is_active",true).order("created_at",{ascending:false});if(error){$("products").innerHTML='<div class="empty">Marketplace is being prepared. Please check again shortly.</div>';return}products=data||[];const cats=[...new Set(products.map(p=>p.category).filter(Boolean))].sort();$("category").innerHTML='<option value="">All categories</option>'+cats.map(c=>'<option>'+esc(c)+'</option>').join("");render()}
-function render(){const q=$("search").value.trim().toLowerCase(),cat=$("category").value;const list=products.filter(p=>(!cat||p.category===cat)&&(!q||[p.name,p.description,p.category,p.profiles?.full_name,p.profiles?.display_name].join(" ").toLowerCase().includes(q)));$("products").innerHTML=list.length?list.map(p=>{const img=p.image_urls?.[0];return '<article class="product"><div class="photo">'+(img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy">':(p.product_type==="digital"?"📁":"📦"))+'</div><div class="info"><h3>'+esc(p.name)+'</h3><div class="desc">'+esc(p.description||"")+'</div><div class="meta">'+esc(p.category)+' · '+(p.product_type==="digital"?"Digital":"Physical")+'</div><div class="price">₹'+Number(p.price).toFixed(2)+'</div><div class="meta">By '+esc(p.profiles?.display_name||p.profiles?.full_name||"Connectify seller")+'</div><div class="actions"><button class="btn primary" onclick="addCart(\''+p.id+'\')">ADD TO CART</button></div></div></article>'}).join(""):'<div class="empty">No products found. Try another search.</div>'}
-function addCart(id){const p=products.find(x=>x.id===id);if(!p)return;const line=cart.find(x=>x.id===id);if(line)line.quantity++;else cart.push({id:p.id,name:p.name,price:p.price,quantity:1,product_type:p.product_type});localStorage.setItem("connectify_cart",JSON.stringify(cart));renderCart()}
-function renderCart(){$("cartButton").textContent="CART · "+cart.reduce((n,x)=>n+x.quantity,0);$("cartItems").innerHTML=cart.length?cart.map(x=>'<div class="cartline"><span>'+esc(x.name)+' × '+x.quantity+'</span><strong>₹'+(x.price*x.quantity).toFixed(2)+'</strong></div>').join(""):'<p class="meta">Your cart is empty.</p>';$("cartTotal").textContent="Items subtotal: ₹"+cart.reduce((n,x)=>n+x.price*x.quantity,0).toFixed(2)}
-$("search").oninput=render;$("category").onchange=render;$("cartButton").onclick=()=>$("cartBox").classList.toggle("open");load();renderCart();
+let products=[],selectedProduct=null;
+async function load(){
+ const {data,error}=await db.from("connectify_products").select("id,seller_id,name,description,category,product_type,price,image_urls,stock_quantity,shipping_mode,shipping_fee,profiles:profiles!connectify_products_seller_id_fkey(full_name,display_name)").eq("status","published").eq("is_active",true).order("created_at",{ascending:false});
+ if(error){$("products").innerHTML='<div class="empty">Marketplace products could not be loaded. Please try again later.</div>';console.warn(error);return}
+ products=data||[];const cats=[...new Set(products.map(p=>p.category).filter(Boolean))].sort();$("category").innerHTML='<option value="">All categories</option>'+cats.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");render();
+}
+function render(){
+ const q=$("search").value.trim().toLowerCase(),cat=$("category").value;
+ const list=products.filter(p=>(!cat||p.category===cat)&&(!q||[p.name,p.description,p.category,p.profiles?.full_name,p.profiles?.display_name].join(" ").toLowerCase().includes(q)));
+ $("products").innerHTML=list.length?list.map(p=>{const img=p.image_urls?.[0];return '<article class="product"><div class="photo">'+(img?'<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy">':(p.product_type==="digital"?"📁":"📦"))+'</div><div class="info"><h3>'+esc(p.name)+'</h3><div class="desc">'+esc(p.description||"")+'</div><div class="meta">'+esc(p.category)+' · '+(p.product_type==="digital"?"Digital":"Physical")+'</div><div class="price">₹'+Number(p.price).toFixed(2)+'</div><div class="meta">By '+esc(p.profiles?.display_name||p.profiles?.full_name||"Connectify seller")+'</div><div class="actions"><button class="btn primary" onclick="askSeller(\''+p.id+'\')">ASK SELLER</button></div></div></article>'}).join(""):'<div class="empty">No products found. Try another search.</div>';
+}
+function askSeller(id){
+ selectedProduct=products.find(p=>p.id===id);if(!selectedProduct)return;
+ $("enquiryTitle").textContent="Ask about "+selectedProduct.name;$("enquiryProductName").textContent="Seller: "+(selectedProduct.profiles?.display_name||selectedProduct.profiles?.full_name||"Connectify seller")+" · ₹"+Number(selectedProduct.price).toFixed(2);
+ $("enquiryQuantity").value=1;$("enquiryMessage").value="";$("enquiryNotice").hidden=true;$("enquiryModal").hidden=false;
+}
+function closeEnquiry(){$("enquiryModal").hidden=true;selectedProduct=null}
+$("enquiryModal").addEventListener("click",e=>{if(e.target===$("enquiryModal"))closeEnquiry()});
+$("enquiryForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!selectedProduct)return;
+ const button=$("sendEnquiryButton");button.disabled=true;button.textContent="SENDING…";
+ try{
+  const {data:{session},error:sessionError}=await db.auth.getSession();if(sessionError)throw sessionError;
+  if(!session){alert("Please log in with your Customer account to send a purchase enquiry.");window.location.assign("../../?auth=login&account=Customer");return}
+  const {data:profile,error:profileError}=await db.from("profiles").select("user_type").eq("id",session.user.id).maybeSingle();if(profileError)throw profileError;
+  if(profile?.user_type!=="Customer")throw new Error("Please use a Customer account to send a product enquiry.");
+  const quantity=Number($("enquiryQuantity").value);if(!Number.isInteger(quantity)||quantity<1||quantity>99)throw new Error("Choose a quantity between 1 and 99.");
+  const {error}=await db.from("connectify_product_enquiries").insert({product_id:selectedProduct.id,seller_id:selectedProduct.seller_id,customer_id:session.user.id,quantity,message:$("enquiryMessage").value.trim()});
+  if(error)throw error;
+  $("enquiryNotice").hidden=false;$("enquiryNotice").textContent="Your enquiry has been sent. The seller can now respond in their Seller Centre, and you can view the reply in your Customer Dashboard.";
+  $("enquiryForm").reset();$("enquiryQuantity").value=1;
+ }catch(err){$("enquiryNotice").hidden=false;$("enquiryNotice").textContent=err.message||"We couldn't send your enquiry. Please try again."}
+ finally{button.disabled=false;button.textContent="SEND PURCHASE ENQUIRY"}
+});
+$("search").oninput=render;$("category").onchange=render;load();
 </script></body></html>

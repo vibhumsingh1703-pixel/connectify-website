@@ -20,6 +20,7 @@
 @media(max-width:600px){.topbar{height:auto;min-height:66px;padding:12px 4%;flex-wrap:wrap}.brand{font-size:22px}.actions{gap:6px}.actions .btn{padding:9px 10px;font-size:10px}.wrap{padding:0 15px}.hero{padding:43px 0 25px;gap:20px}.hero h1{font-size:42px;letter-spacing:-1.6px}.hero p{font-size:13px}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:14px}.stat span{font-size:9px}.section-head{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.composer-actions{align-items:stretch;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
+<script src="/connectify-website/connectify-navigation.js" defer></script>
 </head>
 <body>
 <header class="topbar"><a class="brand" href="../">Connecti<span>fy.</span></a><div class="actions"><a class="btn ghost" href="../intro/">About Connectify</a><button id="loginBtn" class="btn ghost" onclick="goAuth('login')">Log in</button><button id="signupBtn" class="btn primary" onclick="goAuth('signup')">Join as a customer</button><span id="memberName" class="hidden" style="font-size:11px;color:#c4d2f3"></span><button id="logoutBtn" class="btn ghost hidden" onclick="logout()">Log out</button></div></header>
