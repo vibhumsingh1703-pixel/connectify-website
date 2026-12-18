@@ -1,53 +1,61 @@
-# Connectify delivery foundation — setup notes
+# Connectify marketplace and delivery setup (payments excluded)
 
-## What this migration adds
+## Included in this release
+- Free seller storefront registration and seller approval status.
+- Physical and digital product catalogue, stock and shipping preferences.
+- Product moderation and customer product discovery/search/cart.
+- Private digital product storage for seller uploads.
+- Customer wishlist and verified-purchase review schema.
+- Seller pickup addresses, order item snapshots, delivery address snapshots,
+  Blue Dart shipment records and shipment event timelines.
+- Protected Admin operations for sellers, product moderation, orders and shipment status.
+- Existing customer and business workspaces remain in place.
 
-- A real seller product catalogue, separate from community product ideas.
-- Purchase-time order item snapshots and explicit item/shipping/commission amounts.
-- Private purchase-time delivery address snapshots.
-- Seller pickup addresses, shipment records, tracking events and a private courier webhook inbox.
-- Customer/seller read access only to their own relevant order/shipment information.
-- No browser access to customer delivery addresses for sellers or to raw courier webhook payloads.
+## Explicitly excluded
+Payment gateway integration, checkout/payment capture, COD, payment status handling,
+commission calculation, seller payouts, refunds and settlements are not part of this release.
+The shop cart is a catalogue/cart experience only; it cannot place an order yet.
+Digital customer downloads remain disabled until a separately authorized payment and
+entitlement workflow can verify a successful purchase.
 
-## Important current boundaries
+## Apply the database migration
+Run the complete file:
 
-- This is the database foundation, not a live courier integration.
-- Blue Dart remains the selected provider. Live booking and tracking require an approved Blue Dart business account, API credentials, serviceability and agreed commercial terms.
-- Keep all Blue Dart credentials in Supabase Edge Function secrets. Never put them in GitHub HTML/JavaScript or a public database row.
-- Orders remain server-created. Do not let the browser insert or change payment status, commission, seller payout, AWB numbers or shipment status.
-- Seller pickup addresses are visible only to their owning seller through the browser. Customer delivery addresses are visible only to the customer through the browser. Trusted server functions will use service-role access for courier operations.
-- This migration does not activate checkout, payment collection, COD, courier booking, courier webhooks or seller settlements.
+`supabase/migrations/202612180007_marketplace_delivery_without_payments.sql`
 
-## Apply
+This is additive and rerunnable. It does not drop or rewrite existing customer/community data.
+It extends the existing `customer_orders` table without adding payment or commission fields.
 
-1. Review and merge the pull request.
-2. Open the Supabase SQL Editor for the Connectify project.
-3. Run the complete migration file at supabase/migrations/202612180006_delivery_marketplace_foundation.sql.
-4. Confirm that the seven new tables exist and have RLS enabled.
-5. Run the verification SQL below.
+## Storage security
+The migration creates the private `connectify-digital-products` bucket. Sellers can upload
+files only inside their own seller/product folder. Customers and public visitors cannot read
+these objects. Do not make this bucket public or generate customer download URLs manually.
+
+## Blue Dart
+Blue Dart is the selected carrier. The migration creates shipment, pickup, tracking-event and
+webhook-inbox tables. Live pickup booking and provider tracking are not activated because
+they require an approved Blue Dart business account, API documentation, credentials and
+commercial terms. Store any provider secrets only in Supabase Edge Function secrets.
+
+## Admin
+The secure Admin login remains at `/admin/login/`. The new operations workspace is at
+`/admin/marketplace/`. Access requires an active administrator membership and AAL2 MFA.
+The `admin-marketplace` Edge Function must be deployed for the workspace's protected
+server-side operations.
+
+## Verify
+After applying the migration, run:
 
 ```sql
-select c.relname as table_name,
-       c.relrowsecurity as rls_enabled,
-       (select count(*) from pg_policies p
-        where p.schemaname='public' and p.tablename=c.relname) as policy_count
-from pg_class c
-join pg_namespace n on n.oid=c.relnamespace
-where n.nspname='public'
-  and c.relname in (
-    'connectify_products',
-    'connectify_seller_pickup_addresses',
-    'connectify_order_items',
-    'connectify_delivery_addresses',
-    'connectify_shipments',
-    'connectify_shipment_events',
-    'connectify_courier_webhook_events'
-  )
-order by c.relname;
+select c.relname as table_name, c.relrowsecurity as rls_enabled
+from pg_class c join pg_namespace n on n.oid=c.relnamespace
+where n.nspname='public' and c.relname in (
+ 'connectify_seller_profiles','connectify_products','connectify_seller_pickup_addresses',
+ 'connectify_order_items','connectify_delivery_addresses','connectify_shipments',
+ 'connectify_shipment_events','connectify_courier_webhook_events',
+ 'connectify_wishlists','connectify_product_reviews'
+) order by c.relname;
 ```
 
-Expected: all seven rows show rls_enabled = true. The raw webhook inbox intentionally has zero browser policies.
-
-## Next implementation stage
-
-After the migration is applied and verified, connect seller product management, customer product discovery/checkout, customer order tracking, seller fulfilment controls and the secure Admin logistics workspace. Add the Blue Dart Edge Function only after credentials are supplied through Supabase secrets and the provider confirms the account/API access.
+All listed tables should exist with RLS enabled. The webhook inbox and private digital storage
+must remain inaccessible to browser customers.
