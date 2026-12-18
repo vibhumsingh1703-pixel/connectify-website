@@ -8,7 +8,7 @@ alter table public.customer_orders
   add column if not exists shipping_amount numeric(12,2) not null default 0,
   add column if not exists shipping_charge_type text not null default 'paid',
   add column if not exists shipping_provider text,
-  add column if not exists delivery_status text not null default 'awaiting_payment',
+  add column if not exists delivery_status text not null default 'confirmed',
   add column if not exists delivered_at timestamptz,
   add column if not exists cancelled_at timestamptz;
 
@@ -21,7 +21,7 @@ begin
     alter table public.customer_orders add constraint customer_orders_shipping_charge_type_check check (shipping_charge_type in ('free','paid'));
   end if;
   if not exists (select 1 from pg_constraint where conname='customer_orders_delivery_status_check') then
-    alter table public.customer_orders add constraint customer_orders_delivery_status_check check (delivery_status in ('awaiting_payment','confirmed','processing','ready_for_pickup','pickup_requested','picked_up','in_transit','out_for_delivery','delivered','delivery_failed','rto_initiated','returned','cancelled','exception'));
+    alter table public.customer_orders add constraint customer_orders_delivery_status_check check (delivery_status in ('confirmed','processing','ready_for_pickup','pickup_requested','picked_up','in_transit','out_for_delivery','delivered','delivery_failed','rto_initiated','returned','cancelled','exception'));
   end if;
   if not exists (select 1 from pg_constraint where conname='customer_orders_delivery_amounts_check') then
     alter table public.customer_orders add constraint customer_orders_delivery_amounts_check check (items_subtotal >= 0 and shipping_amount >= 0);
