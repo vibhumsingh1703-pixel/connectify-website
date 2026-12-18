@@ -1,6 +1,10 @@
 -- Connectify secure admin foundation
 -- Additive only: does not alter existing business/customer tables or policies.
 -- Admin membership is provisioned manually by a trusted project owner in Supabase SQL Editor.
+--
+-- Safe to re-run: policy creation is guarded; no DROP statements are used.
+-- updated_at is set explicitly by trusted admin-provisioning SQL, so this
+-- migration does not depend on a separately-installed timestamp trigger function.
 
 create table if not exists public.connectify_admin_users (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -17,12 +21,22 @@ create index if not exists connectify_admin_users_active_role_idx
 
 alter table public.connectify_admin_users enable row level security;
 
-drop policy if exists "Admins can view their own active membership"
-  on public.connectify_admin_users;
-create policy "Admins can view their own active membership"
-  on public.connectify_admin_users
-  for select to authenticated
-  using (auth.uid() = user_id and is_active = true);
+do $policy$
+begin
+  if not exists (
+    select 1
+    from pg_policies
+    where schemaname = 'public'
+      and tablename = 'connectify_admin_users'
+      and policyname = 'Admins can view their own active membership'
+  ) then
+    create policy "Admins can view their own active membership"
+      on public.connectify_admin_users
+      for select to authenticated
+      using (auth.uid() = user_id and is_active = true);
+  end if;
+end
+$policy$;
 
 -- No browser-side insert, update, or delete policies are intentionally provided.
 revoke all on public.connectify_admin_users from anon, authenticated;
@@ -49,12 +63,6 @@ alter table public.connectify_admin_audit_logs enable row level security;
 -- Audit records are trusted-server-only. Do not add browser policies.
 revoke all on public.connectify_admin_audit_logs from anon, authenticated;
 grant all on public.connectify_admin_audit_logs to service_role;
-
-drop trigger if exists connectify_admin_users_updated_at
-  on public.connectify_admin_users;
-create trigger connectify_admin_users_updated_at
-before update on public.connectify_admin_users
-for each row execute function public.connectify_set_updated_at();
 
 comment on table public.connectify_admin_users is
   'Private allowlist of Connectify administrators. Membership is manually provisioned; no public admin registration exists.';
