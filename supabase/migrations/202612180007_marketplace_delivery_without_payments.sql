@@ -266,5 +266,67 @@ begin
 end
 $storage_policies$;
 
+
+do $seller_update_policy$
+begin
+  if not exists(select 1 from pg_policies where schemaname='public' and tablename='connectify_seller_profiles' and policyname='Approved sellers update store details without changing approval') then
+    create policy "Approved sellers update store details without changing approval" on public.connectify_seller_profiles for update to authenticated
+    using (seller_id=(select auth.uid()) and verification_status='approved')
+    with check (seller_id=(select auth.uid()) and verification_status='approved');
+  end if;
+end
+$seller_update_policy$;
+
+create table if not exists public.connectify_wishlists (
+  id uuid primary key default gen_random_uuid(),
+  customer_id uuid not null references public.profiles(id) on delete cascade,
+  product_id uuid not null references public.connectify_products(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  unique(customer_id,product_id)
+);
+alter table public.connectify_wishlists enable row level security;
+do $wishlist_policy$
+begin
+  if not exists(select 1 from pg_policies where schemaname='public' and tablename='connectify_wishlists' and policyname='Customers manage their own wishlist') then
+    create policy "Customers manage their own wishlist" on public.connectify_wishlists for all to authenticated
+    using (customer_id=(select auth.uid()))
+    with check (customer_id=(select auth.uid()) and exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.user_type='Customer'));
+  end if;
+end
+$wishlist_policy$;
+grant select,insert,delete on public.connectify_wishlists to authenticated;
+
+create table if not exists public.connectify_product_reviews (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid not null references public.connectify_products(id) on delete cascade,
+  customer_id uuid not null references public.profiles(id) on delete restrict,
+  order_id uuid not null references public.customer_orders(id) on delete restrict,
+  rating integer not null check (rating between 1 and 5),
+  title text not null default '',
+  review text not null check (length(trim(review)) between 5 and 3000),
+  created_at timestamptz not null default now(),
+  unique(product_id,customer_id,order_id)
+);
+create index if not exists connectify_product_reviews_product_idx on public.connectify_product_reviews(product_id,created_at desc);
+alter table public.connectify_product_reviews enable row level security;
+do $review_policy$
+begin
+  if not exists(select 1 from pg_policies where schemaname='public' and tablename='connectify_product_reviews' and policyname='Public can read reviews for published products') then
+    create policy "Public can read reviews for published products" on public.connectify_product_reviews for select to anon,authenticated
+    using (exists(select 1 from public.connectify_products p where p.id=connectify_product_reviews.product_id and p.status='published' and p.is_active=true));
+  end if;
+  if not exists(select 1 from pg_policies where schemaname='public' and tablename='connectify_product_reviews' and policyname='Customers review products from delivered orders') then
+    create policy "Customers review products from delivered orders" on public.connectify_product_reviews for insert to authenticated
+    with check (customer_id=(select auth.uid()) and exists(
+      select 1 from public.customer_orders o join public.connectify_order_items i on i.order_id=o.id
+      where o.id=connectify_product_reviews.order_id and o.customer_id=(select auth.uid())
+      and o.delivery_status='delivered' and i.product_id=connectify_product_reviews.product_id
+    ));
+  end if;
+end
+$review_policy$;
+grant select,insert on public.connectify_product_reviews to anon,authenticated;
+
+
 -- Deliberately no customer insert/update policies for orders, shipment rows, payment data or digital downloads.
 -- Those operations require a later, separately authorized secure checkout/payment implementation.
