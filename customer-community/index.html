@@ -13,23 +13,17 @@ async function loadReviews(){const {data:ideas,error}=await db.from("product_ide
 async function loadNeeds(){
  const box=$("needs");
  box.textContent="Finding customer requests for your business categories…";
- const [{data:profile,error:profileError},{data:businessRows,error:businessError},{data:allCategories,error:categoryError}]=await Promise.all([
+ const [{data:profile,error:profileError},{data:allCategories,error:categoryError},{data:profileCategoryRows,error:profileCategoryError}]=await Promise.all([
   db.from("profiles").select("category,user_type").eq("id",user.id).maybeSingle(),
-  db.from("businesses").select("id").eq("owner_id",user.id).eq("status","published"),
-  db.from("categories").select("id,name").order("name")
+  db.from("categories").select("id,name").order("name"),
+  db.from("business_profile_categories").select("category_id").eq("user_id",user.id)
  ]);
- if(profileError||businessError||categoryError){box.textContent="Could not load your business categories. Please refresh and try again.";return}
+ if(profileError||categoryError||profileCategoryError){box.textContent="Could not load your business categories. Please refresh and try again.";return}
  if(profile?.user_type!=="Business"){box.textContent="This section is available to business accounts only.";return}
- const categoryIds=new Set();
+ const categoryIds=new Set((profileCategoryRows||[]).map(row=>Number(row.category_id)));
  const profileCategory=String(profile?.category||"").trim().toLowerCase();
  (allCategories||[]).forEach(category=>{if(profileCategory&&String(category.name).trim().toLowerCase()===profileCategory)categoryIds.add(Number(category.id))});
- const businessIds=(businessRows||[]).map(row=>row.id);
- if(businessIds.length){
-  const {data:links,error}=await db.from("business_categories").select("category_id").in("business_id",businessIds);
-  if(error){box.textContent="Could not load your registered business categories: "+esc(error.message);return}
-  (links||[]).forEach(link=>categoryIds.add(Number(link.category_id)));
- }
- if(!categoryIds.size){box.innerHTML='<div class="empty">Your business does not have a matching category assigned yet. Add a category to your business profile or published business listing to receive relevant customer requests.</div>';return}
+ if(!categoryIds.size){box.innerHTML='<div class="empty">Your business does not have any categories selected yet. Open your Business Dashboard and choose the categories that match your products or services.</div>';return}
  const ids=[...categoryIds];
  const {data,error}=await db.from("customer_needs").select("id,customer_id,title,description,category,status,created_at").eq("status","open").in("category_id",ids).order("created_at",{ascending:false}).limit(80);
  if(error){box.textContent="Could not load matching customer needs: "+esc(error.message);return}
