@@ -78,6 +78,10 @@
     #connectifyBackButton svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     #connectifyBackButton:active { transform: scale(.96); }
     #connectifyBackButton:disabled { opacity: .45; cursor: default; }
+    header.top, header.topbar, header { padding-left: 64px !important; }
+    body > main.wrap > .brand, body > main > .brand, body > .wrap > .brand { margin-left: 54px; }
+    .side > .brand { padding-left: 48px; }
+    body > p { padding-left: 54px; }
     @media (max-width: 520px) {
       #connectifyBackButton { top: 9px; left: 9px; width: 38px; height: 38px; border-radius: 12px; }
     }
