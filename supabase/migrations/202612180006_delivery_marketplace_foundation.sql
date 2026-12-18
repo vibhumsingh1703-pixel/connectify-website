@@ -187,10 +187,10 @@ begin
     create policy "Business users can create their own products" on public.connectify_products for insert to authenticated with check (seller_id=(select auth.uid()) and status in ('draft','pending_review') and exists (select 1 from public.profiles p where p.id=(select auth.uid()) and p.user_type='Business'));
   end if;
   if not exists (select 1 from pg_policies where schemaname='public' and tablename='connectify_products' and policyname='Sellers can update their own products') then
-    create policy "Sellers can update their own products" on public.connectify_products for update to authenticated using (seller_id=(select auth.uid())) with check (seller_id=(select auth.uid()) and status in ('draft','pending_review','rejected','archived'));
+    create policy "Sellers can update their own products" on public.connectify_products for update to authenticated using (seller_id=(select auth.uid()) and exists (select 1 from public.profiles p where p.id=(select auth.uid()) and p.user_type='Business')) with check (seller_id=(select auth.uid()) and status in ('draft','pending_review','rejected','archived') and exists (select 1 from public.profiles p where p.id=(select auth.uid()) and p.user_type='Business'));
   end if;
   if not exists (select 1 from pg_policies where schemaname='public' and tablename='connectify_seller_pickup_addresses' and policyname='Sellers manage their pickup addresses') then
-    create policy "Sellers manage their pickup addresses" on public.connectify_seller_pickup_addresses for all to authenticated using (seller_id=(select auth.uid())) with check (seller_id=(select auth.uid()));
+    create policy "Sellers manage their pickup addresses" on public.connectify_seller_pickup_addresses for all to authenticated using (seller_id=(select auth.uid()) and exists (select 1 from public.profiles p where p.id=(select auth.uid()) and p.user_type='Business')) with check (seller_id=(select auth.uid()) and exists (select 1 from public.profiles p where p.id=(select auth.uid()) and p.user_type='Business'));
   end if;
   if not exists (select 1 from pg_policies where schemaname='public' and tablename='connectify_order_items' and policyname='Customers and sellers can view their order items') then
     create policy "Customers and sellers can view their order items" on public.connectify_order_items for select to authenticated using (seller_id=(select auth.uid()) or exists (select 1 from public.customer_orders o where o.id=connectify_order_items.order_id and o.customer_id=(select auth.uid())));
