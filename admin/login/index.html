@@ -84,7 +84,7 @@ async function startMfa(){
    if(enrollment.totp?.qr_code){
      const qr=enrollment.totp.qr_code.trim();
      // Supabase versions may return either a ready-to-use data URI or raw SVG markup.
-     $("qr").src=/^data:image\\/svg\\+xml/i.test(qr)?qr:
+     $("qr").src=qr.startsWith("data:image/")?qr:
        qr.startsWith("<svg")?"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(qr):qr;
      $("qr").onerror=()=>{$("qr").classList.add("hidden");note("The QR image could not be displayed. Use the manual setup key below instead.","info")};
      $("qr").onload=()=>{$("qr").classList.remove("hidden")};
