@@ -60,12 +60,12 @@ async function saveBusinessCategories(){
  if(!chosen.length){categoryNotice("Please choose a valid Connectify category.","error");return}
  button.disabled=true;button.textContent="SAVING…";
  try{
-  const rows=chosen.map(c=>({user_id:businessUser.id,category_id:Number(c.id)}));
-  const {error:upsertError}=await db.from("business_profile_categories").upsert(rows,{onConflict:"user_id,category_id"});
-  if(upsertError)throw upsertError;
   const {data:existing,error:existingError}=await db.from("business_profile_categories").select("category_id").eq("user_id",businessUser.id);
   if(existingError)throw existingError;
-  const remove=(existing||[]).map(x=>Number(x.category_id)).filter(id=>!selectedBusinessCategoryIds.includes(id));
+  const existingIds=(existing||[]).map(x=>Number(x.category_id));
+  const add=chosen.filter(category=>!existingIds.includes(Number(category.id))).map(category=>({user_id:businessUser.id,category_id:Number(category.id)}));
+  if(add.length){const {error:insertError}=await db.from("business_profile_categories").insert(add);if(insertError)throw insertError}
+  const remove=existingIds.filter(id=>!selectedBusinessCategoryIds.includes(id));
   if(remove.length){const {error:deleteError}=await db.from("business_profile_categories").delete().eq("user_id",businessUser.id).in("category_id",remove);if(deleteError)throw deleteError}
   const {error:profileError}=await db.from("profiles").update({category:chosen[0].name}).eq("id",businessUser.id).eq("user_type","Business");
   if(profileError)throw new Error("Your category selections were saved, but the primary profile category could not be updated: "+profileError.message);
