@@ -28,6 +28,9 @@ begin
   if not exists (select 1 from pg_constraint where conname='customer_orders_shipping_charge_type_check') then
     alter table public.customer_orders add constraint customer_orders_shipping_charge_type_check check (shipping_charge_type in ('free','paid'));
   end if;
+  if not exists (select 1 from pg_constraint where conname='customer_orders_delivery_status_check') then
+    alter table public.customer_orders add constraint customer_orders_delivery_status_check check (delivery_status in ('awaiting_payment','confirmed','processing','ready_for_pickup','pickup_requested','picked_up','in_transit','out_for_delivery','delivered','delivery_failed','rto_initiated','returned','cancelled','exception'));
+  end if;
   if not exists (select 1 from pg_constraint where conname='customer_orders_amounts_nonnegative_check') then
     alter table public.customer_orders add constraint customer_orders_amounts_nonnegative_check check (items_subtotal >= 0 and shipping_amount >= 0 and commissionable_amount >= 0 and commission_rate_snapshot between 0 and 100 and commission_amount >= 0 and seller_payout_amount >= 0);
   end if;
@@ -75,6 +78,7 @@ create table if not exists public.connectify_seller_pickup_addresses (
   updated_at timestamptz not null default now()
 );
 create index if not exists connectify_pickup_addresses_seller_idx on public.connectify_seller_pickup_addresses(seller_id,is_default);
+create unique index if not exists connectify_pickup_addresses_one_default_uidx on public.connectify_seller_pickup_addresses(seller_id) where is_default=true;
 
 create table if not exists public.connectify_order_items (
   id uuid primary key default gen_random_uuid(),
@@ -180,10 +184,10 @@ begin
     create policy "Sellers can view their own products" on public.connectify_products for select to authenticated using (seller_id=(select auth.uid()));
   end if;
   if not exists (select 1 from pg_policies where schemaname='public' and tablename='connectify_products' and policyname='Business users can create their own products') then
-    create policy "Business users can create their own products" on public.connectify_products for insert to authenticated with check (seller_id=(select auth.uid()) and exists (select 1 from public.profiles p where p.id=(select auth.uid()) and p.user_type='Business'));
+    create policy "Business users can create their own products" on public.connectify_products for insert to authenticated with check (seller_id=(select auth.uid()) and status in ('draft','pending_review') and exists (select 1 from public.profiles p where p.id=(select auth.uid()) and p.user_type='Business'));
   end if;
   if not exists (select 1 from pg_policies where schemaname='public' and tablename='connectify_products' and policyname='Sellers can update their own products') then
-    create policy "Sellers can update their own products" on public.connectify_products for update to authenticated using (seller_id=(select auth.uid())) with check (seller_id=(select auth.uid()));
+    create policy "Sellers can update their own products" on public.connectify_products for update to authenticated using (seller_id=(select auth.uid())) with check (seller_id=(select auth.uid()) and status in ('draft','pending_review','rejected','archived'));
   end if;
   if not exists (select 1 from pg_policies where schemaname='public' and tablename='connectify_seller_pickup_addresses' and policyname='Sellers manage their pickup addresses') then
     create policy "Sellers manage their pickup addresses" on public.connectify_seller_pickup_addresses for all to authenticated using (seller_id=(select auth.uid())) with check (seller_id=(select auth.uid()));
