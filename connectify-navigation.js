@@ -81,6 +81,7 @@
     header.top, header.topbar, header { padding-left: 64px !important; }
     body > main.wrap > .brand, body > main > .brand, body > .wrap > .brand { margin-left: 54px; }
     .side > .brand { padding-left: 48px; }
+    .launch-brand { left: calc(6% + 54px) !important; }
     body > p { padding-left: 54px; }
     @media (max-width: 520px) {
       #connectifyBackButton { top: 9px; left: 9px; width: 38px; height: 38px; border-radius: 12px; }
