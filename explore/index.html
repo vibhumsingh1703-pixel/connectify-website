@@ -142,9 +142,7 @@ function render(list){
 function clearFilters(){["search","category","location"].forEach(id=>$(id).value="");$("type").value="";applyFilters()}
 function viewProfile(id){
   const p=profiles.find(x=>x.id===id);if(!p)return;
-  const links=[];const site=safeUrl(p.website);
-  if(site)links.push('<a href="'+esc(site)+'" target="_blank" rel="noopener noreferrer">Website ↗</a>');
-  $("profileDetails").innerHTML='<div style="text-align:center">'+avatar(p)+'<h2>'+esc(p.full_name||"Connectify member")+'</h2><div class="meta">'+esc(p.user_type||"Member")+' · '+esc(p.category||"General")+'</div><div class="meta">'+esc([p.city,p.country].filter(Boolean).join(", "))+'</div></div><p>'+esc(p.about||"This member has not added a description yet.")+'</p>'+''+'<button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="connectTo(\''+esc(p.id)+'\')">Connect with this member</button>';
+  $("profileDetails").innerHTML='<div style="text-align:center">'+avatar(p)+'<h2>'+esc(p.full_name||"Connectify member")+'</h2><div class="meta">'+esc(p.user_type||"Member")+' · '+esc(p.category||"General")+'</div><div class="meta">'+esc([p.city,p.country].filter(Boolean).join(", "))+'</div></div><p>'+esc(p.about||"This member has not added a description yet.")+'</p>'+'<button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="connectTo(\''+esc(p.id)+'\')">Connect with this member</button>';
   $("profileModal").classList.remove("hidden");
 }
 function closeProfile(){$("profileModal").classList.add("hidden")}
