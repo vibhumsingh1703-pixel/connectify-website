@@ -6,9 +6,9 @@
   const currentPath = window.location.pathname;
   const route = (suffix) => basePath + suffix;
   const fallbacks = [
-    ["/marketplace/shop/", "customer/"],
-    ["/marketplace/seller/", "business/"],
-    ["/marketplace/orders/", "customer/"],
+    ["/marketplace/shop/", ""],
+    ["/marketplace/seller/", ""],
+    ["/marketplace/orders/", ""],
     ["/admin/marketplace/", "admin/"],
     ["/admin/login/", ""],
     ["/admin/", ""],
