@@ -679,7 +679,9 @@ html,body{min-height:100%;overflow-x:hidden}
 <h2>Join Connectify</h2><p class="modal-subtitle">Create your account and start connecting.</p><div id="signupNotice" class="notice"></div>
 <input id="signupName" class="field" placeholder="Your name or brand name" autocomplete="name">
 <input id="signupEmail" class="field" type="email" placeholder="Email address" autocomplete="email">
-<select id="signupType" class="field"><option>Business</option><option>Creator</option><option>Service Provider</option><option>Customer</option></select>
+<select id="signupType" class="field" onchange="toggleSignupBusinessCategory()"><option>Business</option><option>Creator</option><option>Service Provider</option><option>Customer</option></select>
+<div id="signupBusinessCategoryWrap"><label class="form-label" for="signupBusinessCategory">Business category <span style="color:#ffb6b6">*</span></label><select id="signupBusinessCategory" class="field"><option value="">Loading business categories…</option></select><p class="muted" style="font-size:11px;margin:2px 0 6px">Choose the category that best describes your business. Customers won't be asked to select a category.</p></div>
+<div id="loginBusinessCategoryWrap" class="hidden"><label class="form-label" for="loginBusinessCategory">Confirm your business category</label><select id="loginBusinessCategory" class="field"><option value="">Choose your business category</option></select><button type="button" class="btn btn-primary full" onclick="completeBusinessLoginCategory()">Save category &amp; continue</button></div>
 <input id="signupPassword" class="field" type="password" placeholder="Create password (minimum 6 characters)" autocomplete="new-password">
 <button class="btn btn-primary full" onclick="handleSignup()">Create account</button>
 <div class="switch-auth">Already have an account? <a onclick="openAuth('login')">Log in</a></div>
@@ -812,7 +814,9 @@ $("authModal").classList.remove("hidden");
 $("loginForm").classList.toggle("hidden",mode!=="login");
 $("signupForm").classList.toggle("hidden",mode!=="signup");
 $("recoveryForm").classList.add("hidden");
+$("loginBusinessCategoryWrap").classList.add("hidden");
 clearNotice("loginNotice");clearNotice("signupNotice");clearNotice("recoveryNotice");
+if(mode==="signup"){toggleSignupBusinessCategory();loadSignupBusinessCategories()}
 }
 function openForgotPassword(){
 $("loginForm").classList.add("hidden");$("signupForm").classList.add("hidden");$("recoveryForm").classList.remove("hidden");
@@ -822,18 +826,82 @@ $("recoveryEmail").value=$("loginEmail").value.trim();$("recoveryOtp").value="";
 function closeAuth(){$("authModal").classList.add("hidden")}
 $("authModal").addEventListener("click",e=>{if(e.target===$("authModal"))closeAuth()});
 
+let signupBusinessCategories=[],pendingBusinessLoginUser=null;
+function toggleSignupBusinessCategory(){
+ const wrap=$("signupBusinessCategoryWrap");
+ if(!wrap)return;
+ const isBusiness=$("signupType").value==="Business";
+ wrap.classList.toggle("hidden",!isBusiness);
+ if(isBusiness)loadSignupBusinessCategories();
+}
+async function loadSignupBusinessCategories(){
+ const signup=$("signupBusinessCategory"),login=$("loginBusinessCategory");
+ if(!signup||!db)return;
+ const {data,error}=await db.from("categories").select("id,name").order("name");
+ if(error){notice("signupNotice","Business categories could not be loaded. Please refresh and try again.","error");return}
+ signupBusinessCategories=data||[];
+ const options='<option value="">Choose your business category</option>'+signupBusinessCategories.map(c=>'<option value="'+Number(c.id)+'">'+escapeHTML(c.name)+'</option>').join("");
+ signup.innerHTML=options;
+ if(login)login.innerHTML=options;
+}
+async function saveBusinessCategory(user,categoryId){
+ const category=signupBusinessCategories.find(c=>Number(c.id)===Number(categoryId));
+ if(!user||!category)throw new Error("Choose a valid business category.");
+ const {error:profileError}=await db.from("profiles").upsert({id:user.id,full_name:user.user_metadata?.full_name||"",user_type:"Business",category:category.name},{onConflict:"id"});
+ if(profileError)throw profileError;
+ const {data:existing,error:readError}=await db.from("business_profile_categories").select("category_id").eq("user_id",user.id);
+ if(readError)throw readError;
+ if(!(existing||[]).some(x=>Number(x.category_id)===Number(category.id))){
+  const {error:insertError}=await db.from("business_profile_categories").insert({user_id:user.id,category_id:Number(category.id)});
+  if(insertError)throw insertError;
+ }
+ return category.name;
+}
 async function ensureProfile(user,name="",type=""){
-if(!user)return;
-const {data,error}=await db.from("profiles").select("id").eq("id",user.id).maybeSingle();if(error)throw error;
-if(!data){const {error:insertError}=await db.from("profiles").upsert({id:user.id,full_name:name||user.user_metadata?.full_name||"",user_type:type||user.user_metadata?.user_type||"Business"},{onConflict:"id"});if(insertError)throw insertError}
+ if(!user)return;
+ const {data,error}=await db.from("profiles").select("id").eq("id",user.id).maybeSingle();if(error)throw error;
+ if(!data){const {error:insertError}=await db.from("profiles").upsert({id:user.id,full_name:name||user.user_metadata?.full_name||"",user_type:type||user.user_metadata?.user_type||"Business",category:user.user_metadata?.business_category||null},{onConflict:"id"});if(insertError)throw insertError}
 }
 async function handleSignup(){
-const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),type=$("signupType").value,password=$("signupPassword").value;
-if(!name||!email||!password){notice("signupNotice","Please complete all fields.","error");return}
-if(password.length<6){notice("signupNotice","Password must contain at least 6 characters.","error");return}
-const button=document.querySelector("#signupForm button.full");button.disabled=true;button.textContent="Creating account...";
-try{const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,user_type:type}}});if(error)throw error;if(data.session&&data.user){currentUser=data.user;await ensureProfile(data.user,name,type);showDashboard(data.user)}else notice("signupNotice","Account created! Check your email for the verification link, then log in.","success")}
-catch(e){notice("signupNotice",e.message,"error")}finally{button.disabled=false;button.textContent="Create account"}
+ const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),type=$("signupType").value,password=$("signupPassword").value;
+ const categoryId=type==="Business"?$("signupBusinessCategory").value:"";
+ if(!name||!email||!password){notice("signupNotice","Please complete all fields.","error");return}
+ if(type==="Business"&&!categoryId){notice("signupNotice","Please select the category that best describes your business.","error");return}
+ if(password.length<6){notice("signupNotice","Password must contain at least 6 characters.","error");return}
+ const category=signupBusinessCategories.find(c=>Number(c.id)===Number(categoryId));
+ const button=document.querySelector("#signupForm button.full");button.disabled=true;button.textContent="Creating account...";
+ try{
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,user_type:type,...(category?{business_category:category.name}: {})}}});
+  if(error)throw error;
+  if(data.session&&data.user){
+   currentUser=data.user;await ensureProfile(data.user,name,type);
+   if(type==="Business")await saveBusinessCategory(data.user,categoryId);
+   showDashboard(data.user);
+  }else notice("signupNotice","Account created! Check your email for the verification link, then log in. Your selected business category will be saved when you first log in.","success");
+ }catch(e){notice("signupNotice",e.message,"error")}finally{button.disabled=false;button.textContent="Create account"}
+}
+async function completeBusinessLoginCategory(){
+ const user=pendingBusinessLoginUser,categoryId=$("loginBusinessCategory").value;
+ if(!user||!categoryId){notice("loginNotice","Please select your business category to continue.","error");return}
+ const button=$("loginBusinessCategoryWrap").querySelector("button");button.disabled=true;button.textContent="Saving…";
+ try{await saveBusinessCategory(user,categoryId);currentUser=user;showDashboard(user)}
+ catch(e){notice("loginNotice","Could not save your business category: "+e.message,"error")}
+ finally{button.disabled=false;button.textContent="Save category & continue"}
+}
+async function ensureBusinessCategoryBeforeDashboard(user,profile){
+ const {data:links,error}=await db.from("business_profile_categories").select("category_id").eq("user_id",user.id);
+ if(error)throw error;
+ if(links?.length)return true;
+ const metadataCategory=user.user_metadata?.business_category||profile?.category||"";
+ if(metadataCategory){
+  const match=signupBusinessCategories.find(c=>c.name.trim().toLowerCase()===metadataCategory.trim().toLowerCase());
+  if(match){await saveBusinessCategory(user,match.id);return true}
+ }
+ pendingBusinessLoginUser=user;
+ await loadSignupBusinessCategories();
+ $("loginBusinessCategoryWrap").classList.remove("hidden");
+ notice("loginNotice","Before entering Connectify, please choose the correct category for your business.","info");
+ return false;
 }
 async function handleLogin(){
 const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
@@ -842,9 +910,10 @@ const button=document.querySelector("#loginForm button.full");button.disabled=tr
 try{
  const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
  await ensureProfile(data.user);
- const {data:memberProfile,error:profileError}=await db.from("profiles").select("user_type").eq("id",data.user.id).maybeSingle();if(profileError)throw profileError;
+ const {data:memberProfile,error:profileError}=await db.from("profiles").select("user_type,category").eq("id",data.user.id).maybeSingle();if(profileError)throw profileError;
  const expected=requestedAccountType(),actual=memberProfile?.user_type||data.user.user_metadata?.user_type||"Member";
  if(expected&&actual!==expected){await db.auth.signOut();currentUser=null;openAuth("login");notice("loginNotice","This account is registered as "+actual+". Please use the "+actual+" login option.","error");return}
+ if(actual==="Business"){await loadSignupBusinessCategories();if(!(await ensureBusinessCategoryBeforeDashboard(data.user,memberProfile)))return}
  currentUser=data.user;showDashboard(data.user)
 }
 catch(e){notice("loginNotice",e.message,"error")}finally{button.disabled=false;button.textContent="Log in"}

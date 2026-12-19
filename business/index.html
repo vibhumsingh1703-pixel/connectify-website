@@ -1,77 +1,18 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070d20"><title>Business Dashboard | Connectify</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
-:root{--bg:#070d20;--panel:#111b35;--line:rgba(169,190,255,.16);--text:#f4f6ff;--muted:#9ba9c8;--blue:#6c8cff;--purple:#a16bff}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 85% 0,rgba(96,80,220,.22),transparent 35%),radial-gradient(ellipse at 0 55%,rgba(36,116,202,.16),transparent 38%),var(--bg)}a{color:inherit;text-decoration:none}.top{height:70px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#080f25cc;position:sticky;top:0;z-index:3;backdrop-filter:blur(18px)}.brand{font-size:23px;font-weight:900}.brand span{color:#82cfff}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#ffffff09;color:#e7edff;font-size:11px;font-weight:800;cursor:pointer}.wrap{max-width:1100px;margin:42px auto;padding:0 22px 70px}.hero{padding:35px;border:1px solid var(--line);border-radius:23px;background:radial-gradient(ellipse at 85% 0,rgba(108,140,255,.25),transparent 45%),linear-gradient(120deg,#142b55,#1c1b4c)}.eyebrow{font-size:10px;letter-spacing:2px;color:#b9c9ff;font-weight:900}.hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.5px;margin:12px 0 8px}.hero p{color:#c1cceb;max-width:650px;font-size:14px;line-height:1.8}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}.card{position:relative;overflow:hidden;min-height:245px;padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#15264b,#10172f);transition:.2s}.card:hover{transform:translateY(-4px);border-color:#718fff;box-shadow:0 20px 50px #0005}.card.alt{background:linear-gradient(145deg,#28204f,#15152e)}.icon{font-size:32px}.card h2{font-size:22px;margin:18px 0 8px}.card p{font-size:13px;line-height:1.7;color:var(--muted);max-width:440px}.open{display:inline-flex;margin-top:19px;padding:12px 17px;border-radius:10px;background:linear-gradient(110deg,#3979e8,#7959df);font-size:11px;font-weight:900}.foot{text-align:center;color:#7484a8;font-size:10px;margin-top:30px}#welcome{font-size:13px;color:#d8e3ff;margin-top:10px}.category-panel{margin-top:20px;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#111b35,#0d1730)}.category-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.category-panel h2{margin:0 0 7px;font-size:20px}.category-copy{margin:0;color:var(--muted);font-size:12px;line-height:1.7;max-width:720px}.category-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin:18px 0}.category-option{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#ffffff08;font-size:12px;font-weight:700;cursor:pointer}.category-option input{width:16px;height:16px;accent-color:#82cfff}.category-option:has(input:checked){border-color:#82cfff;background:#3979e826}.category-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.category-status{font-size:11px;color:#b9c9ff}.category-notice{display:none;margin-top:12px;padding:11px;border-radius:9px;background:#ffffff0d;font-size:12px;color:#dce7ff}.category-notice.show{display:block}.category-notice.error{background:#ff6b6b18;color:#ffb4b4}.category-notice.success{background:#54d69a18;color:#9cf0c5}.community-locked{opacity:.65;filter:saturate(.6)}@media(max-width:650px){.wrap{margin:23px auto;padding:0 14px 50px}.hero{padding:24px}.cards{grid-template-columns:1fr}.card{min-height:215px}.top{padding:0 4%}.category-panel{padding:18px}.category-options{grid-template-columns:1fr 1fr}}
+:root{--bg:#070d20;--panel:#111b35;--line:rgba(169,190,255,.16);--text:#f4f6ff;--muted:#9ba9c8;--blue:#6c8cff;--purple:#a16bff}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 85% 0,rgba(96,80,220,.22),transparent 35%),radial-gradient(ellipse at 0 55%,rgba(36,116,202,.16),transparent 38%),var(--bg)}a{color:inherit;text-decoration:none}.top{height:70px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#080f25cc;position:sticky;top:0;z-index:3;backdrop-filter:blur(18px)}.brand{font-size:23px;font-weight:900}.brand span{color:#82cfff}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#ffffff09;color:#e7edff;font-size:11px;font-weight:800;cursor:pointer}.wrap{max-width:1100px;margin:42px auto;padding:0 22px 70px}.hero{padding:35px;border:1px solid var(--line);border-radius:23px;background:radial-gradient(ellipse at 85% 0,rgba(108,140,255,.25),transparent 45%),linear-gradient(120deg,#142b55,#1c1b4c)}.eyebrow{font-size:10px;letter-spacing:2px;color:#b9c9ff;font-weight:900}.hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.5px;margin:12px 0 8px}.hero p{color:#c1cceb;max-width:650px;font-size:14px;line-height:1.8}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}.card{position:relative;overflow:hidden;min-height:245px;padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#15264b,#10172f);transition:.2s}.card:hover{transform:translateY(-4px);border-color:#718fff;box-shadow:0 20px 50px #0005}.card.alt{background:linear-gradient(145deg,#28204f,#15152e)}.icon{font-size:32px}.card h2{font-size:22px;margin:18px 0 8px}.card p{font-size:13px;line-height:1.7;color:var(--muted);max-width:440px}.open{display:inline-flex;margin-top:19px;padding:12px 17px;border-radius:10px;background:linear-gradient(110deg,#3979e8,#7959df);font-size:11px;font-weight:900}.foot{text-align:center;color:#7484a8;font-size:10px;margin-top:30px}#welcome{font-size:13px;color:#d8e3ff;margin-top:10px}@media(max-width:650px){.wrap{margin:23px auto;padding:0 14px 50px}.hero{padding:24px}.cards{grid-template-columns:1fr}.card{min-height:215px}.top{padding:0 4%}}
 </style><script src="/connectify-website/connectify-navigation.js" defer></script>
-</head><body><header class="top"><a class="brand" href="../">Connecti<span>fy.</span></a><button class="btn" onclick="logout()">LOG OUT</button></header><main class="wrap"><section class="hero"><span class="eyebrow">YOUR BUSINESS, TWO COMMUNITIES</span><h1>Choose your space.</h1><p>Build partnerships with other businesses, or connect directly with customers to understand their needs, test ideas and improve your products.</p><div id="welcome">Verifying your Business account…</div><a class="open" id="startSellingLink" href="../marketplace/seller/" onclick="return requireBusinessCategories()" style="margin-top:20px;font-size:13px;padding:15px 22px">START SELLING →</a><p style="margin-top:10px;font-size:11px;color:#c1cceb">Free business access · Free product listings · No subscriptions or payment collection</p></section><section class="category-panel" id="businessCategoryPanel"><div class="category-head"><div><span class="eyebrow">BUSINESS PROFILE SETTINGS</span><h2>Your business categories</h2><p class="category-copy">Choose every category that genuinely matches what your business sells or provides. Customer requirements will be shown only when their category matches one of your selections. You can update these choices whenever your business changes.</p></div><span class="category-status" id="businessCategoryStatus">Loading your categories…</span></div><div class="category-options" id="businessCategoryOptions"><div class="category-status">Loading Connectify categories…</div></div><div class="category-actions"><button class="open" id="saveBusinessCategories" type="button" onclick="saveBusinessCategories()" style="border:0;cursor:pointer;margin-top:0">SAVE CATEGORIES →</button><span class="category-status">Select at least one category. Multiple selections are allowed.</span></div><div class="category-notice" id="businessCategoryNotice" role="status" aria-live="polite"></div></section><section class="cards"><a class="card" id="businessCommunityLink" href="../business-community/" onclick="return requireBusinessCategories()"><div class="icon">🤝</div><h2>BUSINESS COMMUNITY</h2><p>Collaborations, business messages, Explore, product publishing, product listings and sales analytics — all in one independent workspace.</p><span class="open">ENTER BUSINESS COMMUNITY →</span></a><a class="card alt" id="customerCommunityLink" href="../customer-community/" onclick="return requireBusinessCategories()"><div class="icon">💬</div><h2>CUSTOMER COMMUNITY</h2><p>Customer reviews, customer needs, your business rating and the results of your published prototypes.</p><span class="open">ENTER CUSTOMER COMMUNITY →</span></a></section><div class="foot">CONNECTIFY · CONNECT. COLLABORATE. GROW.</div></main><script>
+</head><body><header class="top"><a class="brand" href="../">Connecti<span>fy.</span></a><button class="btn" onclick="logout()">LOG OUT</button></header><main class="wrap"><section class="hero"><span class="eyebrow">YOUR BUSINESS, TWO COMMUNITIES</span><h1>Choose your space.</h1><p>Build partnerships with other businesses, or connect directly with customers to understand their needs, test ideas and improve your products.</p><div id="welcome">Verifying your Business account…</div></section><section class="cards"><a class="card" id="businessCommunityLink" href="../business-community/"><div class="icon">🤝</div><h2>BUSINESS COMMUNITY</h2><p>Collaborations, business networking, messages and exploring other businesses.</p><span class="open">ENTER BUSINESS COMMUNITY →</span></a><a class="card alt" id="customerCommunityLink" href="../customer-community/"><div class="icon">💬</div><h2>CUSTOMER COMMUNITY</h2><p>Customer reviews, customer needs, your business rating and product feedback.</p><span class="open">ENTER CUSTOMER COMMUNITY →</span></a></section><div class="foot">CONNECTIFY · CONNECT. COLLABORATE. GROW.</div></main><script>
 const db=window.supabase.createClient("https://oxvkaabklsqmkosccwmp.supabase.co","sb_publishable_S6tO-76X1lqoCg4N4bz3hg_TJf40eWD");
-let businessUser=null,availableBusinessCategories=[],selectedBusinessCategoryIds=[];
-const categoryNotice=(message,type="info")=>{const el=document.getElementById("businessCategoryNotice");el.textContent=message;el.className="category-notice show"+(type==="error"?" error":type==="success"?" success":"")};
 async function boot(){
  const {data:s,error}=await db.auth.getSession();
  if(error||!s.session){location.replace("../?auth=login&account=Business");return}
- businessUser=s.session.user;
- const {data:p,error:profileError}=await db.from("profiles").select("full_name,user_type,category").eq("id",businessUser.id).maybeSingle();
- if(profileError){document.getElementById("businessCategoryStatus").textContent="Profile could not be verified";categoryNotice("We could not load your business profile. Please refresh and try again.","error");return}
- const t=p?.user_type||businessUser.user_metadata?.user_type;
- if(t!=="Business"){location.replace(t==="Customer"?"../customer/":"../");return}
- document.getElementById("welcome").textContent="Welcome, "+(p?.full_name||businessUser.user_metadata?.full_name||"Business member")+". Your account is verified.";
- await loadBusinessCategories(p?.category||"");
+ const user=s.session.user;
+ const {data:p,error:profileError}=await db.from("profiles").select("full_name,user_type").eq("id",user.id).maybeSingle();
+ if(profileError){document.getElementById("welcome").textContent="Your account could not be verified. Please refresh.";return}
+ const type=p?.user_type||user.user_metadata?.user_type;
+ if(type!=="Business"){location.replace(type==="Customer"?"../customer/":"../");return}
+ document.getElementById("welcome").textContent="Welcome, "+(p?.full_name||user.user_metadata?.full_name||"Business member")+". Your account is verified.";
 }
-async function loadBusinessCategories(profileCategory=""){
- const status=document.getElementById("businessCategoryStatus"),options=document.getElementById("businessCategoryOptions");
- status.textContent="Loading your categories…";
- const [{data:categories,error:categoryError},{data:saved,error:savedError}]=await Promise.all([
-  db.from("categories").select("id,name").order("name"),
-  db.from("business_profile_categories").select("category_id").eq("user_id",businessUser.id)
- ]);
- if(categoryError||savedError){status.textContent="Category settings unavailable";options.innerHTML="";categoryNotice("Could not load categories: "+(categoryError?.message||savedError?.message||"Please try again."),"error");return}
- availableBusinessCategories=categories||[];
- selectedBusinessCategoryIds=(saved||[]).map(x=>Number(x.category_id));
- if(!selectedBusinessCategoryIds.length&&profileCategory){
-  const legacy=availableBusinessCategories.find(x=>x.name.trim().toLowerCase()===profileCategory.trim().toLowerCase());
-  if(legacy)selectedBusinessCategoryIds=[Number(legacy.id)];
- }
- renderBusinessCategories();
-}
-function renderBusinessCategories(){
- const options=document.getElementById("businessCategoryOptions");
- options.innerHTML=availableBusinessCategories.map(cat=>'<label class="category-option"><input type="checkbox" value="'+Number(cat.id)+'" '+(selectedBusinessCategoryIds.includes(Number(cat.id))?"checked":"")+' onchange="toggleBusinessCategory('+Number(cat.id)+',this.checked)"><span>'+escapeCategoryText(cat.name)+'</span></label>').join("");
- const count=selectedBusinessCategoryIds.length;
- document.getElementById("businessCategoryStatus").textContent=count?count+" categor"+(count===1?"y":"ies")+" selected":"Category selection required";
- ["customerCommunityLink","businessCommunityLink","startSellingLink"].forEach(id=>{const link=document.getElementById(id);if(link)link.classList.toggle("community-locked",count===0)});
-}
-function escapeCategoryText(value){return String(value??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]))}
-function toggleBusinessCategory(id,checked){
- const value=Number(id);
- if(checked&&!selectedBusinessCategoryIds.includes(value))selectedBusinessCategoryIds.push(value);
- if(!checked)selectedBusinessCategoryIds=selectedBusinessCategoryIds.filter(x=>x!==value);
- renderBusinessCategories();
-}
-function requireBusinessCategories(){
- if(selectedBusinessCategoryIds.length)return true;
- categoryNotice("Please select and save at least one business category before opening Customer Community.","error");
- document.getElementById("businessCategoryPanel").scrollIntoView({behavior:"smooth",block:"center"});
- return false;
-}
-async function saveBusinessCategories(){
- const button=document.getElementById("saveBusinessCategories");
- if(!businessUser||!selectedBusinessCategoryIds.length){categoryNotice("Select at least one category before saving.","error");return}
- const chosen=availableBusinessCategories.filter(c=>selectedBusinessCategoryIds.includes(Number(c.id)));
- if(!chosen.length){categoryNotice("Please choose a valid Connectify category.","error");return}
- button.disabled=true;button.textContent="SAVING…";
- try{
-  const {data:existing,error:existingError}=await db.from("business_profile_categories").select("category_id").eq("user_id",businessUser.id);
-  if(existingError)throw existingError;
-  const existingIds=(existing||[]).map(x=>Number(x.category_id));
-  const add=chosen.filter(category=>!existingIds.includes(Number(category.id))).map(category=>({user_id:businessUser.id,category_id:Number(category.id)}));
-  if(add.length){const {error:insertError}=await db.from("business_profile_categories").insert(add);if(insertError)throw insertError}
-  const remove=existingIds.filter(id=>!selectedBusinessCategoryIds.includes(id));
-  if(remove.length){const {error:deleteError}=await db.from("business_profile_categories").delete().eq("user_id",businessUser.id).in("category_id",remove);if(deleteError)throw deleteError}
-  const {error:profileError}=await db.from("profiles").update({category:chosen[0].name}).eq("id",businessUser.id).eq("user_type","Business");
-  if(profileError)throw new Error("Your category selections were saved, but the primary profile category could not be updated: "+profileError.message);
-  categoryNotice("Saved! Your business can now receive customer requirements from: "+chosen.map(c=>c.name).join(", ")+".","success");
-  document.getElementById("businessCategoryStatus").textContent=chosen.length+" categor"+(chosen.length===1?"y":"ies")+" active";
- }catch(error){categoryNotice("Could not save your categories: "+error.message,"error")}
- finally{button.disabled=false;button.textContent="SAVE CATEGORIES →"}
-}
-async function logout(){await db.auth.signOut();location.replace("../")}boot();
+async function logout(){await db.auth.signOut();location.replace("../")}
+boot();
 </script></body></html>
