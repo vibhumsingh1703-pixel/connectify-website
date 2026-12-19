@@ -799,7 +799,8 @@ $("authModal").classList.remove("hidden");
 $("loginForm").classList.toggle("hidden",mode!=="login");
 $("signupForm").classList.toggle("hidden",mode!=="signup");
 $("recoveryForm").classList.add("hidden");
-clearNotice("loginNotice");clearNotice("signupNotice");clearNotice("recoveryNotice");if(mode==="signup")handleSignupTypeChange();
+clearNotice("loginNotice");clearNotice("signupNotice");clearNotice("recoveryNotice");
+if(mode==="signup"){const requested=new URLSearchParams(location.search).get("account");if(["Business","Customer"].includes(requested))$("signupType").value=requested;handleSignupTypeChange()}
 }
 function openForgotPassword(){
 $("loginForm").classList.add("hidden");$("signupForm").classList.add("hidden");$("recoveryForm").classList.remove("hidden");
