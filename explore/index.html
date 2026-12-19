@@ -149,7 +149,7 @@ async function loadProfiles(){
   $("profiles").innerHTML='<div class="empty">Finding Connectify members…</div>';
   const {data,error}=await db.from("profiles").select("id,full_name,user_type,category,about,country,city,photo_url").order("created_at",{ascending:false});
   if(error){$("profiles").innerHTML='<div class="empty">We could not load members. '+esc(error.message)+'</div>';return}
-  profiles=data||[];applyFilters();
+  profiles=data||[];const initialQuery=new URLSearchParams(location.search).get("q");if(initialQuery) $("search").value=initialQuery;applyFilters();
 }
 function applyFilters(){
   const q=$("search").value.trim().toLowerCase(),type=$("type").value.toLowerCase(),category=$("category").value.trim().toLowerCase(),location=$("location").value.trim().toLowerCase();
