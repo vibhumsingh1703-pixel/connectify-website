@@ -72,7 +72,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 </style>
 <script src="/connectify-website/connectify-navigation.js" defer></script>
-</head>
+<style>
+body{background:#f4f7fb!important;color:#172b45!important}
+.top,.topbar{background:#fff!important;border-bottom:1px solid #e3eaf2!important;color:#102746!important;box-shadow:0 2px 12px #10274608!important}
+.brand{color:#102746!important}.brand span{color:#2563eb!important}
+.hero{background:linear-gradient(115deg,#102746,#1d4776)!important;border-color:#173b6740!important;color:#fff!important}
+.hero h1,.hero h2,.hero p{color:#fff!important}.hero .muted,.hero p.muted{color:#d7e4f3!important}
+.panel,.card,.item,.role,.feature,.filters,.results{background:#fff!important;border:1px solid #e3eaf2!important;color:#172b45!important;box-shadow:0 8px 26px #10274608!important}
+.panel h2,.panel h3,.card h2,.card h3,.item h3,.role h2,.feature b{color:#102746!important}
+.muted,.meta,.item p,.role>p,.feature p{color:#68788d!important}
+.field{background:#fff!important;color:#172b45!important;border:1px solid #d7e1ec!important}
+.field::placeholder{color:#8a99aa!important}
+.btn,.btn.primary,.btn-primary,.primary{background:#173b67!important;color:#fff!important;border-color:#173b67!important}
+.btn.active,.nav button.active{background:#173b67!important;color:#fff!important}
+.nav button{background:#fff!important;color:#173b67!important;border:1px solid #dce5ef!important}
+.metric{background:#f5f8fc!important;border:1px solid #e3eaf2!important;color:#102746!important}
+.metric small{color:#68788d!important}
+.chatbox{background:#f6f8fb!important;color:#172b45!important;border-color:#e3eaf2!important}
+.bubble{background:#eaf0f7!important;color:#172b45!important}
+.bubble.mine{background:#173b67!important;color:#fff!important}
+.tag{background:#edf3fb!important;color:#315779!important;border-color:#d9e4f0!important}
+.empty{color:#68788d!important;border-color:#d7e1ec!important}
+.notice{background:#edf3fb!important;color:#34516f!important;border:1px solid #dbe6f2!important}
+.role.business,.role.customer{background:#fff!important}
+.primary{box-shadow:0 8px 22px #173b6718!important}
+</style></head>
 <body>
 <header class="topbar">
   <div class="brand">Connecti<span>fy.</span></div>
@@ -125,7 +149,7 @@ async function loadProfiles(){
   $("profiles").innerHTML='<div class="empty">Finding Connectify members…</div>';
   const {data,error}=await db.from("profiles").select("id,full_name,user_type,category,about,country,city,photo_url").order("created_at",{ascending:false});
   if(error){$("profiles").innerHTML='<div class="empty">We could not load members. '+esc(error.message)+'</div>';return}
-  profiles=data||[];applyFilters();
+  profiles=data||[];const initialQuery=new URLSearchParams(location.search).get("q");if(initialQuery) $("search").value=initialQuery;applyFilters();
 }
 function applyFilters(){
   const q=$("search").value.trim().toLowerCase(),type=$("type").value.toLowerCase(),category=$("category").value.trim().toLowerCase(),location=$("location").value.trim().toLowerCase();

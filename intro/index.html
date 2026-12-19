@@ -7,7 +7,31 @@ main{max-width:1180px;margin:auto;padding:54px 6% 70px}.eyebrow{display:inline-f
 @media(max-width:700px){.topbar{height:66px;padding:0 4%}.brand{font-size:22px}.top-actions .btn{padding:9px 10px;font-size:10px}main{padding:35px 4% 50px}h1{font-size:42px;letter-spacing:-1.4px}.lead{font-size:13px}.role-grid{grid-template-columns:1fr}.role{padding:22px}.features{grid-template-columns:1fr}.role>p{min-height:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 </style><script src="/connectify-website/connectify-navigation.js" defer></script>
-</head><body>
+<style>
+body{background:#f4f7fb!important;color:#172b45!important}
+.top,.topbar{background:#fff!important;border-bottom:1px solid #e3eaf2!important;color:#102746!important;box-shadow:0 2px 12px #10274608!important}
+.brand{color:#102746!important}.brand span{color:#2563eb!important}
+.hero{background:linear-gradient(115deg,#102746,#1d4776)!important;border-color:#173b6740!important;color:#fff!important}
+.hero h1,.hero h2,.hero p{color:#fff!important}.hero .muted,.hero p.muted{color:#d7e4f3!important}
+.panel,.card,.item,.role,.feature,.filters,.results{background:#fff!important;border:1px solid #e3eaf2!important;color:#172b45!important;box-shadow:0 8px 26px #10274608!important}
+.panel h2,.panel h3,.card h2,.card h3,.item h3,.role h2,.feature b{color:#102746!important}
+.muted,.meta,.item p,.role>p,.feature p{color:#68788d!important}
+.field{background:#fff!important;color:#172b45!important;border:1px solid #d7e1ec!important}
+.field::placeholder{color:#8a99aa!important}
+.btn,.btn.primary,.btn-primary,.primary{background:#173b67!important;color:#fff!important;border-color:#173b67!important}
+.btn.active,.nav button.active{background:#173b67!important;color:#fff!important}
+.nav button{background:#fff!important;color:#173b67!important;border:1px solid #dce5ef!important}
+.metric{background:#f5f8fc!important;border:1px solid #e3eaf2!important;color:#102746!important}
+.metric small{color:#68788d!important}
+.chatbox{background:#f6f8fb!important;color:#172b45!important;border-color:#e3eaf2!important}
+.bubble{background:#eaf0f7!important;color:#172b45!important}
+.bubble.mine{background:#173b67!important;color:#fff!important}
+.tag{background:#edf3fb!important;color:#315779!important;border-color:#d9e4f0!important}
+.empty{color:#68788d!important;border-color:#d7e1ec!important}
+.notice{background:#edf3fb!important;color:#34516f!important;border:1px solid #dbe6f2!important}
+.role.business,.role.customer{background:#fff!important}
+.primary{box-shadow:0 8px 22px #173b6718!important}
+</style></head><body>
 <header class="topbar"><a class="brand" href="../">Connecti<span>fy.</span></a><div class="top-actions"><a class="btn ghost" href="../">Main landing page</a><a class="btn ghost" href="../community/">Customer Community</a></div></header>
 <script>
 function goToAuth(mode,account){
@@ -19,17 +43,17 @@ function goToAuth(mode,account){
   window.location.assign(destination.href);
 }
 </script>
-<main><span class="eyebrow">WELCOME TO CONNECTIFY</span><h1>One network. <span>Two experiences.</span></h1><p class="lead">Choose how you want to take part. Businesses get tools to build, launch and understand their market. Customers get a free space to discover products and shape what gets made.</p>
+<main><span class="eyebrow">WELCOME TO CONNECTIFY</span><h1>One network. <span>Two experiences.</span></h1><p class="lead">Choose how you want to take part. Businesses build a professional presence and learn from customer needs. Customers discover businesses, share requirements and help shape better ideas.</p>
 <section class="role-grid">
-<article class="role business"><div class="role-icon">🏢</div><span class="free-tag">FREE BUSINESS ACCESS</span><h2>I'm a Business</h2><p>Build your brand, test ideas with real customers and grow with customer intelligence.</p><ul><li>Business profile and product launches</li><li>Customer feedback and purchase enquiries</li><li>Campaign and advertisement analytics</li><li>Customer insights and performance charts</li><li>Business-to-business collaboration</li></ul><div class="role-actions"><button class="btn primary" type="button" onclick="goToAuth('login','Business')">Login as Business</button><button class="btn ghost" type="button" onclick="goToAuth('signup','Business')">Create Business account</button></div></article>
-<article class="role customer"><div class="role-icon">🛍️</div><span class="free-tag">100% FREE · ALWAYS</span><h2>I'm a Customer</h2><p>Discover new products, help shape ideas, share honest reviews and shop from businesses.</p><ul><li>Discover businesses and products</li><li>Vote on ideas before launch</li><li>Share feedback and product reviews</li><li>Explore launches and offers</li><li>Free customer community access</li></ul><div class="role-actions"><button class="btn primary" type="button" onclick="goToAuth('login','Customer')">Login as Customer</button><button class="btn ghost" type="button" onclick="goToAuth('signup','Customer')">Join free as Customer</button></div></article>
+<article class="role business"><div class="role-icon">🏢</div><span class="free-tag">FREE BUSINESS ACCESS</span><h2>I'm a Business</h2><p>Build your professional business profile, discover customer requirements, publish ideas and learn from feedback.</p><ul><li>Professional business profile</li><li>Category-matched customer needs</li><li>Product ideas and prototype feedback</li><li>Business ratings and reviews</li><li>Connectify business community</li></ul><div class="role-actions"><button class="btn primary" type="button" onclick="goToAuth('login','Business')">Login as Business</button><button class="btn ghost" type="button" onclick="goToAuth('signup','Business')">Create Business account</button></div></article>
+<article class="role customer"><div class="role-icon">🔎</div><span class="free-tag">100% FREE · ALWAYS</span><h2>I'm a Customer</h2><p>Discover professional businesses, post what you need, help shape ideas and share honest reviews.</p><ul><li>Explore business profiles</li><li>Post product or service requirements</li><li>Receive structured business responses</li><li>Vote and share feedback on ideas</li><li>Free customer community access</li></ul><div class="role-actions"><button class="btn primary" type="button" onclick="goToAuth('login','Customer')">Login as Customer</button><button class="btn ghost" type="button" onclick="goToAuth('signup','Customer')">Join free as Customer</button></div></article>
 </section>
 <div class="section-title">How the two sides work together</div><section class="features">
 <div class="feature"><b>01 · Businesses build</b><p>Businesses share concepts, prototypes and launches, then invite customers to respond.</p></div>
 <div class="feature"><b>02 · Customers shape</b><p>Customers discover ideas, vote, provide feedback and review launched products at no cost.</p></div>
-<div class="feature"><b>03 · Better decisions</b><p>Business tools are designed to turn customer feedback, orders and campaign activity into useful insights.</p></div>
-<div class="feature"><b>Business access</b><p>Business accounts and product listings are free. No subscriptions or paid membership are required.</p></div>
+<div class="feature"><b>03 · Better decisions</b><p>Business tools turn customer needs, ratings and idea feedback into useful insights.</p></div>
+<div class="feature"><b>Business access</b><p>Business registration and professional profiles are free. No subscriptions or paid membership are required.</p></div>
 <div class="feature"><b>Customer access</b><p>Customer accounts remain free. Connectify does not charge customers a membership fee.</p></div>
-<div class="feature"><b>Shared community</b><p>Both sides connect through the Customer Community, where product ideas meet real customer perspectives.</p></div>
+<div class="feature"><b>Shared community</b><p>Both sides connect through the Customer Community, where business ideas meet real customer perspectives.</p></div>
 </section>
 <div class="foot"><span>© 2026 CONNECTIFY</span><span>CONNECT. COLLABORATE. GROW.</span><a href="../community/">Visit Customer Community ↗</a></div></main></body></html>

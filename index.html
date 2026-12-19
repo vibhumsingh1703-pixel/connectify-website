@@ -560,26 +560,13 @@ html,body{min-height:100%;overflow-x:hidden}
 <body>
 
 <div id="publicSite">
-<main class="launch-page">
-  <div class="launch-brand">Connecti<span>fy.</span></div>
-  <section class="hero launch-hero" id="home">
-    <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
-    <div class="launch-copy">
-      <div class="welcome-pill"><span class="live-dot"></span> THE FUTURE OF CONNECTIONS STARTS HERE</div>
-      <h1>Great things happen when <span>people connect.</span></h1>
-      <p>Discover businesses, meet creators, find collaborators and turn meaningful connections into real opportunities.</p>
-      <a class="btn btn-blue launch-cta" href="./intro/">GET STARTED FOR FREE! <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="launch-art" aria-hidden="true">
-      <div class="launch-orbit launch-orbit-one"></div><div class="launch-orbit launch-orbit-two"></div>
-      <div class="launch-core"><span>C</span></div>
-      <div class="launch-node node-business"><b>🏢</b><span>Businesses</span></div>
-      <div class="launch-node node-creator"><b>🎨</b><span>Creators</span></div>
-      <div class="launch-node node-connect"><b>🤝</b><span>Connections</span></div>
-      <div class="launch-glass-card"><span class="launch-card-kicker">YOUR NEXT OPPORTUNITY</span><strong>Starts with a connection.</strong><small>Connect · Collaborate · Grow</small></div>
-    </div>
-    <div class="launch-bottom-mark">CONNECTIFY <span>•</span> CONNECT. COLLABORATE. GROW.</div>
-  </section>
+<main class="connectify-home">
+<header class="home-header"><a class="home-brand" href="./">Connecti<span>fy.</span></a><nav><a href="./explore/">Explore Businesses</a><a href="#how-it-works">How It Works</a><a href="./intro/">For Businesses</a></nav><div class="home-actions"><a class="home-login" href="./?auth=login">Log in</a><a class="home-join" href="./intro/">Join Connectify</a></div></header>
+<section class="home-hero"><div class="home-copy"><span class="home-eyebrow">A BETTER WAY TO CONNECT</span><h1>Find the right business. <em>Make the right connection.</em></h1><p>Discover professional businesses, share what you need and build better opportunities through one trusted platform.</p><form class="home-search" onsubmit="event.preventDefault();const q=this.elements.query.value.trim();location.href='./explore/?q='+encodeURIComponent(q)"><span>⌕</span><input name="query" aria-label="Search businesses" placeholder="Search businesses, categories or services"><button type="submit">Search</button></form><div class="home-cta"><a class="home-primary" href="./explore/">Explore Businesses ↗</a><a class="home-secondary" href="./intro/">Join Connectify</a></div><div class="home-proof"><span>Business discovery</span><span>Customer needs</span><span>Reviews &amp; insights</span></div></div><div class="home-visual"><div class="home-visual-top"><span>CONNECTIFY WORKSPACE</span><span>● PLATFORM</span></div><div class="home-preview-title">Your next opportunity starts here.</div><div class="home-preview-grid"><div class="home-preview-card"><b>⌕</b><strong>Explore businesses</strong><small>Find the right expertise</small></div><div class="home-preview-card"><b>✧</b><strong>Share what you need</strong><small>Get relevant responses</small></div><div class="home-preview-card"><b>★</b><strong>Build trust</strong><small>Learn from customer reviews</small></div></div><div class="home-preview-footer"><span>CONNECT</span><span>COLLABORATE</span><span>GROW</span></div></div></section>
+<section class="home-section" id="how-it-works"><div class="home-section-heading"><span>ONE PLATFORM · TWO SIDES</span><h2>Designed for meaningful business connections.</h2><p>Whether you're looking for a business or building one, Connectify helps you move forward.</p></div><div class="home-pillars"><article><span>01</span><div class="pillar-icon">⌕</div><h3>Discover businesses</h3><p>Explore professional profiles, categories, locations and customer ratings.</p></article><article><span>02</span><div class="pillar-icon">✧</div><h3>Share your needs</h3><p>Tell businesses what you're looking for and receive structured responses on Connectify.</p></article><article><span>03</span><div class="pillar-icon">★</div><h3>Build confidence</h3><p>Use reviews, business information and customer feedback to make informed decisions.</p></article></div></section>
+<section class="home-dual"><div><span class="home-eyebrow">FOR CUSTOMERS</span><h2>Know what you need? Start with Connectify.</h2><p>Find businesses, post a product or service requirement and keep every response within Connectify.</p><a href="./intro/">Create a free customer account ↗</a></div><div><span class="home-eyebrow">FOR BUSINESSES</span><h2>Build a professional presence.</h2><p>Showcase your business, choose relevant categories, discover customer needs and learn from feedback.</p><a href="./intro/">Create a free business account ↗</a></div></section>
+<section class="home-final"><h2>Better connections begin with one step.</h2><p>Join customers and businesses building meaningful opportunities on Connectify.</p><a href="./intro/">Get started for free ↗</a></section>
+<footer class="home-footer"><a class="home-brand" href="./">Connecti<span>fy.</span></a><span>CONNECT. COLLABORATE. GROW.</span><div><a href="./explore/">Explore</a><a href="./community/">Community</a><a href="./intro/">Join</a></div></footer>
 </main>
 </div>
 
@@ -679,7 +666,7 @@ html,body{min-height:100%;overflow-x:hidden}
 <h2>Join Connectify</h2><p class="modal-subtitle">Create your account and start connecting.</p><div id="signupNotice" class="notice"></div>
 <input id="signupName" class="field" placeholder="Your name or brand name" autocomplete="name">
 <input id="signupEmail" class="field" type="email" placeholder="Email address" autocomplete="email">
-<select id="signupType" class="field"><option>Business</option><option>Creator</option><option>Service Provider</option><option>Customer</option></select>
+<select id="signupType" class="field" onchange="handleSignupTypeChange()"><option>Business</option><option>Creator</option><option>Service Provider</option><option>Customer</option></select><div id="signupBusinessCategoryWrap"><label class="form-label" for="signupBusinessCategory">Business category (required for Business accounts)</label><select id="signupBusinessCategory" class="field"><option value="">Choose your business category</option></select></div>
 <input id="signupPassword" class="field" type="password" placeholder="Create password (minimum 6 characters)" autocomplete="new-password">
 <button class="btn btn-primary full" onclick="handleSignup()">Create account</button>
 <div class="switch-auth">Already have an account? <a onclick="openAuth('login')">Log in</a></div>
@@ -813,6 +800,7 @@ $("loginForm").classList.toggle("hidden",mode!=="login");
 $("signupForm").classList.toggle("hidden",mode!=="signup");
 $("recoveryForm").classList.add("hidden");
 clearNotice("loginNotice");clearNotice("signupNotice");clearNotice("recoveryNotice");
+if(mode==="signup"){const requested=new URLSearchParams(location.search).get("account");if(["Business","Customer"].includes(requested))$("signupType").value=requested;handleSignupTypeChange()}
 }
 function openForgotPassword(){
 $("loginForm").classList.add("hidden");$("signupForm").classList.add("hidden");$("recoveryForm").classList.remove("hidden");
@@ -824,15 +812,21 @@ $("authModal").addEventListener("click",e=>{if(e.target===$("authModal"))closeAu
 
 async function ensureProfile(user,name="",type=""){
 if(!user)return;
-const {data,error}=await db.from("profiles").select("id").eq("id",user.id).maybeSingle();if(error)throw error;
-if(!data){const {error:insertError}=await db.from("profiles").upsert({id:user.id,full_name:name||user.user_metadata?.full_name||"",user_type:type||user.user_metadata?.user_type||"Business"},{onConflict:"id"});if(insertError)throw insertError}
+const meta=user.user_metadata||{},resolvedType=type||meta.user_type||"Business";
+const {data,error}=await db.from("profiles").select("id,category").eq("id",user.id).maybeSingle();if(error)throw error;
+if(!data){const {error:insertError}=await db.from("profiles").upsert({id:user.id,full_name:name||meta.full_name||"",user_type:resolvedType,category:resolvedType==="Business"?(meta.business_category||null):null},{onConflict:"id"});if(insertError)throw insertError}
+else if(resolvedType==="Business"&&!data.category&&meta.business_category){const {error:updateError}=await db.from("profiles").update({category:meta.business_category}).eq("id",user.id);if(updateError)throw updateError}
+if(resolvedType==="Business"&&Number(meta.business_category_id)){const categoryId=Number(meta.business_category_id);const {data:existing,error:lookupError}=await db.from("business_profile_categories").select("category_id").eq("user_id",user.id).eq("category_id",categoryId).maybeSingle();if(!lookupError&&!existing){const {error:categoryError}=await db.from("business_profile_categories").insert({user_id:user.id,category_id:categoryId});if(categoryError)console.warn("Business category mapping can be saved from My Business:",categoryError)}}
 }
+async function loadSignupBusinessCategories(){const select=$("signupBusinessCategory");if(!select||select.dataset.loaded==="1")return;const {data,error}=await db.from("categories").select("id,name").order("name");if(error){notice("signupNotice","Business categories could not be loaded. Please try again.","error");return}(data||[]).forEach(cat=>{const option=document.createElement("option");option.value=cat.id;option.textContent=cat.name;select.appendChild(option)});select.dataset.loaded="1"}
+function handleSignupTypeChange(){const isBusiness=$("signupType").value==="Business";$("signupBusinessCategoryWrap").classList.toggle("hidden",!isBusiness);$("signupBusinessCategory").required=isBusiness;if(isBusiness)loadSignupBusinessCategories()}
 async function handleSignup(){
-const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),type=$("signupType").value,password=$("signupPassword").value;
+const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),type=$("signupType").value,password=$("signupPassword").value,categoryId=Number($("signupBusinessCategory")?.value||0),categoryName=$("signupBusinessCategory")?.selectedOptions?.[0]?.textContent?.trim()||"";
 if(!name||!email||!password){notice("signupNotice","Please complete all fields.","error");return}
+if(type==="Business"&&!categoryId){notice("signupNotice","Please choose the category that best matches your business.","error");return}
 if(password.length<6){notice("signupNotice","Password must contain at least 6 characters.","error");return}
 const button=document.querySelector("#signupForm button.full");button.disabled=true;button.textContent="Creating account...";
-try{const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,user_type:type}}});if(error)throw error;if(data.session&&data.user){currentUser=data.user;await ensureProfile(data.user,name,type);showDashboard(data.user)}else notice("signupNotice","Account created! Check your email for the verification link, then log in.","success")}
+try{const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,user_type:type,business_category:type==="Business"?categoryName:null,business_category_id:type==="Business"?categoryId:null}}});if(error)throw error;if(data.session&&data.user){currentUser=data.user;await ensureProfile(data.user,name,type);showDashboard(data.user)}else notice("signupNotice","Account created! Check your email for the verification link, then log in.","success")}
 catch(e){notice("signupNotice",e.message,"error")}finally{button.disabled=false;button.textContent="Create account"}
 }
 async function handleLogin(){
@@ -957,6 +951,7 @@ try{
 let photoUrl=null;const file=$("profilePhoto").files[0];
 if(file){if(!file.type.startsWith("image/"))throw new Error("Please select an image.");if(file.size>5*1024*1024)throw new Error("Profile photo must be smaller than 5 MB.");const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"");const path=currentUser.id+"/"+Date.now()+"."+ext;const {error:uploadError}=await db.storage.from("connectify-avatars").upload(path,file,{upsert:true,contentType:file.type});if(uploadError)throw uploadError;const {data:urlData}=db.storage.from("connectify-avatars").getPublicUrl(path);photoUrl=urlData.publicUrl}
 const profile={id:currentUser.id,full_name:$("profileName").value.trim(),user_type:$("profileType").value,category:$("profileCategory").value.trim(),about:$("profileAbout").value.trim(),country:$("profileCountry").value.trim(),city:$("profileCity").value.trim()};
+if(containsRestrictedContact(profile.full_name+" "+profile.category+" "+profile.about))throw new Error("Do not include email addresses, phone numbers, social handles or external links in your public profile.");
 if(!profile.full_name)throw new Error("Please enter your name or brand name.");if(photoUrl)profile.photo_url=photoUrl;else if(currentProfilePhotoUrl&&!currentProfilePhotoUrl.startsWith("data:"))profile.photo_url=currentProfilePhotoUrl;
 const {error}=await db.from("profiles").upsert(profile,{onConflict:"id"});if(error)throw error;
 if(photoUrl)currentProfilePhotoUrl=photoUrl;updateProfilePreview();$("welcomeName").textContent="Welcome, "+profile.full_name+"!";notice("profileNotice","Profile saved successfully!","success");$("profilePhoto").value="";loadDirectory();
@@ -1109,7 +1104,7 @@ const looksLikeDate=/(^|[^0-9])[0-9]{4}-[0-9]{2}-[0-9]{2}([^0-9]|$)/.test(text);
 return /[A-Z0-9._%+-]+@[A-Z0-9.-]+[.]([A-Z]{2,})/i.test(text)
 ||/[A-Z0-9._%+-]+\s*(?:\[at\]|\(at\)|\sat\s)\s*[A-Z0-9.-]+\s*(?:\[dot\]|\(dot\)|\sdot\s)\s*[A-Z]{2,}/i.test(text)
 ||(!looksLikeDate&&/(^|[^A-Za-z0-9])[+]?[0-9][0-9\s().-]{6,}[0-9]([^A-Za-z0-9]|$)/.test(text))
-||/(instagram[.]com|instagr[.]am|instagram\s*[:=]\s*@?[A-Z0-9._]{2,30}|(^|[^A-Za-z0-9])@[A-Z0-9._]{2,30}([^A-Za-z0-9_]|$))/i.test(text);
+||/(instagram[.]com|instagr[.]am|instagram\s*[:=]\s*@?[A-Z0-9._]{2,30}|(^|[^A-Za-z0-9])@[A-Z0-9._]{2,30}([^A-Za-z0-9_]|$)|https?:\/\/|www\.|(?:whatsapp|telegram|facebook|tiktok|snapchat|discord|linkedin)\s*[:/])/i.test(text);
 }
 async function sendMessage(){
 if(!activeConnection||!activeChatUser||!requireLogin())return;const input=$("messageInput"),message=input.value.trim();if(!message)return;

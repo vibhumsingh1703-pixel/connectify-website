@@ -21,13 +21,37 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <script src="/connectify-website/connectify-navigation.js" defer></script>
-</head>
+<style>
+body{background:#f4f7fb!important;color:#172b45!important}
+.top,.topbar{background:#fff!important;border-bottom:1px solid #e3eaf2!important;color:#102746!important;box-shadow:0 2px 12px #10274608!important}
+.brand{color:#102746!important}.brand span{color:#2563eb!important}
+.hero{background:linear-gradient(115deg,#102746,#1d4776)!important;border-color:#173b6740!important;color:#fff!important}
+.hero h1,.hero h2,.hero p{color:#fff!important}.hero .muted,.hero p.muted{color:#d7e4f3!important}
+.panel,.card,.item,.role,.feature,.filters,.results{background:#fff!important;border:1px solid #e3eaf2!important;color:#172b45!important;box-shadow:0 8px 26px #10274608!important}
+.panel h2,.panel h3,.card h2,.card h3,.item h3,.role h2,.feature b{color:#102746!important}
+.muted,.meta,.item p,.role>p,.feature p{color:#68788d!important}
+.field{background:#fff!important;color:#172b45!important;border:1px solid #d7e1ec!important}
+.field::placeholder{color:#8a99aa!important}
+.btn,.btn.primary,.btn-primary,.primary{background:#173b67!important;color:#fff!important;border-color:#173b67!important}
+.btn.active,.nav button.active{background:#173b67!important;color:#fff!important}
+.nav button{background:#fff!important;color:#173b67!important;border:1px solid #dce5ef!important}
+.metric{background:#f5f8fc!important;border:1px solid #e3eaf2!important;color:#102746!important}
+.metric small{color:#68788d!important}
+.chatbox{background:#f6f8fb!important;color:#172b45!important;border-color:#e3eaf2!important}
+.bubble{background:#eaf0f7!important;color:#172b45!important}
+.bubble.mine{background:#173b67!important;color:#fff!important}
+.tag{background:#edf3fb!important;color:#315779!important;border-color:#d9e4f0!important}
+.empty{color:#68788d!important;border-color:#d7e1ec!important}
+.notice{background:#edf3fb!important;color:#34516f!important;border:1px solid #dbe6f2!important}
+.role.business,.role.customer{background:#fff!important}
+.primary{box-shadow:0 8px 22px #173b6718!important}
+</style></head>
 <body>
 <header class="topbar"><a class="brand" href="../">Connecti<span>fy.</span></a><div class="actions"><a class="btn ghost" href="../intro/">About Connectify</a><button id="loginBtn" class="btn ghost" onclick="goAuth('login')">Log in</button><button id="signupBtn" class="btn primary" onclick="goAuth('signup')">Join as a customer</button><span id="memberName" class="hidden" style="font-size:11px;color:#c4d2f3"></span><button id="logoutBtn" class="btn ghost hidden" onclick="logout()">Log out</button></div></header>
 <main class="wrap">
-<section class="hero"><div><span class="eyebrow">THE CUSTOMER COMMUNITY</span><h1>Don't just buy the future.<br><span>Help shape it.</span></h1><p>Discover products before they launch, tell businesses what you really want, vote on ideas and share honest experiences. Great products start with listening.</p><div class="hero-actions"><button class="btn primary" onclick="goAuth('signup')">JOIN THE COMMUNITY — FREE ↗</button><a class="btn ghost" href="#discover" style="text-decoration:none">Explore ideas ↓</a></div></div><div class="hero-visual"><div class="visual-label">FROM FIRST IDEA TO CUSTOMER-LOVED PRODUCT</div><div class="visual-card"><b>💡 Idea validation</b><small>Tell founders what deserves to exist.</small><div class="visual-pills"><span class="pill">Vote on concepts</span><span class="pill">Suggest features</span></div></div><div class="visual-card"><b>🚀 Launch previews</b><small>Follow products as they move from prototype to launch.</small><div class="visual-pills"><span class="pill">Early feedback</span><span class="pill">Launch updates</span></div></div><div class="visual-card"><b>⭐ Real experiences</b><small>Share honest product reviews and help others decide.</small><div class="visual-pills"><span class="pill">Customer reviews</span><span class="pill">Community insights</span></div></div></div></section>
+<section class="hero"><div><span class="eyebrow">THE CUSTOMER COMMUNITY</span><h1>Help shape what comes next.<br><span>Share your perspective.</span></h1><p>Discover products before they launch, tell businesses what you really want, vote on ideas and share honest experiences. Great products start with listening.</p><div class="hero-actions"><button class="btn primary" onclick="goAuth('signup')">JOIN THE COMMUNITY — FREE ↗</button><a class="btn ghost" href="#discover" style="text-decoration:none">Explore ideas ↓</a></div></div><div class="hero-visual"><div class="visual-label">FROM FIRST IDEA TO CUSTOMER-LOVED PRODUCT</div><div class="visual-card"><b>💡 Idea validation</b><small>Tell founders what deserves to exist.</small><div class="visual-pills"><span class="pill">Vote on concepts</span><span class="pill">Suggest features</span></div></div><div class="visual-card"><b>🚀 Launch previews</b><small>Follow products as they move from prototype to launch.</small><div class="visual-pills"><span class="pill">Early feedback</span><span class="pill">Launch updates</span></div></div><div class="visual-card"><b>⭐ Real experiences</b><small>Share honest product reviews and help others decide.</small><div class="visual-pills"><span class="pill">Customer reviews</span><span class="pill">Community insights</span></div></div></div></section>
 <div class="stats"><div class="stat"><b>Shape ideas</b><span>Help businesses build smarter</span></div><div class="stat"><b>Discover early</b><span>See concepts before launch</span></div><div class="stat"><b>Share honestly</b><span>Make customer voices count</span></div></div>
-<section id="businessTools" class="composer hidden"><h3>✦ Publish an idea or product</h3><p>Share a concept, prototype, upcoming product or launch. Customers can vote and leave feedback.</p><div id="composerNotice" class="notice"></div><div class="form-grid"><input id="productName" class="field" maxlength="120" placeholder="Product or idea name"><input id="productCategory" class="field" maxlength="80" placeholder="Category (e.g. Fashion, Tech)"><input id="productPrice" class="field" maxlength="100" placeholder="Expected price (optional)"><select id="productStage" class="field"><option value="idea">Early idea</option><option value="prototype">Prototype</option><option value="coming_soon">Coming soon</option><option value="launched">Launched</option></select></div><textarea id="productDescription" class="field" maxlength="5000" placeholder="What are you building? What feedback would help you decide before investing?"></textarea><div class="composer-actions"><span style="font-size:10px;color:var(--muted)">Post as your business profile. Keep personal contact details private.</span><button id="publishBtn" class="btn primary" onclick="publishIdea()">Publish to community ↗</button></div></section>
+<section id="businessTools" class="composer hidden"><h3>✦ Publish an idea or prototype</h3><p>Share a concept, prototype, upcoming product or launch. Customers can vote and leave feedback.</p><div id="composerNotice" class="notice"></div><div class="form-grid"><input id="productName" class="field" maxlength="120" placeholder="Product or idea name"><input id="productCategory" class="field" maxlength="80" placeholder="Category (e.g. Fashion, Tech)"><input id="productPrice" class="field" maxlength="100" placeholder="Expected price (optional)"><select id="productStage" class="field"><option value="idea">Early idea</option><option value="prototype">Prototype</option><option value="coming_soon">Coming soon</option><option value="launched">Launched</option></select></div><textarea id="productDescription" class="field" maxlength="5000" placeholder="What are you building? What feedback would help you decide before investing?"></textarea><div class="composer-actions"><span style="font-size:10px;color:var(--muted)">Post as your business profile. Keep personal contact details private.</span><button id="publishBtn" class="btn primary" onclick="publishIdea()">Publish to community ↗</button></div></section>
 
 <section id="discover"><div class="section-head"><div><span class="eyebrow">COMMUNITY DISCOVERY</span><h2>Ideas worth shaping</h2><p>Explore products at every stage and help founders make better decisions.</p></div><span id="resultCount" style="font-size:11px;color:var(--muted)">Loading community…</span></div>
 <div class="filters"><input id="search" class="field" placeholder="Search products, ideas or categories…" oninput="renderIdeas()"><select id="stageFilter" class="field" onchange="renderIdeas()"><option value="">All stages</option><option value="idea">Early ideas</option><option value="prototype">Prototypes</option><option value="coming_soon">Coming soon</option><option value="launched">Launched</option></select><input id="categoryFilter" class="field" placeholder="Filter by category" oninput="renderIdeas()"><button class="btn ghost" onclick="clearFilters()">Clear</button></div>
@@ -76,10 +100,11 @@ function renderIdeas(){
 }
 function clearFilters(){$("search").value="";$("stageFilter").value="";$("categoryFilter").value="";renderIdeas()}
 function requireCustomer(){if(!user){goAuth("signup");return false}if(profile?.user_type!=="Customer"){alert("Voting and customer feedback are available to Customer accounts. You can create a free Customer account using another email address.");return false}return true}
+function restrictedContact(value){return /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|https?:\/\/|www\.|(?:^|\s)@[A-Z0-9._]{2,30}|(?:instagram|facebook|tiktok|snapchat|telegram|whatsapp|discord|linkedin)\s*[:/]|(?:^|[^0-9])\+?[0-9][0-9\s().-]{7,}[0-9](?:[^0-9]|$)/i.test(String(value||""))}
 async function publishIdea(){
  if(!user||profile?.user_type!=="Business"){status("Only Business accounts can publish product ideas.","error");return}
  const product_name=$("productName").value.trim(),description=$("productDescription").value.trim();
- if(product_name.length<2||description.length<10){status("Add a product name and at least 10 characters describing your idea.","error");return}
+ if(product_name.length<2||description.length<10){status("Add a product name and at least 10 characters describing your idea.","error");return}if(restrictedContact(product_name+" "+description+" "+$("productCategory").value)){status("Do not include contact details or external links in public ideas.","error");return}
  const btn=$("publishBtn");btn.disabled=true;btn.textContent="Publishing…";
  try{const {error}=await db.from("product_ideas").insert({owner_id:user.id,product_name,description,category:$("productCategory").value.trim()||"Other",price_range:$("productPrice").value.trim(),launch_stage:$("productStage").value,published:true});if(error)throw error;
   ["productName","productDescription","productCategory","productPrice"].forEach(id=>$(id).value="");status("Your idea is now live in the Customer Community.","success");await loadIdeas();
@@ -103,11 +128,11 @@ async function castVote(vote){
  try{const ideaId=activeIdea.id;const {error}=await db.from("product_idea_votes").upsert({idea_id:ideaId,user_id:user.id,vote},{onConflict:"idea_id,user_id"});if(error)throw error;await loadIdeas();await openIdea(ideaId);renderIdeas()}catch(e){alert("Could not save your vote: "+e.message)}
 }
 async function sendFeedback(){
- if(!requireCustomer())return;const message=$("feedbackText").value.trim();if(message.length<2){alert("Please write a little more feedback.");return}
+ if(!requireCustomer())return;const message=$("feedbackText").value.trim();if(message.length<2){alert("Please write a little more feedback.");return}if(restrictedContact(message)){alert("Do not share contact details or external links in public feedback.");return}
  try{const {error}=await db.from("product_idea_feedback").insert({idea_id:activeIdea.id,user_id:user.id,message});if(error)throw error;await openIdea(activeIdea.id)}catch(e){alert("Could not post feedback: "+e.message)}
 }
 async function sendReview(){
- if(!requireCustomer())return;const review=$("reviewText").value.trim();if(review.length<5){alert("Please write a review of at least 5 characters.");return}
+ if(!requireCustomer())return;const review=$("reviewText").value.trim();if(review.length<5){alert("Please write a review of at least 5 characters.");return}if(restrictedContact(review)){alert("Do not share contact details or external links in public reviews.");return}
  try{const {error}=await db.from("customer_product_reviews").upsert({idea_id:activeIdea.id,user_id:user.id,rating:selectedRating,review,experience_type:$("experienceType").value},{onConflict:"idea_id,user_id"});if(error)throw error;alert("Your review has been published.");await openIdea(activeIdea.id)}catch(e){alert("Could not publish your review: "+e.message)}
 }
 init();
