@@ -49,12 +49,9 @@ async function loadNeeds(){
  (allCategories||[]).forEach(category=>{if(profileCategory&&String(category.name).trim().toLowerCase()===profileCategory)categoryIds.add(Number(category.id))});
  if(!categoryIds.size){box.innerHTML='<div class="empty">Your business does not have any categories selected yet. Open your Business Dashboard and choose the categories that match your products or services.</div>';return}
  const ids=[...categoryIds];
- const {data,error}=await db.from("customer_needs").select("id,customer_id,title,description,category,status,created_at").eq("status","open").in("category_id",ids).order("created_at",{ascending:false}).limit(80);
+ const {data,error}=await db.from("customer_needs").select("id,title,description,category,status,created_at").eq("status","open").in("category_id",ids).order("created_at",{ascending:false}).limit(80);
  if(error){box.textContent="Could not load matching customer needs: "+esc(error.message);return}
  if(!data?.length){box.innerHTML='<div class="empty">No open customer requests match your business categories yet.</div>';return}
- const customerIds=[...new Set(data.map(n=>n.customer_id))],{data:ps,error:profileLookupError}=await db.from("profiles").select("id,full_name").in("id",customerIds);
- if(profileLookupError){box.textContent="Matching requests loaded, but customer display names could not be retrieved.";return}
- const by=Object.fromEntries((ps||[]).map(p=>[p.id,p.full_name]));
   const {data:sent,error:sentError}=await db.from("customer_need_responses").select("need_id,message,status").eq("business_id",user.id).in("need_id",data.map(n=>n.id));
   if(sentError){box.textContent="Requests loaded, but your response status could not be checked.";return}
   const sentByNeed=Object.fromEntries((sent||[]).map(r=>[r.need_id,r]));
