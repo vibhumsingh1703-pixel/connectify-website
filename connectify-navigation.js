@@ -4,6 +4,7 @@
 
   const basePath = "/connectify-website/";
   const currentPath = window.location.pathname;
+  if (currentPath === basePath || currentPath === basePath + "index.html") return;
   const route = (suffix) => basePath + suffix;
   const fallbacks = [
     ["/marketplace/shop/", ""],
