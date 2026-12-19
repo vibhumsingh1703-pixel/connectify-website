@@ -34,7 +34,7 @@ body{background:#f4f7fb!important;color:#172b45!important}
 const db=window.supabase.createClient("https://oxvkaabklsqmkosccwmp.supabase.co","sb_publishable_S6tO-76X1lqoCg4N4bz3hg_TJf40eWD"),$=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let user=null,activeConnection=null,activePeer=null,businesses=[];
 function notice(id,msg){$(id).hidden=false;$(id).textContent=msg}
-function restrictedContact(value){return /[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}|https?:\\/\\/|www\\.|(?:^|\\s)@[A-Z0-9._]{2,30}|(?:instagram|facebook|tiktok|snapchat|telegram|whatsapp|discord|linkedin)\\s*[:/]|(?:^|[^0-9])\\+?[0-9][0-9\\s().-]{7,}[0-9](?:[^0-9]|$)/i.test(String(value||""))}
+function restrictedContact(value){return /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|https?:\/\/|www\.|(?:^|\s)@[A-Z0-9._]{2,30}|(?:instagram|facebook|tiktok|snapchat|telegram|whatsapp|discord|linkedin)\s*[:/]|(?:^|[^0-9])\+?[0-9][0-9\s().-]{7,}[0-9](?:[^0-9]|$)/i.test(String(value||""))}
 let availableBusinessCategories=[],selectedBusinessCategoryIds=[];
 function showTab(tab){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id==="s-"+tab));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="profile")loadBusinessProfile();if(tab==="collabs")loadCollabs();if(tab==="messages")loadConnections();if(tab==="explore")loadBusinesses();if(tab==="ideas")loadIdeas();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
