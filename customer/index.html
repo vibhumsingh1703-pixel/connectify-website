@@ -61,7 +61,7 @@ main{min-width:0}
 .account-dropdown button,.account-dropdown a{display:flex;align-items:center;width:100%;padding:12px;border:0;border-radius:9px;background:transparent;color:#28435f;text-decoration:none;text-align:left;font:600 12px inherit;cursor:pointer}
 .account-dropdown button:hover,.account-dropdown a:hover{background:#f0f5fb;color:#173b67}
 @media(max-width:560px){.top{height:60px;padding:0 14px}.top .brand{font-size:22px}.account-menu>summary{padding:9px 12px;font-size:11px}.account-dropdown{width:205px}}
-</style><script src="/connectify-website/connectify-navigation.js" defer></script>
+<style>#page-orders,#page-enquiries{display:none!important}</style></style><script src="/connectify-website/connectify-navigation.js" defer></script>
 </head><body>
 <header class="top">
 <a class="brand" href="../" aria-label="Connectify home">Connectify</a>
@@ -69,8 +69,7 @@ main{min-width:0}
 <summary class="btn primary">My Account <span aria-hidden="true">⌄</span></summary>
 <div class="account-dropdown">
 <button type="button" onclick="showPage('profile');this.closest('details').open=false">👤 &nbsp; My Profile</button>
-<button type="button" onclick="showPage('orders');this.closest('details').open=false">📦 &nbsp; Order Details</button>
-<a href="../marketplace/orders/">🚚 &nbsp; Track Deliveries</a>
+
 </div>
 </details>
 </header>
@@ -78,11 +77,6 @@ main{min-width:0}
 <button class="nav active" data-page="overview">⌂ &nbsp; Home</button>
 <button class="nav" data-page="reviews">✦ &nbsp; Product Review</button>
 <button class="nav" data-page="businesses">▦ &nbsp; Explore Businesses</button>
-<a class="nav" href="../marketplace/shop/" style="text-decoration:none">🛍️ &nbsp; Shop Connectify</a>
-
-<button class="nav" data-page="orders">▣ &nbsp; Your Orders</button>
-<button class="nav" data-page="enquiries">✉ &nbsp; Your Enquiries</button>
-<a class="nav" href="../marketplace/orders/" style="text-decoration:none">🚚 &nbsp; Track Deliveries</a>
 <button class="nav" data-page="yourreviews">★ &nbsp; Your Reviews</button>
 <button class="nav" data-page="profile">◉ &nbsp; Your Profile</button>
 <button class="nav" data-page="privacy">♢ &nbsp; Privacy Requests</button>
@@ -93,27 +87,22 @@ main{min-width:0}
 <div class="hero">
 <span class="eyebrow">WELCOME TO YOUR CONNECTIFY</span>
 <h1 id="welcome">Welcome to Connectify.</h1>
-<p>Discover products from independent businesses, share your ideas and send product enquiries to sellers securely through Connectify.</p>
+<p>Discover businesses, share what you need and help shape better products through customer feedback.</p>
 <span class="free">FREE CUSTOMER ACCOUNT · MADE FOR DISCOVERY</span>
-<div class="actions" style="margin-top:18px"><a class="btn primary" href="../marketplace/shop/" style="background:#fff;color:#173b67;border-color:#fff">Explore marketplace ↗</a><button class="btn" style="background:#ffffff18;color:#fff;border-color:#ffffff50" onclick="showPage('reviews')">Review upcoming products</button></div>
+<div class="actions" style="margin-top:18px"><button class="btn" style="background:#ffffff18;color:#fff;border-color:#ffffff50" onclick="showPage('reviews')">Explore product reviews</button></div>
 </div>
-<div class="head" style="margin-top:24px"><div><h2>Your Connectify space</h2><p>Everything you need, organised around your shopping and community activity.</p></div></div>
+<div class="head" style="margin-top:24px"><div><h2>Your Connectify space</h2><p>Everything you need, organised around discovery and community activity.</p></div></div>
 <div class="cards">
-<article class="card"><span class="ico">🛍️</span><h3>Shop Connectify</h3><p>Browse products from independent businesses, compare details and ask sellers questions before making a decision.</p><a class="btn primary" href="../marketplace/shop/">Start exploring ↗</a></article>
-<article class="card"><span class="ico">⭐</span><h3>Product Review</h3><p>Discover upcoming ideas and prototypes, vote, share suggestions and review launched products to help businesses improve.</p><button class="btn primary" onclick="showPage('reviews')">Review products ↗</button></article>
+<article class="card"><span class="ico">⭐</span><h3>Product Review</h3><p>Discover upcoming ideas and prototypes, vote, share suggestions and help businesses improve.</p><button class="btn primary" onclick="showPage('reviews')">Review products ↗</button></article>
 <article class="card"><span class="ico">🏢</span><h3>Explore Businesses</h3><p>Discover independent businesses, their updates and collaboration opportunities across Connectify.</p><button class="btn primary" onclick="showPage('businesses')">Discover businesses ↗</button></article>
-
-<article class="card"><span class="ico">📦</span><h3>Your Orders</h3><p>See confirmed order records and available delivery updates. Product enquiries remain separate from orders.</p><button class="btn" onclick="showPage('orders')">View orders ↗</button></article>
-<article class="card"><span class="ico">✉️</span><h3>Your Enquiries</h3><p>Follow product enquiries, check seller responses and see whether a seller has accepted or declined.</p><button class="btn" onclick="showPage('enquiries')">View enquiries ↗</button></article>
 <article class="card"><span class="ico">✍️</span><h3>Your Reviews</h3><p>Keep track of the product feedback and reviews you've submitted through Connectify.</p><button class="btn" onclick="showPage('yourreviews')">My reviews ↗</button></article>
 <article class="card"><span class="ico">💡</span><h3>Tell Businesses What You Need</h3><p>Share a product idea, describe something you wish existed and help businesses understand real customer needs.</p><button class="btn primary" onclick="showPage('needs')">Share your need ↗</button></article>
-<article class="card"><span class="ico">🚚</span><h3>Track Deliveries</h3><p>Open your delivery tracking area to view shipment information when a seller has arranged a delivery.</p><a class="btn" href="../marketplace/orders/">Track a delivery ↗</a></article>
-<article class="card"><span class="ico">👤</span><h3>Your Profile & Privacy</h3><p>Manage your personal details and saved delivery address information. Your contact details remain private.</p><button class="btn" onclick="showPage('profile')">Manage account ↗</button></article>
+<article class="card"><span class="ico">👤</span><h3>Your Profile & Privacy</h3><p>Manage your personal details and privacy settings. Your contact details remain private.</p><button class="btn" onclick="showPage('profile')">Manage account ↗</button></article>
 </div>
 </section><section class="page" id="page-reviews"><div class="head"><div><h2>Product Review</h2><p>Help businesses improve ideas before launch and review products after launch.</p></div><a class="btn primary" href="../community/">Full community ↗</a></div><div id="productList" class="list"><div class="empty">Loading ideas…</div></div></section>
 <section class="page" id="page-businesses"><div class="head"><div><h2>Explore Businesses</h2><p>Discover business profiles and collaboration opportunities.</p></div><a class="btn" href="../explore/">Browse directory ↗</a></div><div id="businessList" class="list"><div class="empty">Loading businesses…</div></div></section>
 
-<section class="page" id="page-orders"><div class="head"><div><h2>Your Orders</h2><p>Confirmed purchases and delivery records only.</p></div></div><div id="ordersList" class="list"><div class="empty">Loading orders…</div></div><div class="notice info show">Connectify is not processing checkout or payments yet. To ask about a product, send a purchase enquiry from the <a href="../marketplace/shop/" style="text-decoration:underline">marketplace shop</a>.</div></section><section class="page" id="page-enquiries"><div class="head"><div><h2>Your Product Enquiries</h2><p>Follow up on products you have asked sellers about. An enquiry is not a confirmed order.</p></div><a class="btn primary" href="../marketplace/shop/">Browse products</a></div><div id="myProductEnquiries" class="list"><div class="empty">Loading enquiries…</div></div></section>
+
 <section class="page" id="page-yourreviews"><div class="head"><div><h2>Your Reviews</h2><p>Product reviews submitted from this account.</p></div></div><div id="myReviews" class="list"><div class="empty">Loading…</div></div></section>
 <section class="page" id="page-profile"><div class="head"><div><h2>Your Profile</h2><p>Your private contact and delivery details are never shown to businesses.</p></div></div><div class="card"><form id="profileForm" onsubmit="saveProfile(event)"><div class="form">
 <div><label class="label" for="fullName">Full name</label><input class="field" id="fullName" maxlength="120" autocomplete="name" required placeholder="Your full name"></div>
@@ -126,9 +115,9 @@ main{min-width:0}
 <script>
 const SUPABASE_URL="https://oxvkaabklsqmkosccwmp.supabase.co",SUPABASE_KEY="sb_publishable_S6tO-76X1lqoCg4N4bz3hg_TJf40eWD",db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 let user=null;
-const names=["overview","reviews","businesses","orders","enquiries","yourreviews","profile","needs"];
+const names=["overview","reviews","businesses","yourreviews","profile","needs"];
 document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-function showPage(n){names.forEach(x=>$("page-"+x).classList.toggle("active",x===n));document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===n));if(n==="reviews")loadProducts();if(n==="businesses")loadBusinesses();if(n==="orders")loadOrders();if(n==="enquiries")loadEnquiries();if(n==="yourreviews")loadMyReviews();if(n==="needs")loadMyNeeds();window.scrollTo({top:0,behavior:"smooth"})}
+function showPage(n){if(!names.includes(n))n="overview";names.forEach(x=>$("page-"+x).classList.toggle("active",x===n));document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===n));if(n==="reviews")loadProducts();if(n==="businesses")loadBusinesses();if(n==="yourreviews")loadMyReviews();if(n==="needs")loadMyNeeds();window.scrollTo({top:0,behavior:"smooth"})}
 function note(id,msg,type){const e=$(id);e.textContent=msg;e.className="notice show "+type}
 async function loadMyNeeds(){const box=$("myNeeds");if(!box)return;box.innerHTML='<div class="empty">Loading…</div>';const {data,error}=await db.from("customer_needs").select("id,title,description,category,status,created_at").eq("customer_id",user.id).order("created_at",{ascending:false});if(error){box.textContent="Customer needs are unavailable until the latest database migration is applied: "+error.message;return}box.innerHTML=data?.length?data.map(n=>'<article class="item"><h3>'+esc(n.title)+'</h3><p>'+esc(n.description)+'</p><div class="meta">'+esc(n.category)+' · '+esc(n.status)+' · '+new Date(n.created_at).toLocaleDateString()+'</div></article>').join(""):'<div class="empty">You have not published a need yet.</div>'}
 $("needForm")?.addEventListener("submit",async e=>{e.preventDefault();const categoryId=Number($("needCategory").value),categoryName=$("needCategory").selectedOptions[0]?.textContent.trim();if(!categoryId){note("needNotice","Please choose the product or service category that best matches your need.","error");return}const row={customer_id:user.id,title:$("needTitle").value.trim(),description:$("needDescription").value.trim(),category:categoryName,category_id:categoryId};const {error}=await db.from("customer_needs").insert(row);if(error){note("needNotice","Could not publish: "+error.message,"error");return}e.target.reset();note("needNotice","Your need has been shared with businesses in the selected category.","success");loadMyNeeds()});
